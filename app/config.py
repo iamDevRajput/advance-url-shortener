@@ -10,16 +10,51 @@ FLASK_SECRET_KEY is also accepted as an alias for backward compatibility
 
 from __future__ import annotations
 
+import re
 from datetime import datetime, timedelta
 from functools import cached_property
 from pathlib import Path
 from typing import Literal
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 from pydantic import Field, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 _GEOIP_DIR = Path(__file__).resolve().parent / "data" / "geoip"
+_USERINFO_TOKEN_RE = re.compile(r"%[0-9A-Fa-f]{2}|.", re.DOTALL)
+
+
+def _escape_userinfo_component(value: str) -> str:
+    """Percent-encode non-unreserved RFC 3986 chars while keeping valid %XX escapes."""
+    return _USERINFO_TOKEN_RE.sub(
+        lambda m: (
+            m.group(0)
+            if len(m.group(0)) == 3
+            or (m.group(0).isascii() and m.group(0).isalnum())
+            or m.group(0) in "._~-"
+            else quote(m.group(0), safe="")
+        ),
+        value,
+    )
+
+
+def _normalize_mongodb_uri(uri: str) -> str:
+    """Ensure MongoDB URI userinfo is RFC 3986 percent-encoded for PyMongo."""
+    for scheme in ("mongodb+srv://", "mongodb://"):
+        if uri.startswith(scheme):
+            rest = uri[len(scheme) :]
+            if "@" not in rest:
+                return uri
+            userinfo, host_and_path = rest.rsplit("@", 1)
+            if not host_and_path:
+                return uri
+            if ":" in userinfo:
+                user, passwd = userinfo.split(":", 1)
+                escaped_userinfo = f"{_escape_userinfo_component(user)}:{_escape_userinfo_component(passwd)}"
+            else:
+                escaped_userinfo = _escape_userinfo_component(userinfo)
+            return f"{scheme}{escaped_userinfo}@{host_and_path}"
+    return uri
 
 
 class DatabaseSettings(BaseSettings):
@@ -29,6 +64,11 @@ class DatabaseSettings(BaseSettings):
     db_name: str = "url-shortener"
     max_pool_size: int = 200
     min_pool_size: int = 10
+
+    @field_validator("mongodb_uri")
+    @classmethod
+    def _escape_mongodb_uri(cls, v: str) -> str:
+        return _normalize_mongodb_uri(v.strip())
 
 
 class RedisSettings(BaseSettings):

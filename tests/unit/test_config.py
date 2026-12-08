@@ -42,6 +42,27 @@ class TestDatabaseSettings:
         with pytest.raises((PydanticValidationError, Exception)):
             DatabaseSettings()
 
+    @pytest.mark.parametrize(
+        "raw, expected",
+        [
+            (
+                "mongodb+srv://dev_rajput:p@ss#word:1@cluster0.eevlgdb.mongodb.net/url-shortener",
+                "mongodb+srv://dev_rajput:p%40ss%23word%3A1@cluster0.eevlgdb.mongodb.net/url-shortener",
+            ),
+            (
+                "mongodb+srv://dev_rajput:p%40ss@cluster0.eevlgdb.mongodb.net/",
+                "mongodb+srv://dev_rajput:p%40ss@cluster0.eevlgdb.mongodb.net/",
+            ),
+            (
+                "mongodb+srv://dev_rajput:100%pass+word@cluster0.eevlgdb.mongodb.net/",
+                "mongodb+srv://dev_rajput:100%25pass%2Bword@cluster0.eevlgdb.mongodb.net/",
+            ),
+        ],
+    )
+    def test_escapes_mongodb_userinfo(self, monkeypatch, raw, expected):
+        monkeypatch.setenv("MONGODB_URI", raw)
+        assert DatabaseSettings().mongodb_uri == expected
+
 
 # ---------------------------------------------------------------------------
 # RedisSettings
