@@ -1,0 +1,512 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Custom Domains | Dashboard | spoo.me{% endblock %}
+
+{% block head_css %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/dashboard/keys.css') }}?v=7">
+<link rel="stylesheet" href="{{ url_for('static', path='css/dashboard/domains.css') }}?v=22">
+<meta name="robots" content="noindex">
+{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div class="page-header-content">
+        <div class="page-header-text">
+            <h1 class="page-title">Custom Domains</h1>
+            <p class="page-subtitle">Serve branded short links from your own domain.
+                <small style="color: var(--text-secondary);">Private beta.</small>
+            </p>
+        </div>
+        <div class="page-header-actions">
+            <a href="https://docs.spoo.me" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+                <i class="ti ti-book"></i>
+                <span>Setup Guide</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="keys-container domains-container surface">
+    <div class="keys-toolbar domains-toolbar">
+        <div class="toolbar-left">
+            <h3>Your Domains</h3>
+        </div>
+        <div class="toolbar-right">
+            <button class="btn btn-primary" id="btn-new-domain">
+                <i class="ti ti-plus"></i>
+                <span>Add Domain</span>
+            </button>
+        </div>
+    </div>
+
+    <div id="domains-container" class="domains-list-container">
+        <div id="domains-loading" class="loading">Loading…</div>
+        <div id="domains-empty" class="empty" style="display:none">
+            <div class="empty-state">
+                <div class="empty-icon">
+                    <i class="ti ti-world-off"></i>
+                </div>
+                <h3 class="empty-title">No domains yet</h3>
+                <p class="empty-message">Add a domain to serve short links under your own brand.</p>
+            </div>
+        </div>
+        <div id="domains-list" class="domains-list" style="display:none"></div>
+    </div>
+</div>
+
+<!--
+    Domain modal. Single shell, mode-driven width + stepper visibility.
+    Modes: add | dns | verify | live | revoked
+        add / revoked → narrow (no stepper)
+        dns / verify  → wide   (vertical stepper rail)
+        live          → medium (no stepper, management view)
+-->
+<div id="domainModal" class="modal domain-modal" aria-hidden="true" style="display:none">
+    <div class="modal-overlay"></div>
+    <div class="modal-content" role="dialog" aria-modal="true" aria-labelledby="domainModalTitle">
+        <div class="modal-header">
+            <div class="modal-header-left">
+                <div class="modal-header-titlerow">
+                    <h2 id="domainModalTitle">Add a domain</h2>
+                    <span class="status-badge modal-status-badge" id="modalStatusBadge" style="display:none"></span>
+                </div>
+                <p id="domainModalSub" class="modal-header-sub" style="display:none"></p>
+            </div>
+            <button class="modal-close" id="btn-close-domain-modal" aria-label="Close">
+                <i class="ti ti-x"></i>
+            </button>
+        </div>
+
+        <div class="modal-shell">
+            <!-- Stepper rail — visibility controlled per-mode via [data-show-stepper] on .modal-content -->
+            <aside class="stepper-rail" id="stepper-rail" aria-label="Setup progress">
+                <ol class="stepper" id="stepper">
+                    <li class="stepper-item" data-step="1" role="button" tabindex="-1" aria-label="Step 1: Domain">
+                        <div class="stepper-rail-line"></div>
+                        <div class="stepper-dot">
+                            <span class="stepper-num">1</span>
+                            <i class="ti ti-check stepper-check"></i>
+                        </div>
+                        <div class="stepper-meta">
+                            <div class="stepper-tag">Step 1</div>
+                            <div class="stepper-label">Domain</div>
+                            <div class="stepper-status"></div>
+                        </div>
+                    </li>
+                    <li class="stepper-item" data-step="2" role="button" tabindex="-1" aria-label="Step 2: DNS records">
+                        <div class="stepper-rail-line"></div>
+                        <div class="stepper-dot">
+                            <span class="stepper-num">2</span>
+                            <i class="ti ti-check stepper-check"></i>
+                        </div>
+                        <div class="stepper-meta">
+                            <div class="stepper-tag">Step 2</div>
+                            <div class="stepper-label">DNS records</div>
+                            <div class="stepper-status"></div>
+                        </div>
+                    </li>
+                    <li class="stepper-item" data-step="3" role="button" tabindex="-1" aria-label="Step 3: Verification">
+                        <div class="stepper-rail-line"></div>
+                        <div class="stepper-dot">
+                            <span class="stepper-num">3</span>
+                            <i class="ti ti-check stepper-check"></i>
+                        </div>
+                        <div class="stepper-meta">
+                            <div class="stepper-tag">Step 3</div>
+                            <div class="stepper-label">Verification</div>
+                            <div class="stepper-status"></div>
+                        </div>
+                    </li>
+                    <li class="stepper-item" data-step="4" role="button" tabindex="-1" aria-label="Step 4: Live">
+                        <div class="stepper-rail-line"></div>
+                        <div class="stepper-dot">
+                            <span class="stepper-num">4</span>
+                            <i class="ti ti-check stepper-check"></i>
+                        </div>
+                        <div class="stepper-meta">
+                            <div class="stepper-tag">Step 4</div>
+                            <div class="stepper-label">Live</div>
+                            <div class="stepper-status"></div>
+                        </div>
+                    </li>
+                </ol>
+            </aside>
+
+            <div class="modal-body">
+                <!-- ==================== Add slot (Step 1) ==================== -->
+                <div class="modal-slot" data-mode="add">
+                    <div class="form-grid">
+                        <div class="field">
+                            <label for="domain-fqdn">Your domain</label>
+                            <input id="domain-fqdn" type="text" placeholder="links.yoursite.com" autocomplete="off" />
+                            <small class="field-hint">
+                                Works with subdomains like <code>links.yoursite.com</code> or root
+                                domains like <code>yoursite.com</code>. You'll need access to your
+                                DNS provider to add a record in the next step.
+                            </small>
+                        </div>
+                        <div id="add-domain-error" class="inline-error" style="display:none"></div>
+                    </div>
+                </div>
+
+                <!-- ==================== DNS slot (Step 2) ==================== -->
+                <div class="modal-slot" data-mode="dns" style="display:none">
+                    <div class="slot-intro">
+                        <h3 class="slot-heading">Add the DNS records</h3>
+                        <p class="slot-sub" id="dns-sub">
+                            Publish the record(s) below at your DNS provider. We'll verify once they propagate.
+                        </p>
+                    </div>
+
+                    <div class="dns-records-section">
+                        <div class="dns-records-list" id="dns-records"></div>
+                        <div class="setup-notes" id="setup-notes" style="display:none"></div>
+                    </div>
+
+                    <p class="setup-help">
+                        Not sure where to add these?
+                        <a href="https://docs.spoo.me/custom-domains/dns-setup"
+                           target="_blank" rel="noopener noreferrer" class="setup-help-link">
+                            View the DNS setup guide
+                            <i class="ti ti-external-link"></i>
+                        </a>
+                    </p>
+
+                    <div id="dns-error" class="inline-error" style="display:none"></div>
+                </div>
+
+                <!-- ==================== Verify slot (Step 3) ==================== -->
+                <div class="modal-slot" data-mode="verify" style="display:none">
+                    <div class="slot-intro">
+                        <h3 class="slot-heading">Verifying your domain</h3>
+                        <p class="slot-sub">
+                            We're checking that the DNS records resolve and that the certificate is issued.
+                            This can take from a few minutes to a few hours, depending on your DNS provider.
+                        </p>
+                    </div>
+
+                    <div class="status-panel" id="verify-status-panel">
+                        <div class="status-row" data-step="dns" id="status-row-dns">
+                            <div class="status-icon">
+                                <i class="ti ti-loader-2 spinning status-spinner"></i>
+                                <i class="ti ti-check status-success"></i>
+                                <i class="ti ti-x status-fail"></i>
+                            </div>
+                            <div class="status-content">
+                                <div class="status-label">Domain connection</div>
+                                <div class="status-message" id="status-dns-message">Waiting for DNS to propagate</div>
+                            </div>
+                        </div>
+                        <div class="status-row" data-step="ssl" id="status-row-ssl">
+                            <div class="status-icon">
+                                <i class="ti ti-loader-2 spinning status-spinner"></i>
+                                <i class="ti ti-check status-success"></i>
+                                <i class="ti ti-x status-fail"></i>
+                            </div>
+                            <div class="status-content">
+                                <div class="status-label">SSL certificate</div>
+                                <div class="status-message" id="status-ssl-message">Waiting for certificate to be issued</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="verify-error" class="inline-error" style="display:none"></div>
+                </div>
+
+                <!-- ==================== Live slot (Step 4) — Management view ==================== -->
+                <div class="modal-slot" data-mode="live" style="display:none">
+                    <div class="live-hero">
+                        <div class="live-hero-text">
+                            <h3 class="slot-heading">
+                                <i class="ti ti-circle-check live-hero-check"></i>
+                                Your domain is live
+                            </h3>
+                            <p class="slot-sub">Short links resolve from
+                                <code id="live-hero-fqdn"></code>.
+                            </p>
+                        </div>
+                        <a class="btn btn-ghost btn-icon-text" id="live-open-icon-link"
+                           target="_blank" rel="noopener noreferrer" title="Open in new tab">
+                            <i class="ti ti-external-link"></i>
+                            <span>Open</span>
+                        </a>
+                    </div>
+
+                    <div class="live-actions">
+                        <a class="action-card" id="live-shorten-cta" href="/dashboard/links?domain=">
+                            <div class="action-icon"><i class="ti ti-link"></i></div>
+                            <div class="action-text">
+                                <div class="action-title">Shorten a link on this domain</div>
+                                <div class="action-desc">Create a branded short link →</div>
+                            </div>
+                        </a>
+                    </div>
+
+                    <section class="settings-section" aria-labelledby="settings-routing-heading">
+                        <header class="settings-header">
+                            <div>
+                                <h3 id="settings-routing-heading">Routing settings</h3>
+                                <p class="settings-hint">Control what visitors see at <code>/</code>, on missing aliases, and at <code>/robots.txt</code>.</p>
+                            </div>
+                            <div class="settings-header-actions">
+                                <button type="button" class="btn btn-ghost btn-sm" id="btn-routing-reset" style="display:none">Reset</button>
+                                <button type="button" class="btn btn-primary btn-sm" id="btn-routing-save" disabled>Save</button>
+                            </div>
+                        </header>
+                        <form class="settings-grid" id="routing-form" autocomplete="off" novalidate>
+                            <div class="setting-field">
+                                <label for="routing-root-redirect">Root redirect</label>
+                                <input type="url" id="routing-root-redirect" name="root_redirect" placeholder="https://yoursite.com" />
+                                <p class="setting-help">Where the root of your domain sends visitors. Leave blank to serve a 404.</p>
+                            </div>
+                            <div class="setting-field">
+                                <label for="routing-not-found-redirect">Unknown path redirect</label>
+                                <input type="url" id="routing-not-found-redirect" name="not_found_redirect" placeholder="https://yoursite.com/404" />
+                                <p class="setting-help">Fallback for typos and missing aliases. Leave blank to serve a 404.</p>
+                            </div>
+                            <div class="setting-field setting-full">
+                                <div class="setting-label-row">
+                                    <label for="routing-robots-txt">Custom robots.txt</label>
+                                    <span class="setting-counter" id="routing-robots-counter">0 / 4096</span>
+                                </div>
+                                <textarea id="routing-robots-txt" name="custom_robots_txt" rows="4" maxlength="4096" placeholder="User-agent: *&#10;Disallow: /"></textarea>
+                                <p class="setting-help">Body served at <span class="inline-path">/robots.txt</span>. Leave blank to serve the default <span class="inline-path">Disallow: /</span>.</p>
+                            </div>
+                            <div class="setting-field setting-full">
+                                <p class="settings-banner settings-banner-warn">
+                                    <i class="ti ti-alert-triangle"></i>
+                                    <span>Visitors will be sent to whatever URL you configure above. If used for phishing or other abuse, your domain will be revoked.</span>
+                                </p>
+                            </div>
+                        </form>
+                    </section>
+
+                </div>
+
+                <!-- ==================== Revoked slot ==================== -->
+                <div class="modal-slot" data-mode="revoked" style="display:none">
+                    <div class="banner banner-revoked">
+                        <i class="ti ti-ban banner-icon"></i>
+                        <div>
+                            <strong>This domain has been revoked.</strong>
+                            <p>Short links on it no longer resolve. The domain still occupies a
+                                slot on your account — Remove it to free the slot, or leave it for
+                                the audit record.</p>
+                        </div>
+                    </div>
+                    <dl class="diag-list revoked-meta">
+                        <dt>Revoked</dt><dd id="revoked-at">—</dd>
+                        <dt>Originally registered</dt><dd id="revoked-created">—</dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-footer" id="domain-modal-footer">
+            <!-- Left-aligned secondary actions -->
+            <div class="modal-footer-left">
+                <button type="button" class="btn btn-ghost" id="btn-step-back" style="display:none">
+                    <i class="ti ti-arrow-left"></i>
+                    <span>Back</span>
+                </button>
+                <button type="button" class="btn btn-link-danger" id="btn-cancel-registration" style="display:none">
+                    Cancel registration
+                </button>
+            </div>
+
+            <!-- Right-aligned primary actions -->
+            <div class="modal-footer-right">
+                <button type="button" class="btn btn-ghost" id="btn-domain-modal-cancel" style="display:none">Cancel</button>
+                <button type="button" class="btn btn-primary" id="btn-domain-modal-submit" style="display:none">Add domain</button>
+                <button type="button" class="btn btn-primary" id="btn-step-next" style="display:none">
+                    <span class="btn-label">I've added the records</span>
+                    <i class="ti ti-arrow-right"></i>
+                </button>
+                <button type="button" class="btn btn-primary" id="btn-verify-footer" style="display:none">
+                    <i class="ti ti-refresh btn-verify-icon"></i>
+                    <span class="btn-label">Check now</span>
+                </button>
+                <button type="button" class="btn btn-danger" id="btn-revoke-footer" style="display:none">
+                    <i class="ti ti-trash"></i>
+                    <span>Revoke domain</span>
+                </button>
+                <button type="button" class="btn btn-danger" id="btn-domain-remove" style="display:none">
+                    <i class="ti ti-trash"></i>
+                    <span>Remove permanently</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Confetti canvas (overlays the entire modal viewport on Live transition) -->
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+</div>
+
+<!-- ===================================================================== -->
+<!-- Revoke confirmation sub-modal — card-as-target + type-to-confirm -->
+<!-- ===================================================================== -->
+<div id="delete-domain-modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-container">
+        <div class="modal-content" role="dialog" aria-modal="true"
+            aria-labelledby="deleteDomainModalTitle" aria-describedby="deleteDomainModalDesc">
+            <div class="modal-header">
+                <div class="modal-title-section-delete">
+                    <div class="modal-icon">
+                        <i class="ti ti-alert-triangle"></i>
+                    </div>
+                    <h2 class="modal-title" id="deleteDomainModalTitle">Revoke domain?</h2>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <p id="deleteDomainModalDesc">
+                    <strong id="delete-domain-fqdn"></strong> has
+                    <strong id="delete-domain-url-count">…</strong> URL(s) on it.
+                    Pick what should happen to them.
+                </p>
+                <div class="cascade-choice" role="radiogroup" aria-label="URL handling">
+                    <div class="cascade-card" data-cascade="false" role="radio" aria-checked="true" tabindex="0">
+                        <i class="ti ti-archive cascade-icon"></i>
+                        <div class="cascade-text">
+                            <span class="cascade-card-title">Keep URLs (orphan)</span>
+                            <span class="cascade-card-desc">
+                                URLs stop resolving while the domain is revoked. If you re-register
+                                the same domain later, they resume.
+                            </span>
+                        </div>
+                    </div>
+                    <div class="cascade-card cascade-card-destructive" data-cascade="true" role="radio" aria-checked="false" tabindex="-1">
+                        <i class="ti ti-trash cascade-icon"></i>
+                        <div class="cascade-text">
+                            <span class="cascade-card-title">Delete URLs permanently</span>
+                            <span class="cascade-card-desc">
+                                Every short link on this domain is permanently deleted - destinations, click stats, and short codes all gone. Cannot be undone.
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field type-to-confirm-field">
+                    <label for="delete-domain-confirm-input">
+                        Type the domain name to confirm
+                    </label>
+                    <input
+                        type="text"
+                        id="delete-domain-confirm-input"
+                        autocomplete="off"
+                        spellcheck="false" />
+                </div>
+
+                <div id="delete-domain-error" class="inline-error" style="display:none"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-cancel" id="btn-cancel-domain-delete">
+                    <span>Cancel</span>
+                </button>
+                <button type="button" class="btn btn-delete" id="btn-confirm-domain-delete" disabled>
+                    <i class="ti ti-trash"></i>
+                    <span id="btn-confirm-domain-delete-label">Revoke domain</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- Remove (hard delete) confirmation sub-modal — REVOKED docs only -->
+<!-- ===================================================================== -->
+<div id="remove-domain-modal" aria-hidden="true">
+    <div class="modal-backdrop"></div>
+    <div class="modal-container">
+        <div class="modal-content" role="dialog" aria-modal="true"
+            aria-labelledby="removeDomainModalTitle" aria-describedby="removeDomainModalDesc">
+            <div class="modal-header">
+                <div class="modal-title-section-delete">
+                    <div class="modal-icon">
+                        <i class="ti ti-alert-triangle"></i>
+                    </div>
+                    <h2 class="modal-title" id="removeDomainModalTitle">Remove revoked domain?</h2>
+                </div>
+            </div>
+
+            <div class="modal-body">
+                <p id="removeDomainModalDesc">
+                    Permanently deletes <strong id="remove-domain-fqdn"></strong> from
+                    your account. The audit record is preserved, but the domain stops
+                    counting toward your slot and the row is gone from the dashboard.
+                    This cannot be undone.
+                </p>
+                <div class="field type-to-confirm-field">
+                    <label for="remove-domain-confirm-input">
+                        Type the domain name to confirm
+                    </label>
+                    <input
+                        type="text"
+                        id="remove-domain-confirm-input"
+                        autocomplete="off"
+                        spellcheck="false"
+                        placeholder="" />
+                </div>
+                <div id="remove-domain-error" class="inline-error" style="display:none"></div>
+            </div>
+
+            <div class="modal-footer">
+                <button type="button" class="btn btn-cancel" id="btn-cancel-domain-remove">
+                    <span>Cancel</span>
+                </button>
+                <button type="button" class="btn btn-delete" id="btn-confirm-domain-remove" disabled>
+                    <i class="ti ti-trash"></i>
+                    <span>Remove permanently</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<template id="tpl-domain-row">
+    <a class="domain-row fade-in">
+        <div class="domain-row-main">
+            <span class="domain-fqdn"></span>
+            <span class="status-badge"></span>
+        </div>
+        <span class="domain-row-meta"></span>
+        <i class="ti ti-chevron-right domain-row-chevron"></i>
+    </a>
+</template>
+
+<template id="tpl-dns-record">
+    <div class="dns-record">
+        <div class="rec-cell rec-cell-type">
+            <span class="rec-cell-label">Type</span>
+            <div class="rec-cell-box rec-cell-box-static">
+                <span class="rec-type-text"></span>
+            </div>
+        </div>
+        <div class="rec-cell rec-cell-name">
+            <span class="rec-cell-label">Host-Name</span>
+            <div class="rec-cell-box">
+                <code class="rec-name"></code>
+                <button type="button" class="rec-copy-btn" data-field="name" title="Copy host name" aria-label="Copy host name">
+                    <i class="ti ti-copy"></i>
+                </button>
+            </div>
+        </div>
+        <div class="rec-cell rec-cell-value">
+            <span class="rec-cell-label">Value</span>
+            <div class="rec-cell-box">
+                <code class="rec-value"></code>
+                <button type="button" class="rec-copy-btn" data-field="value" title="Copy value" aria-label="Copy record value">
+                    <i class="ti ti-copy"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+</template>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/verification-check.js') }}?v=1"></script>
+<script src="{{ url_for('static', path='js/dashboard/domains.js') }}?v=20"></script>
+{% endblock %}

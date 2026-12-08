@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="https://spoo.me/static/images/favicon.png" />
+
+    <title>{% block title %}{% endblock %}</title>
+
+    {% block meta_tags %}
+    {% endblock %}
+
+    {% block custom_css_scripts %}{% endblock %}
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/contacts-modal.css') }}?v=8">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/docs.css') }}?v=3">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/header.css') }}?v=9">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/mobile-header.css') }}?v=7">
+
+    {% include 'partials/analytics.html' %}
+</head>
+
+<body>
+    <div class="navbar">
+        <img class="navbar-image" src="{{ url_for('static', path='images/text.png') }}" alt="Spoo.me Banner Image"
+            loading="lazy">
+        <div class="links">
+            <ul>
+                <li><a href="/">Shorten</a></li>
+                <li><a href="/api">API</a></li>
+                <li><a href="/stats">Stats</a></li>
+                <li><a href="/report">Report URL</a></li>
+                <li><a href="https://github.com/spoo-me/spoo" rel="noopener" target="_blank">Open-Source ↗</a>
+                </li>
+                <li onclick="showContactModal();"><a href="#">Contact</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="mobile-navbar" style="z-index: 100;">
+        <div class="mobile-logo">
+            <a href="/"><img class="mobile-logo-image" src="https://spoo.me/static/images/text.png"
+                    alt="Spoo.me Banner Image" loading="lazy"></a>
+        </div>
+        <button type="button" class="burger" title="Menu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+        <ul class="mobile-menu">
+            <li><a href="/" class="active">Shorten</a></li>
+            <li><a href="/api">API</a></li>
+            <li><a href="/stats">Stats</a></li>
+            <li><a href="/report">Report URL</a></li>
+            <li><a href="https://github.com/spoo-me/spoo" rel="noopener" target="_blank">Open-Source ↗</a>
+            </li>
+            <li onclick="showContactModal();"><a href="#">Contact</a></li>
+        </ul>
+    </div>
+
+    {% include 'partials/contact_modal.html' %}
+
+    <div id='content' class="container mt-4">
+
+        {% block content %}{% endblock %}
+
+    </div>
+
+    <footer>
+        <p>Made with 💚</p>
+        <div class="social-links">
+            <a href="https://github.com/spoo-me" target="_blank" rel="noopener">
+                <img src="https://img.icons8.com/ios-glyphs/30/e8f7c3/github.png" alt="GitHub" />
+            </a>
+            <a href="https://spoo.me/discord" target="_blank" rel="noopener">
+                <img src="https://img.icons8.com/ios-glyphs/30/e8f7c3/discord.png" alt="GitHub" />
+            </a>
+            <a href="https://twitter.com/spoo_me" target="_blank" rel="noopener">
+                <img src="https://img.icons8.com/ios-glyphs/30/e8f7c3/twitter.png" alt="Twitter" />
+            </a>
+            <a href="https://www.instagram.com/spoo.me" target="_blank" rel="noopener">
+                <img src="https://img.icons8.com/fluency-systems-filled/30/e8f7c3/instagram-new.png" alt="Facebook" />
+            </a>
+        </div>
+    </footer>
+
+    {% block custom_js_scripts %}{% endblock %}
+
+    <script src="{{ url_for('static', path='js/contacts-popup.js') }}?v=1" defer=""></script>
+    <script src="{{ url_for('static', path='js/header.js') }}?v=6" defer=""></script>
+
+</body>
+
+</html>

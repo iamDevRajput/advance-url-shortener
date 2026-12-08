@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+
+{% block title %}Report URL - spoo.me{% endblock %}
+
+{% block meta %}
+    <meta name="description" content="Report URLs that are not working or are malicious. We will take action on the reported URLs.">
+    <link rel="canonical" href="https://spoo.me/report">
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://spoo.me/report" />
+    <meta property="og:title" content="Contact us - spoo.me" />
+    <meta property="og:description" content="Report URLs that are not working or are malicious. We will take action on the reported URLs." />
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://spoo.me/report" />
+    <meta property="twitter:title" content="Contact us - spoo.me" />
+    <meta property="twitter:description" content="Report URLs that are not working or are malicious. We will take action on the reported URLs." />
+    <meta property="twitter:domain" content="https://spoo.me">
+    <meta content="#662ff4" name="theme-color">
+    <meta name="moz-appearance" content="#662ff4">
+    <meta content="#662ff4" name="msapplication-TileColor">
+{% endblock %}
+
+{% block head_css %}
+    <link rel="stylesheet" href="{{ url_for('static', path='css/report.css') }}?v=3">
+{% endblock %}
+
+{% block content %}
+    <h1 style="font-weight: bold;">Report URL</h1>
+    <form id="reportForm" action="/report" method="post" onsubmit="return validateMessage();">
+        <p id="url-error"></p>
+        {% if error %}<script>document.addEventListener('DOMContentLoaded', function () { showNotification({{ error | tojson }}, 'error', 10000); });</script>{% endif %}
+        {% if success %}<script>document.addEventListener('DOMContentLoaded', function () { showNotification({{ success | tojson }}, 'success', 10000); });</script>{% endif %}
+        <div class="buttonIn">
+            <div id="input-prefix"><span>{{ host_url }}</span></div>
+            <input type="text" id="alias" name="short_code" placeholder="short-code" value="{{ short_code }}" required>
+        </div>
+        <textarea id="message" name="reason" placeholder="Reason for Reporting this Short URL" required>{{ reason }}</textarea>
+        {% if hcaptcha_sitekey %}
+        <button type="submit" class="h-captcha" data-sitekey="{{ hcaptcha_sitekey }}" data-callback="onSubmit"><img alt="hCaptcha Logo" src="{{ url_for('static', path='images/hcaptcha.png') }}">Report</button>
+        {% else %}
+        <button type="submit">Report</button>
+        {% endif %}
+    </form>
+{% endblock %}
+
+{% block scripts %}
+    {% if hcaptcha_sitekey %}
+    <script src="https://js.hcaptcha.com/1/api.js" async defer></script>
+    {% endif %}
+    <script>
+        function onSubmit(token) {
+            if (!validateMessage()) { return; }
+            document.getElementById('reportForm').submit();
+        }
+        function validateMessage() {
+            var message = document.getElementById('message').value;
+            message = message.trim();
+            if (message.length < 20) { showNotification("Message should be at least 20 characters long", 'warning', 10000); return false; }
+            else { return true; }
+        }
+        const inputBox = document.querySelector('#alias');
+        inputBox.addEventListener('focus', (e) => { document.querySelector('.buttonIn').classList.add('focus'); });
+        inputBox.addEventListener('blur', (e) => { document.querySelector('.buttonIn').classList.remove('focus'); });
+    </script>
+{% endblock %}

@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+
+{% block title %}Account scheduled for deletion - spoo.me{% endblock %}
+{% block preview %}Your spoo.me account is scheduled for deletion on {{ purge_date }}{% endblock %}
+
+{% block hero_icon %}
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
+    <tbody>
+        <tr>
+            <td>
+                <div class="icon-box-danger" style="width:40px;height:40px;line-height:38px;font-size:0;background-color:#fef2f2;border:1px solid #fecaca;border-radius:10px;text-align:center;box-sizing:border-box;">
+                    <img src="{{ app_url }}/static/images/email/trash.png" alt="" width="20" height="20" style="display:inline-block;vertical-align:middle;width:20px;height:20px;border:0;" />
+                </div>
+            </td>
+        </tr>
+    </tbody>
+</table>
+{% endblock %}
+
+{% block content %}
+<h1 class="ink-primary" style="margin:0 0 14px 0;font-size:22px;line-height:28px;font-weight:500;letter-spacing:-0.02em;color:#111113;">
+    Account scheduled for deletion
+</h1>
+<p class="ink-body" style="margin:0 0 16px 0;font-size:15px;line-height:24px;color:#27272a;">
+    Hello,
+</p>
+<p class="ink-body" style="margin:0 0 24px 0;font-size:15px;line-height:24px;color:#27272a;">
+    We received a request to permanently delete your spoo.me account. Your account and data are scheduled to be erased on:
+</p>
+
+<table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="surface-panel" style="border-collapse:separate;border-spacing:0;background-color:#fafafa;border:1px solid #e4e4e7;border-radius:8px;margin-bottom:24px;">
+    <tbody>
+        <tr>
+            <td style="padding:16px 20px;font-family:-apple-system,BlinkMacSystemFont,'Geist','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+                <p class="ink-muted" style="margin:0 0 4px 0;font-size:12px;line-height:16px;font-weight:500;color:#63636b;">
+                    Scheduled deletion date
+                </p>
+                <p class="ink-primary" style="margin:0;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:15px;line-height:22px;font-weight:500;color:#111113;">
+                    {{ purge_date }}
+                </p>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<p class="ink-body" style="margin:0 0 16px 0;font-size:15px;line-height:24px;color:#27272a;">
+    Once that date passes, your account, your short links, and all of their analytics data will be permanently erased. This cannot be undone.
+</p>
+
+<p class="ink-body" style="margin:0 0 24px 0;font-size:15px;line-height:24px;color:#27272a;">
+    {% if restore_url %}Changed your mind? You can cancel the deletion any time before the date above by clicking the button below. If your account has a password, you can also cancel by logging back in via the restore option on the login page.{% else %}Changed your mind? Signing in normally is blocked while the deletion is pending, but you can cancel it any time before the date above: log back in via the restore option on the login page.{% endif %}
+</p>
+
+<table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin-bottom:24px;border-collapse:separate;">
+    <tbody>
+        <tr>
+            <td align="center" bgcolor="#111113" class="btn-primary-cell" style="background-color:#111113;border-radius:8px;mso-padding-alt:11px 18px;">
+                <a href="{{ restore_url or (app_url ~ '/login') }}" target="_blank" class="btn-primary" style="display:inline-block;background-color:#111113;border:1px solid #111113;color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'Geist','Inter','Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:14px;font-weight:500;line-height:20px;letter-spacing:-0.01em;padding:11px 18px;border-radius:8px;text-decoration:none;">
+                    <span style="color:#ffffff;">{% if restore_url %}Cancel account deletion{% else %}Restore my account{% endif %}</span>
+                </a>
+            </td>
+        </tr>
+    </tbody>
+</table>
+
+<p class="ink-muted" style="margin:0 0 16px 0;font-size:14px;line-height:22px;color:#63636b;">
+    If you did not request this, email <a href="mailto:support@spoo.me" class="link-accent" style="color:#7c3aed;text-decoration:none;" target="_blank">support@spoo.me</a> immediately.
+</p>
+
+<p class="ink-muted" style="margin:0;font-size:14px;line-height:22px;color:#63636b;">
+    Support Team, spoo.me
+</p>
+{% endblock %}

@@ -1,0 +1,633 @@
+{% extends "dashboard/base.html" %}
+
+{% block title %}Statistics Dashboard{% endblock %}
+
+{% block head_css %}
+<link rel="stylesheet" href="{{ url_for('static', path='css/dashboard/statistics.css') }}?v=9">
+<link rel="stylesheet" href="{{ url_for('static', path='css/dashboard/dateRangePicker.css') }}?v=1">
+<!-- <link rel="stylesheet" type="text/css" -->
+<!-- href="https://cdn.jsdelivr.net/gh/spoo-me/spoo/static/css/anychart-ui.min.css" /> -->
+<link rel="stylesheet" type="text/css" href="{{ url_for('static', path='css/anychart-ui.min.css') }}?v=1" />
+<link rel="stylesheet" type="text/css"
+    href="https://cdn.anychart.com/releases/8.12.1/fonts/css/anychart-font.min.css" />
+{% endblock %}
+
+{% block content %}
+<div class="statistics-dashboard">
+
+    <!-- Page Header -->
+    <div class="page-header">
+        <div class="page-header-content">
+            <div class="page-header-text">
+                <h1 class="page-title">Analytics</h1>
+                <p class="page-subtitle">Monitor your link performance and user engagement metrics.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Controls Bar -->
+    <div class="controls-bar">
+        <div class="controls-left">
+            <div class="filters-dropdown-container dropdown" data-dropdown>
+                <button type="button" class="filters-btn dropdown-trigger" data-dropdown-trigger>
+                    <i class="ti ti-filter"></i>
+                    <span class="filters-text">Filters</span>
+                    <span class="active-filters-count" style="display: none;">0</span>
+                    <i class="ti ti-chevron-down filters-chevron"></i>
+                </button>
+
+                <!-- Floating Filters Dropdown -->
+                <div class="filters-dropdown" data-dropdown-menu>
+                    <div class="sheet-handle" aria-hidden="true"></div>
+                    <!-- Main Filter Types List -->
+                    <div class="filter-types-list">
+                        <div class="filter-type-item" data-filter="browser">
+                            <div class="filter-type-content">
+                                <div class="filter-type-info">
+                                    <i class="ti ti-browser"></i>
+                                    <span class="filter-type-label">Browsers</span>
+                                </div>
+                                <div class="filter-type-status">
+                                    <span class="filter-count">All</span>
+                                    <i class="ti ti-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="filter-type-item" data-filter="os">
+                            <div class="filter-type-content">
+                                <div class="filter-type-info">
+                                    <i class="ti ti-device-desktop"></i>
+                                    <span class="filter-type-label">Operating Systems</span>
+                                </div>
+                                <div class="filter-type-status">
+                                    <span class="filter-count">All</span>
+                                    <i class="ti ti-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Device filter disabled - reliable device detection not available yet -->
+
+                        <div class="filter-type-item" data-filter="country">
+                            <div class="filter-type-content">
+                                <div class="filter-type-info">
+                                    <i class="ti ti-world"></i>
+                                    <span class="filter-type-label">Countries</span>
+                                </div>
+                                <div class="filter-type-status">
+                                    <span class="filter-count">All</span>
+                                    <i class="ti ti-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="filter-type-item" data-filter="city">
+                            <div class="filter-type-content">
+                                <div class="filter-type-info">
+                                    <i class="ti ti-building"></i>
+                                    <span class="filter-type-label">Cities</span>
+                                </div>
+                                <div class="filter-type-status">
+                                    <span class="filter-count">All</span>
+                                    <i class="ti ti-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="filter-type-item" data-filter="referrer">
+                            <div class="filter-type-content">
+                                <div class="filter-type-info">
+                                    <i class="ti ti-external-link"></i>
+                                    <span class="filter-type-label">Referrers</span>
+                                </div>
+                                <div class="filter-type-status">
+                                    <span class="filter-count">All</span>
+                                    <i class="ti ti-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="filter-type-item" data-filter="short_code">
+                            <div class="filter-type-content">
+                                <div class="filter-type-info">
+                                    <i class="ti ti-key"></i>
+                                    <span class="filter-type-label">Short URLs</span>
+                                </div>
+                                <div class="filter-type-status">
+                                    <span class="filter-count">All</span>
+                                    <i class="ti ti-chevron-right"></i>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="filter-type-item clear-all-item">
+                            <div class="filter-type-content">
+                                <div class="filter-type-info">
+                                    <i class="ti ti-x"></i>
+                                    <span class="filter-type-label">Clear All Filters</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Filter Values View -->
+                    <div class="filter-values-view" style="display: none;">
+                        <div class="filter-values-top">
+                            <button class="back-btn" type="button">
+                                <i class="ti ti-arrow-left"></i>
+                            </button>
+                            <div class="filter-values-search">
+                                <i class="ti ti-search"></i>
+                                <input type="text" placeholder="Search..." class="values-search-input">
+                            </div>
+                        </div>
+
+                        <div class="filter-values-list">
+                            <!-- Values will be populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="controls-actions">
+            <div id="dateRangeContainer"></div>
+            <div class="export-btn-wrapper dropdown" data-dropdown>
+                <button type="button" class="export-btn dropdown-trigger" data-dropdown-trigger title="Export">
+                    <i class="ti ti-download"></i>
+                </button>
+                <div class="dropdown-menu dropdown-menu--align-right export-menu" id="exportDropdownMenu" data-dropdown-menu>
+                    <button type="button" class="dropdown-item" data-value="json" data-format="json">
+                        <i class="ti ti-file-type-json"></i>
+                        <span>Export as JSON</span>
+                    </button>
+                    <button type="button" class="dropdown-item" data-value="csv" data-format="csv">
+                        <i class="ti ti-file-type-csv"></i>
+                        <span>Export as CSV</span>
+                    </button>
+                    <button type="button" class="dropdown-item" data-value="xlsx" data-format="xlsx">
+                        <i class="ti ti-file-type-xls"></i>
+                        <span>Export as Excel</span>
+                    </button>
+                    <button type="button" class="dropdown-item" data-value="xml" data-format="xml">
+                        <i class="ti ti-file-type-xml"></i>
+                        <span>Export as XML</span>
+                    </button>
+                </div>
+            </div>
+            <div class="refresh-control">
+                <button class="refresh-btn" type="button" title="Refresh">
+                    <i class="ti ti-refresh"></i>
+                </button>
+                <div class="separator"></div>
+                <div class="auto-refresh-dropdown dropdown" data-dropdown>
+                    <button class="auto-refresh-btn dropdown-trigger" type="button" data-dropdown-trigger>
+                        Off <i class="ti ti-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-menu dropdown-menu--align-right auto-refresh-menu" data-dropdown-menu>
+                        <div class="sheet-handle" aria-hidden="true"></div>
+                        <button type="button" class="dropdown-item" data-value="0" data-interval="0">Off</button>
+                        <button type="button" class="dropdown-item" data-value="60" data-interval="60">1m</button>
+                        <button type="button" class="dropdown-item" data-value="300" data-interval="300">5m</button>
+                        <button type="button" class="dropdown-item" data-value="900" data-interval="900">15m</button>
+                        <button type="button" class="dropdown-item" data-value="1800" data-interval="1800">30m</button>
+                        <button type="button" class="dropdown-item" data-value="3600" data-interval="3600">1h</button>
+                        <button type="button" class="dropdown-item" data-value="7200" data-interval="7200">2h</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Stats Row -->
+    <div class="main-stats-container">
+        <div class="card-parent clicks-counter-parent">
+            <div class="clicks-counter-section">
+                <div class="chart-header">
+                    <h2>Clicks Over Time</h2>
+                    <div class="chart-actions">
+                        <div class="view-toggle" data-chart="timeSeriesChart" role="group" aria-label="Toggle chart or table view">
+                            <button class="view-toggle-btn active" data-view="chart" aria-pressed="true" title="Chart view">
+                                <i class="ti ti-chart-line"></i>
+                            </button>
+                            <button class="view-toggle-btn" data-view="table" aria-pressed="false" title="Table view">
+                                <i class="ti ti-table"></i>
+                            </button>
+                        </div>
+                        <div class="cascade-select dropdown" data-chart="timeSeriesChart" data-dropdown>
+                            <button type="button" class="cascade-btn dropdown-trigger" data-dropdown-trigger data-value="compare" title="Compare Both">
+                                <i class="ti ti-switch-3"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu--align-right cascade-menu" data-dropdown-menu>
+                                <button type="button" class="dropdown-item" data-value="total">
+                                    <i class="ti ti-chart-line"></i>
+                                    <span>Total Clicks</span>
+                                </button>
+                                <button type="button" class="dropdown-item" data-value="unique">
+                                    <i class="ti ti-users"></i>
+                                    <span>Unique Clicks</span>
+                                </button>
+                                <button type="button" class="dropdown-item is-active" data-value="compare">
+                                    <i class="ti ti-switch-3"></i>
+                                    <span>Compare Both</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="timeSeriesChart" class="stats-chart"></canvas>
+                    <div class="chart-empty-state hidden" id="timeSeriesChart-empty">
+                        <div class="empty-state-icon"><i class="ti ti-chart-line"></i></div>
+                        <h3 class="empty-state-title">No Click Data Yet</h3>
+                        <p class="empty-state-description">Start sharing your short links to see click analytics appear
+                            here</p>
+                        <a href="/dashboard/links" class="empty-state-action">
+                            <i class="ti ti-link"></i>
+                            <span>View My Links</span>
+                        </a>
+                    </div>
+                    <div class="stats-table" id="timeSeriesTable" style="display: none;">
+                        <div class="table-header">
+                            <div class="header-cell col-date">Date</div>
+                            <div class="header-cell col-clicks">Total Clicks</div>
+                            <div class="header-cell col-unique">Unique Clicks</div>
+                        </div>
+                        <div class="table-body" id="timeSeriesTableBody"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="summary-stats">
+            <div class="card-parent">
+                <div class="stat-card">
+                    <div class="stat-value" id="totalClicks">0</div>
+                    <div class="stat-label">Total Clicks</div>
+                </div>
+            </div>
+            <div class="card-parent">
+                <div class="stat-card">
+                    <div class="stat-value" id="uniqueClicks">0</div>
+                    <div class="stat-label">Unique Visitors</div>
+                </div>
+            </div>
+            <div class="card-parent">
+                <div class="stat-card">
+                    <div class="stat-value" id="clickRate">0%</div>
+                    <div class="stat-label">Unique Rate</div>
+                </div>
+            </div>
+            <div class="card-parent">
+                <div class="stat-card">
+                    <div class="stat-value" id="redirectionTime">0</div>
+                    <div class="stat-label">Avg Redirection Time</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Container - Row 1: Short URLs and Referrers -->
+    <div class="charts-container">
+        <div class="card-parent chart-section-parent">
+            <div class="chart-section key-data">
+                <div class="chart-header">
+                    <h2>Short URLs</h2>
+                    <div class="chart-actions">
+                        <div class="view-toggle" data-chart="keyChart" role="group" aria-label="Toggle chart or table view">
+                            <button class="view-toggle-btn active" data-view="chart" aria-pressed="true" title="Chart view">
+                                <i class="ti ti-chart-bar"></i>
+                            </button>
+                            <button class="view-toggle-btn" data-view="table" aria-pressed="false" title="Table view">
+                                <i class="ti ti-table"></i>
+                            </button>
+                        </div>
+                        <div class="cascade-select dropdown" data-chart="keyChart" data-dropdown>
+                            <button type="button" class="cascade-btn dropdown-trigger" data-dropdown-trigger data-value="compare" title="Compare Both">
+                                <i class="ti ti-switch-3"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu--align-right cascade-menu" data-dropdown-menu>
+                                <button type="button" class="dropdown-item" data-value="total">
+                                    <i class="ti ti-chart-bar"></i>
+                                    <span>Total Clicks</span>
+                                </button>
+                                <button type="button" class="dropdown-item" data-value="unique">
+                                    <i class="ti ti-users"></i>
+                                    <span>Unique Clicks</span>
+                                </button>
+                                <button type="button" class="dropdown-item is-active" data-value="compare">
+                                    <i class="ti ti-switch-3"></i>
+                                    <span>Compare Both</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="keyChart" class="stats-chart"></canvas>
+                    <div class="chart-empty-state hidden" id="keyChart-empty">
+                        <div class="empty-state-icon"><i class="ti ti-link"></i></div>
+                        <h3 class="empty-state-title">No Short Links Found</h3>
+                        <p class="empty-state-description">Create your first short link to start tracking performance
+                        </p>
+                    </div>
+                    <div class="stats-table" id="keyTable" style="display: none;">
+                        <div class="table-header">
+                            <div class="header-cell col-key">Key</div>
+                            <div class="header-cell col-clicks">Total Clicks</div>
+                            <div class="header-cell col-unique">Unique Clicks</div>
+                        </div>
+                        <div class="table-body" id="keyTableBody"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-parent chart-section-parent">
+            <div class="chart-section referrer-data">
+                <div class="chart-header">
+                    <h2>Referrers</h2>
+                    <div class="chart-actions">
+                        <div class="view-toggle" data-chart="referrerChart" role="group" aria-label="Toggle chart or table view">
+                            <button class="view-toggle-btn active" data-view="chart" aria-pressed="true" title="Chart view">
+                                <i class="ti ti-chart-bar"></i>
+                            </button>
+                            <button class="view-toggle-btn" data-view="table" aria-pressed="false" title="Table view">
+                                <i class="ti ti-table"></i>
+                            </button>
+                        </div>
+                        <div class="cascade-select dropdown" data-chart="referrerChart" data-dropdown>
+                            <button type="button" class="cascade-btn dropdown-trigger" data-dropdown-trigger data-value="compare" title="Total vs Unique">
+                                <i class="ti ti-switch-3"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu--align-right cascade-menu" data-dropdown-menu>
+                                <button type="button" class="dropdown-item" data-value="total">
+                                    <i class="ti ti-chart-bar"></i>
+                                    <span>Total Clicks</span>
+                                </button>
+                                <button type="button" class="dropdown-item" data-value="unique">
+                                    <i class="ti ti-users"></i>
+                                    <span>Unique Clicks</span>
+                                </button>
+                                <button type="button" class="dropdown-item is-active" data-value="compare">
+                                    <i class="ti ti-switch-3"></i>
+                                    <span>Total vs Unique</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="referrerChart" class="stats-chart"></canvas>
+                    <div class="chart-empty-state hidden" id="referrerChart-empty">
+                        <div class="empty-state-icon"><i class="ti ti-world"></i></div>
+                        <h3 class="empty-state-title">No Referrer Data</h3>
+                        <p class="empty-state-description">Referrer information will appear once people click your links
+                        </p>
+                    </div>
+                    <div class="stats-table" id="referrerTable" style="display: none;">
+                        <div class="table-header">
+                            <div class="header-cell col-referrer">Host</div>
+                            <div class="header-cell col-clicks">Total Clicks</div>
+                            <div class="header-cell col-unique">Unique Clicks</div>
+                        </div>
+                        <div class="table-body" id="referrerTableBody"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Container - Row 2: Browsers and Platforms -->
+    <div class="charts-container">
+        <div class="card-parent chart-section-parent">
+            <div class="chart-section browsers-data">
+                <div class="chart-header">
+                    <h2>Browsers</h2>
+                    <div class="chart-actions">
+                        <div class="view-toggle" data-chart="browserChart" role="group" aria-label="Toggle chart or table view">
+                            <button class="view-toggle-btn active" data-view="chart" aria-pressed="true" title="Chart view">
+                                <i class="ti ti-chart-pie"></i>
+                            </button>
+                            <button class="view-toggle-btn" data-view="table" aria-pressed="false" title="Table view">
+                                <i class="ti ti-table"></i>
+                            </button>
+                        </div>
+                        <div class="cascade-select dropdown" data-chart="browserChart" data-dropdown>
+                            <button type="button" class="cascade-btn dropdown-trigger" data-dropdown-trigger data-value="compare" title="Total vs Unique">
+                                <i class="ti ti-switch-3"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu--align-right cascade-menu" data-dropdown-menu>
+                                <button type="button" class="dropdown-item" data-value="total">
+                                    <i class="ti ti-chart-bar"></i>
+                                    <span>Total Clicks</span>
+                                </button>
+                                <button type="button" class="dropdown-item" data-value="unique">
+                                    <i class="ti ti-users"></i>
+                                    <span>Unique Clicks</span>
+                                </button>
+                                <button type="button" class="dropdown-item is-active" data-value="compare">
+                                    <i class="ti ti-switch-3"></i>
+                                    <span>Total vs Unique</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="browserChart" class="stats-chart"></canvas>
+                    <div class="chart-empty-state hidden" id="browserChart-empty">
+                        <div class="empty-state-icon"><i class="ti ti-browser"></i></div>
+                        <h3 class="empty-state-title">No Browser Data</h3>
+                        <p class="empty-state-description">Browser analytics will show when users click your links</p>
+                    </div>
+                    <div class="stats-table" id="browserTable" style="display: none;">
+                        <div class="table-header">
+                            <div class="header-cell col-browser">Name</div>
+                            <div class="header-cell col-clicks">Total Clicks</div>
+                            <div class="header-cell col-unique">Unique Clicks</div>
+                        </div>
+                        <div class="table-body" id="browserTableBody"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-parent chart-section-parent">
+            <div class="chart-section os-data">
+                <div class="chart-header">
+                    <h2>Platforms</h2>
+                    <div class="chart-actions">
+                        <div class="view-toggle" data-chart="osChart" role="group" aria-label="Toggle chart or table view">
+                            <button class="view-toggle-btn active" data-view="chart" aria-pressed="true" title="Chart view">
+                                <i class="ti ti-chart-pie"></i>
+                            </button>
+                            <button class="view-toggle-btn" data-view="table" aria-pressed="false" title="Table view">
+                                <i class="ti ti-table"></i>
+                            </button>
+                        </div>
+                        <div class="cascade-select dropdown" data-chart="osChart" data-dropdown>
+                            <button type="button" class="cascade-btn dropdown-trigger" data-dropdown-trigger data-value="compare" title="Total vs Unique">
+                                <i class="ti ti-switch-3"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu--align-right cascade-menu" data-dropdown-menu>
+                                <button type="button" class="dropdown-item" data-value="total">
+                                    <i class="ti ti-chart-bar"></i>
+                                    <span>Total Clicks</span>
+                                </button>
+                                <button type="button" class="dropdown-item" data-value="unique">
+                                    <i class="ti ti-users"></i>
+                                    <span>Unique Clicks</span>
+                                </button>
+                                <button type="button" class="dropdown-item is-active" data-value="compare">
+                                    <i class="ti ti-switch-3"></i>
+                                    <span>Total vs Unique</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="osChart" class="stats-chart"></canvas>
+                    <div class="chart-empty-state hidden" id="osChart-empty">
+                        <div class="empty-state-icon"><i class="ti ti-device-desktop"></i></div>
+                        <h3 class="empty-state-title">No Platform Data</h3>
+                        <p class="empty-state-description">Operating system stats will populate as users engage with
+                            your links</p>
+                    </div>
+                    <div class="stats-table" id="osTable" style="display: none;">
+                        <div class="table-header">
+                            <div class="header-cell col-platform">Name</div>
+                            <div class="header-cell col-clicks">Total Clicks</div>
+                            <div class="header-cell col-unique">Unique Clicks</div>
+                        </div>
+                        <div class="table-body" id="osTableBody"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Container - Row 3: Cities and Countries -->
+    <div class="charts-container">
+        <div class="card-parent chart-section-parent">
+            <div class="chart-section city-data">
+                <div class="chart-header">
+                    <h2>Cities</h2>
+                    <div class="chart-actions">
+                        <div class="view-toggle" data-chart="cityChart" role="group" aria-label="Toggle chart or table view">
+                            <button class="view-toggle-btn active" data-view="chart" aria-pressed="true" title="Chart view">
+                                <i class="ti ti-chart-bar"></i>
+                            </button>
+                            <button class="view-toggle-btn" data-view="table" aria-pressed="false" title="Table view">
+                                <i class="ti ti-table"></i>
+                            </button>
+                        </div>
+                        <div class="cascade-select dropdown" data-chart="cityChart" data-dropdown>
+                            <button type="button" class="cascade-btn dropdown-trigger" data-dropdown-trigger data-value="compare" title="Total vs Unique">
+                                <i class="ti ti-switch-3"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu--align-right cascade-menu" data-dropdown-menu>
+                                <button type="button" class="dropdown-item" data-value="total">
+                                    <i class="ti ti-chart-bar"></i>
+                                    <span>Total Clicks</span>
+                                </button>
+                                <button type="button" class="dropdown-item" data-value="unique">
+                                    <i class="ti ti-users"></i>
+                                    <span>Unique Clicks</span>
+                                </button>
+                                <button type="button" class="dropdown-item is-active" data-value="compare">
+                                    <i class="ti ti-switch-3"></i>
+                                    <span>Total vs Unique</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="cityChart" class="stats-chart"></canvas>
+                    <div class="chart-empty-state hidden" id="cityChart-empty">
+                        <div class="empty-state-icon"><i class="ti ti-building"></i></div>
+                        <h3 class="empty-state-title">No City Data</h3>
+                        <p class="empty-state-description">Geographic data from cities will display when visitors click
+                            your links</p>
+                    </div>
+                    <div class="stats-table" id="cityTable" style="display: none;">
+                        <div class="table-header">
+                            <div class="header-cell col-city">Name</div>
+                            <div class="header-cell col-clicks">Total Clicks</div>
+                            <div class="header-cell col-unique">Unique Clicks</div>
+                        </div>
+                        <div class="table-body" id="cityTableBody"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-parent chart-section-parent">
+            <div class="chart-section country-data">
+                <div class="chart-header">
+                    <h2>Countries</h2>
+                    <div class="chart-actions">
+                        <div class="view-toggle" data-chart="countryChart" role="group" aria-label="Toggle chart or table view">
+                            <button class="view-toggle-btn active" data-view="chart" aria-pressed="true" title="Chart view">
+                                <i class="ti ti-chart-bar"></i>
+                            </button>
+                            <button class="view-toggle-btn" data-view="table" aria-pressed="false" title="Table view">
+                                <i class="ti ti-table"></i>
+                            </button>
+                        </div>
+                        <div class="cascade-select dropdown" data-chart="countryChart" data-dropdown>
+                            <button type="button" class="cascade-btn dropdown-trigger" data-dropdown-trigger data-value="total" title="Total Clicks">
+                                <i class="ti ti-chart-bar"></i>
+                            </button>
+                            <div class="dropdown-menu dropdown-menu--align-right cascade-menu" data-dropdown-menu>
+                                <button type="button" class="dropdown-item is-active" data-value="total">
+                                    <i class="ti ti-chart-bar"></i>
+                                    <span>Total Clicks</span>
+                                </button>
+                                <button type="button" class="dropdown-item" data-value="unique">
+                                    <i class="ti ti-users"></i>
+                                    <span>Unique Clicks</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-container" id="country-container">
+                    <div id="countryChart" class="stats-chart"></div>
+                    <div class="chart-empty-state hidden" id="countryChart-empty">
+                        <div class="empty-state-icon"><i class="ti ti-map"></i></div>
+                        <h3 class="empty-state-title">No Country Data</h3>
+                        <p class="empty-state-description">Country data will display once visitors engage with your
+                            links</p>
+                    </div>
+                    <div class="stats-table" id="countryTable" style="display: none;">
+                        <div class="table-header">
+                            <div class="header-cell col-country">Name</div>
+                            <div class="header-cell col-clicks">Total Clicks</div>
+                            <div class="header-cell col-unique">Unique Clicks</div>
+                        </div>
+                        <div class="table-body" id="countryTableBody"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', path='js/sheet-handle.js') }}?v=1"></script>
+<script src="https://cdn.jsdelivr.net/npm/dayjs@1/dayjs.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/dayjs@1/plugin/relativeTime.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="https://cdn.anychart.com/releases/8.12.1/js/anychart-core.min.js"></script>
+<script src="https://cdn.anychart.com/releases/8.12.1/js/anychart-map.min.js"></script>
+<script src="https://cdn.anychart.com/releases/8.12.1/geodata/custom/world/world.js"></script>
+<script src="https://cdn.anychart.com/releases/8.12.1/js/anychart-data-adapter.min.js"></script>
+<script src="https://cdn.anychart.com/releases/8.12.1/js/anychart-exports.min.js"></script>
+<script src="https://cdn.anychart.com/releases/8.12.1/js/anychart-ui.min.js"></script>
+<script src="{{ url_for('static', path='js/dashboard/dateRangePicker.js') }}?v=1"></script>
+<script src="{{ url_for('static', path='js/dashboard/statistics.js') }}?v=13"></script>
+{% endblock %}

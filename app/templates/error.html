@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+
+{% block title %}Error{% endblock %}
+
+{% block meta %}
+    <meta name="description" content="Oops! Something went wrong." />
+    <meta property="og:title" content="Error - spoo.me">
+    <meta property="og:description" content="Oops! Something went wrong.">
+    <meta property="og:image:url" content="https://spoo.me/static/images/error-gradient.jpg">
+    <meta property="og:url" content="https://spoo.me/error">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Error - spoo.me">
+    <meta name="twitter:description" content="Oops! Something went wrong.">
+    <meta name="twitter:image:url" content="https://spoo.me/static/images/favicon-error.png">
+    <meta property="twitter:domain" content="https://spoo.me">
+{% endblock %}
+
+{% block head_css %}
+    <link rel="stylesheet" href="{{ url_for('static', path='css/error.css') }}?v=2">
+{% endblock %}
+
+{% block content %}
+    <div class="gif-upper"><img class="gif" src="https://i.ibb.co/BBQgtVS/error.webp" alt="404 GIF" loading="lazy"></div>
+    <div class="error-message">
+        <div class="error-text">{{ error_code }}, {{ error_message }}</div>
+        {% if error_appeal %}
+        <div class="error-appeal">{{ error_appeal }}
+            <a href="{{ error_appeal_href }}">{{ error_appeal_link }}</a>.
+        </div>
+        {% endif %}
+    </div>
+{% endblock %}
