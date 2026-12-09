@@ -1,21 +1,21 @@
 {% extends "base.html" %}
 
-{% block title %}Advanced URL Statistics - Spoo.me{% endblock %}
+{% block title %}Advanced URL Statistics - {{ app_name }}{% endblock %}
 
 {% block meta %}
-    <meta name="description" content="Unlock insights with spoo.me's URL statistics page. Track link performance, monitor clicks, and gauge audience engagement effortlessly. Make informed decisions to optimize your online presence with our user-friendly analytics interface.">
-    <link rel="canonical" href="https://spoo.me/stats">
+    <meta name="description" content="Unlock insights with {{ app_name }}'s URL statistics page. Track link performance, monitor clicks, and gauge audience engagement effortlessly.">
+    <link rel="canonical" href="{{ app_url }}/stats">
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://spoo.me/stats" />
-    <meta property="og:title" content="Advanced URL Statistics - Spoo.me" />
-    <meta property="og:description" content="Unlock insights with spoo.me's URL statistics page. Track link performance, monitor clicks, and gauge audience engagement effortlessly. Make informed decisions to optimize your online presence with our user-friendly analytics interface" />
-    <meta property="og:image" content="https://spoo.me/static/images/stats-banner.webp" />
+    <meta property="og:url" content="{{ app_url }}/stats" />
+    <meta property="og:title" content="Advanced URL Statistics - {{ app_name }}" />
+    <meta property="og:description" content="Unlock insights with {{ app_name }}'s URL statistics page. Track link performance, monitor clicks, and gauge audience engagement effortlessly." />
+    <meta property="og:image" content="{{ app_url }}/static/images/stats-banner.webp" />
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://spoo.me/stats" />
-    <meta property="twitter:title" content="Advanced URL Statistics - Spoo.me" />
-    <meta property="twitter:description" content="Unlock insights with spoo.me's URL statistics page. Track link performance, monitor clicks, and gauge audience engagement effortlessly. Make informed decisions to optimize your online presence with our user-friendly analytics interface" />
-    <meta property="twitter:image" content="https://spoo.me/static/images/stats-banner.webp" />
-    <meta property="twitter:domain" content="https://spoo.me">
+    <meta property="twitter:url" content="{{ app_url }}/stats" />
+    <meta property="twitter:title" content="Advanced URL Statistics - {{ app_name }}" />
+    <meta property="twitter:description" content="Unlock insights with {{ app_name }}'s URL statistics page. Track link performance, monitor clicks, and gauge audience engagement effortlessly." />
+    <meta property="twitter:image" content="{{ app_url }}/static/images/stats-banner.webp" />
+    <meta property="twitter:domain" content="{{ app_url }}">
     <meta content="#6af5dd" name="theme-color">
     <meta name="moz-appearance" content="#6af5dd">
     <meta content="#6af5dd" name="msapplication-TileColor">
@@ -24,7 +24,7 @@
 {% block head_css %}
     <link rel="stylesheet" href="{{ url_for('static', path='css/stats-view.css') }}?v=13">
     <link rel="stylesheet" href="{{ url_for('static', path='css/prism-duotone-dark.css') }}?v=1">
-    <link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/spoo-me/spoo/static/css/anychart-ui.min.css" />
+    <link rel="stylesheet" type="text/css" href="{{ url_for('static', path='css/anychart-ui.min.css') }}?v=1" />
     <link rel="stylesheet" type="text/css" href="https://cdn.anychart.com/releases/8.12.1/fonts/css/anychart-font.min.css" />
 {% endblock %}
 
@@ -180,7 +180,7 @@
                 <div class="qr-code-upper">
                     <div id="qr-code-container">
                         <img class="qrcode" id="qrcode" alt="Qr Code for Sharing the ShortURL"
-                            src="https://qr.spoo.me/api/v1/gradient?content={{ host_url }}stats/{{json_data['short_code']}}" loading="lazy">
+                            src="/qr/image?content={{ (host_url ~ 'stats/' ~ json_data['short_code']) | urlencode }}&size=280" loading="lazy">
                         <span id="qrcode-overlay">Download</span>
                     </div>
                 </div>
@@ -902,7 +902,7 @@
 
                     const tld = format === 'csv' ? 'zip' : format;
                     link.href = url;
-                    link.download = `${format}-spoo-me-export-{{ json_data['short_code'] }}.${tld}`;
+                    link.download = `${format}-snaplink-export-{{ json_data['short_code'] }}.${tld}`;
                     document.body.appendChild(link);
 
                     link.click();

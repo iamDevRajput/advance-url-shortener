@@ -104,12 +104,12 @@ class TestDeletionEmails:
         )
         assert result is True
         payload = self._sent_payload(http)
-        assert payload["subject"] == "Your spoo.me account is scheduled for deletion"
+        assert payload["subject"] == "Your SnapLink account is scheduled for deletion"
         for body in (payload["htmlbody"], payload["textbody"]):
             assert "August 26, 2026 at 14:03 UTC" in body
-            assert "support@spoo.me" in body
+            assert "support@snaplink.local" in body
             assert "restore option" in body
-            assert "Support Team, spoo.me" in body
+            assert "Support Team, SnapLink" in body
         # Restore path points at the frontend login page.
         assert "https://spoo.me/login" in payload["htmlbody"]
 
@@ -138,24 +138,24 @@ class TestDeletionEmails:
         result = await provider.send_erasure_confirmation("user@example.com")
         assert result is True
         payload = self._sent_payload(http)
-        assert payload["subject"] == "Your spoo.me account has been deleted"
+        assert payload["subject"] == "Your SnapLink account has been deleted"
         for body in (payload["htmlbody"], payload["textbody"]):
             assert "permanently deleted" in body
             assert "15 days" in body
-            assert "Support Team, spoo.me" in body
+            assert "Support Team, SnapLink" in body
 
     async def test_deletion_cancelled_subject_and_copy(self):
         provider, http = self._make()
         result = await provider.send_deletion_cancelled("user@example.com")
         assert result is True
         payload = self._sent_payload(http)
-        assert payload["subject"] == "Your spoo.me account deletion was cancelled"
+        assert payload["subject"] == "Your SnapLink account deletion was cancelled"
         for body in (payload["htmlbody"], payload["textbody"]):
             assert "cancelled" in body
             # The unauthorized-restore warning \u2014 a silent restore would
             # hide an attacker cancelling a victim's deletion.
-            assert "support@spoo.me" in body
-            assert "Support Team, spoo.me" in body
+            assert "support@snaplink.local" in body
+            assert "Support Team, SnapLink" in body
 
     async def test_no_em_dash_in_any_email(self):
         provider, http = self._make()

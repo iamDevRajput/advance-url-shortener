@@ -1,19 +1,19 @@
 {% extends "base.html" %}
 
-{% block title %}Contact us - spoo.me{% endblock %}
+{% block title %}Contact us - {{ app_name }}{% endblock %}
 
 {% block meta %}
-    <meta name="description" content="Contact us at spoo.me for any queries, feedback, or support. We are always here to help you out.">
-    <link rel="canonical" href="https://spoo.me/contact">
+    <meta name="description" content="Contact us at {{ app_name }} for any queries, feedback, or support.">
+    <link rel="canonical" href="{{ app_url }}/contact">
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://spoo.me/contact" />
-    <meta property="og:title" content="Contact us - spoo.me" />
-    <meta property="og:description" content="Contact us at spoo.me for any queries, feedback, or support. We are always here to help you out." />
+    <meta property="og:url" content="{{ app_url }}/contact" />
+    <meta property="og:title" content="Contact us - {{ app_name }}" />
+    <meta property="og:description" content="Contact us at {{ app_name }} for any queries, feedback, or support." />
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://spoo.me/contact" />
-    <meta property="twitter:title" content="Contact us - spoo.me" />
-    <meta property="twitter:description" content="Contact us at spoo.me for any queries, feedback, or support. We are always here to help you out." />
-    <meta property="twitter:domain" content="https://spoo.me">
+    <meta property="twitter:url" content="{{ app_url }}/contact" />
+    <meta property="twitter:title" content="Contact us - {{ app_name }}" />
+    <meta property="twitter:description" content="Contact us at {{ app_name }} for any queries, feedback, or support." />
+    <meta property="twitter:domain" content="{{ app_url }}">
     <meta content="#662ff4" name="theme-color">
     <meta name="moz-appearance" content="#662ff4">
     <meta content="#662ff4" name="msapplication-TileColor">
@@ -41,14 +41,12 @@
         <button type="submit">Submit</button>
         {% endif %}
     </form>
-    <p id="opts">or connect with us via</p>
+    <p id="opts">or explore</p>
     <div class="button-container-upper" style="display: flex; justify-content: center; align-items: center;">
         <div class="button-container">
-            <button class="contact-button" onclick="openContactLink('https://spoo.me/discord');"><img src="https://img.icons8.com/ios-filled/100/ffffff/discord-logo.png" alt="Discord Logo" loading="lazy"></button>
-            <button class="contact-button" onclick="openContactLink('https://twitter.com/spoo_me');"><img src="https://img.icons8.com/ios-filled/100/ffffff/twitterx--v1.png" alt="Twitter Logo" loading="lazy"></button>
-            <button class="contact-button" onclick="openContactLink('https://instagram.com/spoo.me');"><img src="https://img.icons8.com/ios-filled/100/ffffff/instagram-new.png" alt="Instagram Logo" loading="lazy"></button>
-            <button class="contact-button" onclick="openContactLink('mailto:support@spoo.me');"><img src="https://img.icons8.com/pastel-glyph/100/ffffff/new-post--v1.png" alt="Email Icon" loading="lazy"></button>
-            <button class="contact-button" onclick="openContactLink('https://github.com/spoo-me');"><img src="https://img.icons8.com/material-sharp/100/ffffff/github.png" alt="Github Logo" loading="lazy"></button>
+            <button class="contact-button" onclick="openContactLink('/docs');"><img src="https://img.icons8.com/ios-filled/100/ffffff/book.png" alt="API Docs" loading="lazy"></button>
+            <button class="contact-button" onclick="openContactLink('/report');"><img src="https://img.icons8.com/ios-filled/100/ffffff/flag--v1.png" alt="Report URL" loading="lazy"></button>
+            <button class="contact-button" onclick="openContactLink('https://github.com/{{ github_repo }}');"><img src="https://img.icons8.com/material-sharp/100/ffffff/github.png" alt="GitHub Logo" loading="lazy"></button>
         </div>
     </div>
 {% endblock %}

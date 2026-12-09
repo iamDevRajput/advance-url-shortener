@@ -64,13 +64,13 @@ def test_default_env() -> None:
 
 
 def test_default_app_url() -> None:
-    """The AppSettings class declares 'https://spoo.me' as the app_url default.
+    """The AppSettings class declares the default app_url.
 
     At runtime the .env file may override this, so we verify the schema default
     rather than the resolved value.
     """
     field = AppSettings.model_fields["app_url"]
-    assert field.default == "https://spoo.me"
+    assert field.default == "https://advance-url-shortener.onrender.com"
 
 
 def test_flask_secret_key_fallback() -> None:

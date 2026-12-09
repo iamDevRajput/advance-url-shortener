@@ -21,7 +21,7 @@ def test_openapi_json_returns_valid_json(smoke_client: TestClient) -> None:
 def test_openapi_info_section(smoke_client: TestClient) -> None:
     """Info section should contain the correct app title."""
     data = smoke_client.get("/openapi.json").json()
-    assert data["info"]["title"] == "spoo.me"
+    assert data["info"]["title"] == "SnapLink"
     assert data["info"]["version"] == "1.0.0"
 
 

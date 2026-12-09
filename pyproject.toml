@@ -37,6 +37,7 @@ dependencies = [
     "faststream[redis]>=0.7.1",
     "cronsim>=2.7",
     "pydantic-ai-slim[anthropic,openai]>=2.31.0",
+    "segno>=1.6.6",
 ]
 
 [tool.pytest.ini_options]

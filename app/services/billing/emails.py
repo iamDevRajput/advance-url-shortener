@@ -72,11 +72,11 @@ async def send_welcome_pro(
     return await _mail_once(
         user_id,
         WELCOME_PRO_PERIOD,
-        subject="Welcome to spoo.me Pro",
+        subject="Welcome to SnapLink Pro",
         template="welcome_pro.html",
         context={},
         text=(
-            "Your spoo.me Pro plan is now active. Here is what is unlocked:\n"
+            "Your SnapLink Pro plan is now active. Here is what is unlocked:\n"
             "- Custom domains with automatic SSL\n"
             "- Branded QR codes\n"
             "- Custom social preview cards\n"
@@ -110,11 +110,11 @@ async def send_payment_failed(
     return await _mail_once(
         user_id,
         payment_failed_period(revision, period_end),
-        subject="Action needed: your spoo.me Pro renewal payment failed",
+        subject="Action needed: your SnapLink Pro renewal payment failed",
         template="payment_failed.html",
         context={},
         text=(
-            "We were unable to process the renewal payment for your spoo.me Pro "
+            "We were unable to process the renewal payment for your SnapLink Pro "
             "subscription. Your links, custom domains, and analytics stay active "
             "while Paddle retries the payment over the next few days.\n\n"
             f"Update your payment method: {base}/dashboard/settings"
@@ -150,11 +150,11 @@ async def send_plan_cancelled(
     return await _mail_once(
         user_id,
         cancel_scheduled_period(revision, key_period_end),
-        subject="Your spoo.me Pro cancellation is scheduled",
+        subject="Your SnapLink Pro cancellation is scheduled",
         template="plan_cancelled.html",
         context={"period_end_date": period_end_date},
         text=(
-            "Your recurring spoo.me Pro subscription is scheduled to cancel at "
+            "Your recurring SnapLink Pro subscription is scheduled to cancel at "
             f"the end of your billing period. You keep Pro access {until_clause}. "
             "Nothing is deleted when your account moves back to Free.\n\n"
             f"Manage billing settings: {base}/dashboard/settings"
@@ -256,7 +256,7 @@ async def _mail_once(
         if user is None or not user.email:
             return False
         greeting = f"Hello {user.user_name}," if user.user_name else "Hello,"
-        full_text = f"{greeting}\n\n{text}\n\nSupport Team, spoo.me"
+        full_text = f"{greeting}\n\n{text}\n\nSupport Team, SnapLink"
         sent = await mailer.send_html(
             user.email,
             subject,

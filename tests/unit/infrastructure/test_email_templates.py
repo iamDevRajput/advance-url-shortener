@@ -31,7 +31,7 @@ ALL_SENDABLE_TEMPLATES = [
     (
         "password_reset.html",
         {"otp_code": "931047", "user_name": "Alex"},
-        ["931047", "Reset your password", "support@spoo.me"],
+        ["931047", "Reset your password", "support@snaplink.local"],
     ),
     (
         "deletion_requested.html",
@@ -53,12 +53,12 @@ ALL_SENDABLE_TEMPLATES = [
     (
         "deletion_cancelled.html",
         {},
-        ["cancelled", "https://spoo.me/dashboard", "support@spoo.me"],
+        ["cancelled", "https://spoo.me/dashboard", "support@snaplink.local"],
     ),
     (
         "deletion_completed.html",
         {},
-        ["permanently deleted", "15 days", "Support Team, spoo.me"],
+        ["permanently deleted", "15 days", "Support Team, SnapLink"],
     ),
     (
         "plan_reminder.html",
@@ -100,7 +100,7 @@ ALL_SENDABLE_TEMPLATES = [
         "welcome_pro.html",
         {"user_name": "Alex"},
         [
-            "Welcome to spoo.me Pro",
+            "Welcome to SnapLink Pro",
             "https://spoo.me/dashboard/domains",
             "Connect a domain",
             "https://spoo.me/upgrade/welcome",
@@ -189,10 +189,10 @@ def test_template_renders_clean_modern_html(template_name, context, expected_sni
         assert (STATIC_IMAGES_DIR / rel).is_file(), f"missing static icon: {rel}"
     assert "\u2014" not in html
     assert "\u2013" not in html
-    assert "support@spoo.me" in html
-    assert "https://github.com/spoo-me/spoo" in html
-    assert "https://spoo.me/discord" in html
-    assert "https://x.com/spoo_me" in html
+    assert "support@snaplink.local" in html
+    assert "https://github.com/iamDevRajput/advance-url-shortener" in html
+    assert "https://spoo.me/contact" in html
+    assert "https://spoo.me/docs" in html
 
     for snippet in expected_snippets:
         assert snippet in html
@@ -302,7 +302,7 @@ async def test_trailing_slash_app_url_never_produces_double_slashes():
         provider.send_deletion_requested("a@example.com", purge_at, restore_token="t"),
         provider.send_html(
             "a@example.com",
-            "Welcome to spoo.me Pro",
+            "Welcome to SnapLink Pro",
             "welcome_pro.html",
             {"user_name": "Alex"},
             "Welcome",
@@ -323,7 +323,7 @@ async def test_send_html_populates_to_name_from_context():
     assert (
         await provider.send_html(
             "a@example.com",
-            "Welcome to spoo.me Pro",
+            "Welcome to SnapLink Pro",
             "welcome_pro.html",
             {"user_name": "Alex"},
             "Welcome",
@@ -336,7 +336,7 @@ async def test_send_html_populates_to_name_from_context():
     assert (
         await provider.send_html(
             "b@example.com",
-            "Welcome to spoo.me Pro",
+            "Welcome to SnapLink Pro",
             "welcome_pro.html",
             {"user_name": None},
             "Welcome",

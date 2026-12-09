@@ -208,7 +208,7 @@
 }
 
 /* QR loading animation — hide alt text while loading */
-.qr-image:not([src*="qr.spoo.me"]) {
+.qr-image:not([src*="/qr/image"]) {
     animation: qr-loading 1.5s infinite;
     color: transparent;
     font-size: 0;

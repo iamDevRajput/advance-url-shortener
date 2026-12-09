@@ -1,6 +1,6 @@
 {% extends "legal/base.html" %}
 
-{% block title %}Privacy Policy - spoo.me{% endblock %}
+{% block title %}Privacy Policy - {{ app_name }}{% endblock %}
 
 {% block content %}
     <span><img alt="Locked emoji" class="emoji"
@@ -8,12 +8,12 @@
     <h1 id="contributing-guidelines">Privacy Policy</h1>
     <br>
 
-    <p>At Spoo.me, accessible from <a href="https://spoo.me">https://spoo.me</a>, one of our main priorities is the
+    <p>At {{ app_name }}, accessible from <a href="{{ app_url }}">{{ app_url }}</a>, one of our main priorities is the
         privacy of our visitors. This Privacy Policy document contains types of information that is collected and 
-        recorded by Spoo.me and how we use it.</p>
+        recorded by {{ app_name }} and how we use it.</p>
 
     <p>If you have additional questions or require more information about our Privacy Policy, do not hesitate to
-        contact us at <a href="mailto:support@spoo.me">support@spoo.me</a>.</p>
+        contact us at <a href="/contact">our contact page</a>.</p>
 
     <br>
 
@@ -23,7 +23,7 @@
 
     <h3>Account Information</h3>
 
-    <p>When you create an account on Spoo.me, we collect:</p>
+    <p>When you create an account on {{ app_name }}, we collect:</p>
     <ul>
         <li><strong>Email address:</strong> Used for account creation, verification, and communication</li>
         <li><strong>Display name:</strong> Your chosen username for the platform</li>
@@ -65,14 +65,14 @@
 
     <br>
 
-    <p>Spoo.me follows a standard procedure of using log files. These files log visitors when they visit websites.
+    <p>{{ app_name }} follows a standard procedure of using log files. These files log visitors when they visit websites.
         The information collected by log files includes internet protocol (IP) addresses, browser type, Internet 
         Service Provider (ISP), date and time stamp, referring/exit pages, and possibly the number of clicks. These 
         are not linked to any information that is personally identifiable except when you are logged in to your account. 
         The purpose of the information is for analyzing trends, administering the site, tracking users' movement on 
         the website, and gathering demographic information.</p>
 
-    <p>When you visit a short URL on Spoo.me, we collect your IP address. For anonymous visitors, this data is 
+    <p>When you visit a short URL on {{ app_name }}, we collect your IP address. For anonymous visitors, this data is 
         anonymized. For logged-in users, we may associate this data with your account to provide analytics for 
         your shortened URLs.</p>
 
@@ -82,7 +82,7 @@
 
     <br>
 
-    <p>Like any other website, Spoo.me uses 'cookies'. These cookies are used to store information including
+    <p>Like any other website, {{ app_name }} uses 'cookies'. These cookies are used to store information including
         visitors' preferences, and the pages on the website that the visitor accessed or visited. The information is 
         used to optimize the users' experience by customizing our web page content based on visitors' browser type 
         and/or other information.</p>
@@ -133,7 +133,7 @@
         <li><strong>Discord:</strong> Email address, username, and profile picture</li>
     </ul>
 
-    <p>We do not share your Spoo.me account data back with these OAuth providers beyond what is required for 
+    <p>We do not share your {{ app_name }} account data back with these OAuth providers beyond what is required for 
         authentication. Please review the privacy policies of these services:
         <a href="https://policies.google.com/privacy">Google Privacy Policy</a>,
         <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub Privacy Policy</a>,
@@ -155,17 +155,17 @@
 
     <br>
 
-    <p>You may consult this list to find the Privacy Policy for each of the advertising partners of Spoo.me.</p>
+    <p>You may consult this list to find the Privacy Policy for each of the advertising partners of {{ app_name }}.</p>
 
     <p>Third-party ad servers or ad networks uses technologies like cookies, JavaScript, or Web Beacons that are
         used
-        in their respective advertisements and links that appear on Spoo.me, which are sent directly to users'
+        in their respective advertisements and links that appear on {{ app_name }}, which are sent directly to users'
         browser. They automatically receive your IP address when this occurs. These technologies are used to measure
         the effectiveness of their advertising campaigns and/or to personalize the advertising content that you see
         on
         websites that you visit.</p>
 
-    <p>Note that Spoo.me has no access to or control over these cookies that are used by third-party advertisers.
+    <p>Note that {{ app_name }} has no access to or control over these cookies that are used by third-party advertisers.
     </p>
 
     <br>
@@ -236,7 +236,7 @@
     <ul>
         <li>Access your account settings to update or delete your information</li>
         <li>Export your data through your dashboard</li>
-        <li>Contact us at <a href="mailto:support@spoo.me">support@spoo.me</a> with your request</li>
+        <li>Contact us at <a href="/contact">our contact page</a> with your request</li>
     </ul>
 
     <p>We will respond to your request within 30 days. We may need to verify your identity before processing certain requests.</p>
@@ -256,7 +256,7 @@
 
     <br>
 
-    <p>Spoo.me is operated from servers that may be located in different countries. By using our service, you 
+    <p>{{ app_name }} is operated from servers that may be located in different countries. By using our service, you 
         acknowledge that your information may be transferred to and processed in countries other than your country 
         of residence. We ensure appropriate safeguards are in place for such transfers in compliance with applicable 
         data protection laws.</p>
@@ -282,7 +282,7 @@
 
     <br>
 
-    <p>Spoo.me's Privacy Policy does not apply to other advertisers or websites. Thus, we are advising you to
+    <p>{{ app_name }}'s Privacy Policy does not apply to other advertisers or websites. Thus, we are advising you to
         consult
         the respective Privacy Policies of these third-party ad servers for more detailed information. It may
         include
@@ -297,7 +297,7 @@
 
     <br>
 
-    <p>We use third-party analytics tools to help us measure traffic and usage trends for the Spoo.me service. These
+    <p>We use third-party analytics tools to help us measure traffic and usage trends for the {{ app_name }} service. These
         tools collect information sent by your browser as part of a web page request, including the web pages you
         visit, your browser add-ons, and other information that assists us in improving the service. We may collect
         and use this analytics information together with your IP address to infer your approximate location.</p>
@@ -328,7 +328,7 @@
     <p>Another part of our priority is adding protection for children while using the internet. We encourage parents
         and guardians to observe, participate in, and/or monitor and guide their online activity.</p>
 
-    <p>Spoo.me does not knowingly collect any Personal Identifiable Information from children under the age of 13.
+    <p>{{ app_name }} does not knowingly collect any Personal Identifiable Information from children under the age of 13.
         If
         you think that your child provided this kind of information on our website, we strongly encourage you to
         contact us immediately and we will do our best efforts to promptly remove such information from our records.
@@ -362,7 +362,7 @@
 
     <p>This Privacy Policy applies only to our online activities and is valid for visitors to our website with
         regards
-        to the information that they shared and/or collect in Spoo.me. This policy is not applicable to any
+        to the information that they shared and/or collect in {{ app_name }}. This policy is not applicable to any
         information collected offline or via channels other than this website.</p>
 
     <br>
@@ -382,7 +382,7 @@
     <br>
 
     <p>For questions or concerns regarding data protection and privacy, you can contact our team at 
-        <a href="mailto:support@spoo.me">support@spoo.me</a>. We are committed to addressing your privacy concerns 
+        <a href="/contact">our contact page</a>. We are committed to addressing your privacy concerns 
         and ensuring compliance with applicable data protection regulations.</p>
 
     <br>
@@ -403,7 +403,7 @@
     <p>If you have any questions about this Privacy Policy, wish to exercise your data rights, or have concerns 
         about how we handle your personal information, you can contact us:</p>
     <ul>
-        <li>Email: <a href="mailto:support@spoo.me">support@spoo.me</a></li>
+        <li>Email: <a href="/contact">our contact page</a></li>
         <li>For GDPR-related requests: Please specify "GDPR Request" in your subject line</li>
         <li>For CCPA-related requests: Please specify "CCPA Request" in your subject line</li>
     </ul>

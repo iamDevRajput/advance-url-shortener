@@ -1,6 +1,6 @@
 {% extends "dashboard/base.html" %}
 
-{% block title %}API Keys | Dashboard | spoo.me{% endblock %}
+{% block title %}API Keys | Dashboard | {{ app_name }}{% endblock %}
 
 {% block head_css %}
 <link rel="stylesheet" href="{{ url_for('static', path='css/dashboard/keys.css') }}?v=7">
@@ -17,7 +17,7 @@
             </p>
         </div>
         <div class="page-header-actions">
-            <a href="https://docs.spoo.me" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <a href="/docs" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
                 <i class="ti ti-book"></i>
                 <span>API Docs</span>
             </a>
@@ -46,7 +46,7 @@
                     <i class="ti ti-key-off"></i>
                 </div>
                 <h3 class="empty-title">No API Keys Yet</h3>
-                <p class="empty-message">Create your first API key to start integrating with the spoo.me API.</p>
+                <p class="empty-message">Create your first API key to start integrating with the {{ app_name }} API.</p>
             </div>
         </div>
 

@@ -127,8 +127,8 @@ class EmailSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     zepto_api_token: str = ""
-    zepto_from_email: str = "noreply@spoo.me"
-    zepto_from_name: str = "spoo.me"
+    zepto_from_email: str = "noreply@snaplink.local"
+    zepto_from_name: str = "SnapLink"
 
 
 class PostHogErasureSettings(BaseSettings):
@@ -483,7 +483,9 @@ class MetaTagsSettings(BaseSettings):
     # Sent on og:image validation and /api/v1/metadata fetches. Transparent
     # by design (self-hosters should brand their own); some WAFs 401/403
     # unknown UAs — safe_fetch classifies that as denied, never data loss.
-    fetch_user_agent: str = "spoo.me-og-validator/1.0 (+https://spoo.me)"
+    fetch_user_agent: str = (
+        "SnapLink-og-validator/1.0 (+https://advance-url-shortener.onrender.com)"
+    )
 
 
 class WebhookSettings(BaseSettings):
@@ -788,8 +790,8 @@ class AppSettings(BaseSettings):
     flask_secret_key: str = ""  # backward-compat alias
     app_version: str = "dev"  # injected by CI via the APP_VERSION build arg
     env: str = "development"
-    app_url: str = "https://spoo.me"
-    app_name: str = "spoo.me"
+    app_url: str = "https://advance-url-shortener.onrender.com"
+    app_name: str = "SnapLink"
 
     # The Next frontend owns /onboarding; until the edge routes it there,
     # new OAuth accounts must land on the default redirect or they 404
@@ -834,7 +836,7 @@ class AppSettings(BaseSettings):
     geoip_city_db: str = str(_GEOIP_DIR / "GeoLite2-City.mmdb")
 
     # GitHub repository (owner/repo) — used for star count + outbound links
-    github_repo: str = "spoo-me/spoo"
+    github_repo: str = "iamDevRajput/advance-url-shortener"
 
     # Analytics & tracking (leave empty to disable)
     clarity_id: str = ""

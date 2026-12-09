@@ -27,7 +27,7 @@ def test_health_endpoint_responds(smoke_client: TestClient) -> None:
 
 def test_app_title_and_version(smoke_app: FastAPI) -> None:
     """App metadata should match expected values."""
-    assert smoke_app.title == "spoo.me"
+    assert smoke_app.title == "SnapLink"
     assert smoke_app.version == "1.0.0"
 
 

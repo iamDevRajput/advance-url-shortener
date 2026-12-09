@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
-{% block title %}Your spoo.me Pro cancellation is scheduled{% endblock %}
-{% block preview %}{% if period_end_date %}Your spoo.me Pro plan stays active until {{ period_end_date }}. Nothing will be deleted.{% else %}Your spoo.me Pro cancellation is scheduled. Nothing will be deleted.{% endif %}{% endblock %}
+{% block title %}Your SnapLink Pro cancellation is scheduled{% endblock %}
+{% block preview %}{% if period_end_date %}Your SnapLink Pro plan stays active until {{ period_end_date }}. Nothing will be deleted.{% else %}Your SnapLink Pro cancellation is scheduled. Nothing will be deleted.{% endif %}{% endblock %}
 
 {% block hero_icon %}
 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
@@ -25,7 +25,7 @@
     Hello{% if user_name %} {{ user_name }}{% endif %},
 </p>
 <p class="ink-body" style="margin:0 0 24px 0;font-size:15px;line-height:24px;color:#27272a;">
-    Your recurring spoo.me Pro subscription has been set to cancel at the end of your current billing period.
+    Your recurring SnapLink Pro subscription has been set to cancel at the end of your current billing period.
 </p>
 
 {% if period_end_date %}
@@ -65,6 +65,6 @@
 </table>
 
 <p class="ink-muted" style="margin:0;font-size:14px;line-height:22px;color:#63636b;">
-    Support Team, spoo.me
+    Support Team, SnapLink
 </p>
 {% endblock %}

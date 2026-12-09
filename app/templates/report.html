@@ -1,19 +1,19 @@
 {% extends "base.html" %}
 
-{% block title %}Report URL - spoo.me{% endblock %}
+{% block title %}Report URL - {{ app_name }}{% endblock %}
 
 {% block meta %}
-    <meta name="description" content="Report URLs that are not working or are malicious. We will take action on the reported URLs.">
-    <link rel="canonical" href="https://spoo.me/report">
+    <meta name="description" content="Report URLs that are not working or are malicious on {{ app_name }}.">
+    <link rel="canonical" href="{{ app_url }}/report">
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://spoo.me/report" />
-    <meta property="og:title" content="Contact us - spoo.me" />
-    <meta property="og:description" content="Report URLs that are not working or are malicious. We will take action on the reported URLs." />
+    <meta property="og:url" content="{{ app_url }}/report" />
+    <meta property="og:title" content="Report URL - {{ app_name }}" />
+    <meta property="og:description" content="Report URLs that are not working or are malicious on {{ app_name }}." />
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://spoo.me/report" />
-    <meta property="twitter:title" content="Contact us - spoo.me" />
-    <meta property="twitter:description" content="Report URLs that are not working or are malicious. We will take action on the reported URLs." />
-    <meta property="twitter:domain" content="https://spoo.me">
+    <meta property="twitter:url" content="{{ app_url }}/report" />
+    <meta property="twitter:title" content="Report URL - {{ app_name }}" />
+    <meta property="twitter:description" content="Report URLs that are not working or are malicious on {{ app_name }}." />
+    <meta property="twitter:domain" content="{{ app_url }}">
     <meta content="#662ff4" name="theme-color">
     <meta name="moz-appearance" content="#662ff4">
     <meta content="#662ff4" name="msapplication-TileColor">

@@ -31,7 +31,7 @@ docker-down:        ## Stop full stack
 # APP_URL, and settings refuse to load without MONGODB_URI. Writing through a
 # temp file keeps a failed export from truncating the committed spec.
 openapi:            ## Export OpenAPI spec to openapi.json
-	MONGODB_URI="mongodb://localhost:27017/" APP_URL="https://spoo.me" \
+	MONGODB_URI="mongodb://localhost:27017/" APP_URL="https://advance-url-shortener.onrender.com" \
 	uv run python -c \
 		"from app.factory import create_app; import json; app = create_app(); \
 		print(json.dumps(app.openapi(), indent=2))" > openapi.json.tmp

@@ -17,7 +17,14 @@ function validateURL() {
     var url = document.getElementById("long-url").value;
     var urlRegex = /^(ftp|http|https):\/\/[^ "]+$/;
 
-    if (!urlRegex.test(url) || url.includes('spoo.me')) {
+    try {
+        var parsedHost = new URL(url).hostname.toLowerCase();
+        var selfHost = (window.location.hostname || '').toLowerCase();
+        if (!urlRegex.test(url) || (selfHost && (parsedHost === selfHost || parsedHost.endsWith('.' + selfHost)))) {
+            showNotification("Please Enter a valid URL", 'warning', 10000);
+            return false;
+        }
+    } catch (_) {
         showNotification("Please Enter a valid URL", 'warning', 10000);
         return false;
     }

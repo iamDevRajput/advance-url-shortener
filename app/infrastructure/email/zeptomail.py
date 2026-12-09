@@ -116,29 +116,29 @@ class ZeptoMailProvider:
     async def send_verification_email(
         self, email: str, user_name: str | None, otp_code: str
     ) -> bool:
-        subject = "Verify your email - spoo.me"
+        subject = "Verify your email - SnapLink"
         template = self._jinja.get_template("verification.html")
         html_body = template.render(
             otp_code=otp_code, user_name=user_name, app_url=self._app_url
         )
         text_body = (
-            f"Verify your email - spoo.me\n\n"
+            f"Verify your email - SnapLink\n\n"
             f"Hello{f' {user_name}' if user_name else ''},\n\n"
             f"Your verification code is: {otp_code}\n\n"
             f"This code expires in 10 minutes.\n\n"
-            f"© 2026 spoo.me. All rights reserved."
+            f"© 2026 SnapLink. All rights reserved."
         )
         return await self._send(email, user_name, subject, html_body, text_body)
 
     async def send_welcome_email(self, email: str, user_name: str | None) -> bool:
-        subject = "Welcome to spoo.me"
+        subject = "Welcome to SnapLink"
         template = self._jinja.get_template("welcome.html")
         html_body = template.render(user_name=user_name, app_url=self._app_url)
         text_body = (
-            f"Welcome to spoo.me{f', {user_name}' if user_name else ''}\n\n"
+            f"Welcome to SnapLink{f', {user_name}' if user_name else ''}\n\n"
             f"Your account is verified and ready.\n"
             f"Open your dashboard: {self._app_url}/dashboard\n\n"
-            f"© 2026 spoo.me. All rights reserved."
+            f"© 2026 SnapLink. All rights reserved."
         )
         return await self._send(email, user_name, subject, html_body, text_body)
 
@@ -160,7 +160,7 @@ class ZeptoMailProvider:
     async def send_deletion_requested(
         self, email: str, purge_after: datetime, restore_token: str | None = None
     ) -> bool:
-        subject = "Your spoo.me account is scheduled for deletion"
+        subject = "Your SnapLink account is scheduled for deletion"
         purge_date = _format_utc(purge_after)
         # The one-shot cancel link is the only restore path for OAuth-only
         # accounts (no password to restore with at the login page).
@@ -187,68 +187,68 @@ class ZeptoMailProvider:
                 f"log back in via the restore option at {self._app_url}/login\n\n"
             )
         text_body = (
-            f"Account Scheduled for Deletion - spoo.me\n\n"
+            f"Account Scheduled for Deletion - SnapLink\n\n"
             f"Hello,\n\n"
-            f"We received a request to permanently delete your spoo.me account.\n"
+            f"We received a request to permanently delete your SnapLink account.\n"
             f"The deletion is scheduled for: {purge_date}\n\n"
             f"Once that date passes, your account, your short links, and all of\n"
             f"their analytics data will be permanently erased. This cannot be undone.\n\n"
             f"{cancel_copy}"
-            f"If you didn't request this, email support@spoo.me immediately.\n\n"
-            f"Support Team, spoo.me\n\n"
-            f"© 2026 spoo.me. All rights reserved."
+            f"If you didn't request this, email support@snaplink.local immediately.\n\n"
+            f"Support Team, SnapLink\n\n"
+            f"© 2026 SnapLink. All rights reserved."
         )
         return await self._send(email, None, subject, html_body, text_body)
 
     async def send_deletion_cancelled(self, email: str) -> bool:
-        subject = "Your spoo.me account deletion was cancelled"
+        subject = "Your SnapLink account deletion was cancelled"
         template = self._jinja.get_template("deletion_cancelled.html")
         html_body = template.render(app_url=self._app_url)
         text_body = (
-            "Account Deletion Cancelled - spoo.me\n\n"
+            "Account Deletion Cancelled - SnapLink\n\n"
             "Hello,\n\n"
-            "The scheduled deletion of your spoo.me account has been cancelled.\n"
+            "The scheduled deletion of your SnapLink account has been cancelled.\n"
             "Your account is active again and nothing was deleted.\n\n"
             "If you did not cancel this deletion yourself, someone else may have\n"
             "access to your account or inbox. Change your password and email\n"
-            "support@spoo.me immediately.\n\n"
-            "Support Team, spoo.me\n\n"
-            "© 2026 spoo.me. All rights reserved."
+            "support@snaplink.local immediately.\n\n"
+            "Support Team, SnapLink\n\n"
+            "© 2026 SnapLink. All rights reserved."
         )
         return await self._send(email, None, subject, html_body, text_body)
 
     async def send_erasure_confirmation(self, email: str) -> bool:
-        subject = "Your spoo.me account has been deleted"
+        subject = "Your SnapLink account has been deleted"
         template = self._jinja.get_template("deletion_completed.html")
         html_body = template.render(app_url=self._app_url)
         text_body = (
-            "Account Deleted - spoo.me\n\n"
+            "Account Deleted - SnapLink\n\n"
             "Hello,\n\n"
-            "Your spoo.me account has been permanently deleted, as requested.\n"
+            "Your SnapLink account has been permanently deleted, as requested.\n"
             "Your account details, your short links, and all of their analytics\n"
             "data have been erased from our systems.\n\n"
             "Copies in our automated backups age out on their own within 15 days.\n"
             "There is nothing more you need to do.\n\n"
-            "Thank you for using spoo.me. We're sorry to see you go, and you're\n"
+            "Thank you for using SnapLink. We're sorry to see you go, and you're\n"
             "welcome back any time.\n\n"
-            "Support Team, spoo.me\n\n"
-            "© 2026 spoo.me. All rights reserved."
+            "Support Team, SnapLink\n\n"
+            "© 2026 SnapLink. All rights reserved."
         )
         return await self._send(email, None, subject, html_body, text_body)
 
     async def send_password_reset_email(
         self, email: str, user_name: str | None, otp_code: str
     ) -> bool:
-        subject = "Reset your password - spoo.me"
+        subject = "Reset your password - SnapLink"
         template = self._jinja.get_template("password_reset.html")
         html_body = template.render(
             otp_code=otp_code, user_name=user_name, app_url=self._app_url
         )
         text_body = (
-            f"Reset your password - spoo.me\n\n"
+            f"Reset your password - SnapLink\n\n"
             f"Hello{f' {user_name}' if user_name else ''},\n\n"
             f"Your password reset code is: {otp_code}\n\n"
             f"This code expires in 10 minutes.\n\n"
-            f"© 2026 spoo.me. All rights reserved."
+            f"© 2026 SnapLink. All rights reserved."
         )
         return await self._send(email, user_name, subject, html_body, text_body)

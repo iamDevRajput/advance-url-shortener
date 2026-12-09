@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
-{% block title %}Account scheduled for deletion - spoo.me{% endblock %}
-{% block preview %}Your spoo.me account is scheduled for deletion on {{ purge_date }}{% endblock %}
+{% block title %}Account scheduled for deletion - SnapLink{% endblock %}
+{% block preview %}Your SnapLink account is scheduled for deletion on {{ purge_date }}{% endblock %}
 
 {% block hero_icon %}
 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
@@ -25,7 +25,7 @@
     Hello,
 </p>
 <p class="ink-body" style="margin:0 0 24px 0;font-size:15px;line-height:24px;color:#27272a;">
-    We received a request to permanently delete your spoo.me account. Your account and data are scheduled to be erased on:
+    We received a request to permanently delete your SnapLink account. Your account and data are scheduled to be erased on:
 </p>
 
 <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="surface-panel" style="border-collapse:separate;border-spacing:0;background-color:#fafafa;border:1px solid #e4e4e7;border-radius:8px;margin-bottom:24px;">
@@ -64,10 +64,10 @@
 </table>
 
 <p class="ink-muted" style="margin:0 0 16px 0;font-size:14px;line-height:22px;color:#63636b;">
-    If you did not request this, email <a href="mailto:support@spoo.me" class="link-accent" style="color:#7c3aed;text-decoration:none;" target="_blank">support@spoo.me</a> immediately.
+    If you did not request this, email <a href="{{ app_url }}/contact" class="link-accent" style="color:#7c3aed;text-decoration:none;" target="_blank">support@snaplink.local</a> immediately.
 </p>
 
 <p class="ink-muted" style="margin:0;font-size:14px;line-height:22px;color:#63636b;">
-    Support Team, spoo.me
+    Support Team, SnapLink
 </p>
 {% endblock %}

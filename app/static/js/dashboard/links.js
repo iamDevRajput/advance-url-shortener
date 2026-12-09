@@ -145,7 +145,7 @@ function openLinkSuccessModal(shortUrl, linkData) {
                     showNotification("Failed to load QR code", "error");
                 }
             };
-            qrImg.src = `https://qr.spoo.me/api/v1/gradient?content=${enc}&size=280&start=%231d1919&end=%23322c29`;
+            qrImg.src = `/qr/image?content=${enc}&size=280`;
         }
 
         modal.classList.add('active');
@@ -380,8 +380,14 @@ function validateUrl(url) {
         return { valid: false, message: 'Enter a valid URL' };
     }
 
-    if (normalized.toLowerCase().includes('spoo.me')) {
-        return { valid: false, message: 'Cannot shorten spoo.me URLs' };
+    try {
+        const parsedHost = new URL(normalized).hostname.toLowerCase();
+        const selfHost = (window.location.hostname || '').toLowerCase();
+        if (selfHost && (parsedHost === selfHost || parsedHost.endsWith('.' + selfHost))) {
+            return { valid: false, message: 'Cannot shorten URLs pointing to this domain' };
+        }
+    } catch (_) {
+        return { valid: false, message: 'Enter a valid URL' };
     }
 
     return { valid: true, message: '' };
@@ -1015,7 +1021,7 @@ document.addEventListener('DOMContentLoaded', function () {
         els.pagination.appendChild(container);
     }
 
-    const FILTERS_STORAGE_KEY = 'spoo:links:filters:v1';
+    const FILTERS_STORAGE_KEY = 'snaplink:links:filters:v1';
 
     function saveFilters() {
         try {

@@ -1,25 +1,25 @@
 {% extends "base.html" %}
 
-{% block title %}spoo.me URL Shortener{% endblock %}
+{% block title %}{{ app_name }} URL Shortener{% endblock %}
 
 {% block meta %}
 <meta name="description"
-    content="spoo.me is a free and easy-to-use URL shortener that lets you create short links for any website. You can even choose your own alias, set a password, and limit the number of clicks.">
-<link rel="canonical" href="https://spoo.me">
-<meta property="og:title" content="Shorten Your URLs, Not Your Possiblities | spoo.me">
-<meta property="og:site_name" content="Shorten Your URLs, Not Your Possiblities | spoo.me">
+    content="{{ app_name }} is a fast, modern URL shortener that lets you create short links for any website with custom aliases, password protection, click limits, and real-time analytics.">
+<link rel="canonical" href="{{ app_url }}">
+<meta property="og:title" content="Shorten Your URLs, Not Your Possibilities | {{ app_name }}">
+<meta property="og:site_name" content="{{ app_name }}">
 <meta property="og:description"
-    content="spoo.me is a free and easy-to-use URL shortener that lets you create short links for any website.">
-<meta property="og:image:url" content="https://spoo.me/static/images/banner.webp">
-<meta property="og:url" content="https://spoo.me">
+    content="{{ app_name }} is a fast, modern URL shortener that lets you create short links for any website.">
+<meta property="og:image:url" content="{{ app_url }}/static/images/banner.webp">
+<meta property="og:url" content="{{ app_url }}">
 <meta property="og:type" content="website">
 <meta property="twitter:card" content="summary_large_image" />
-<meta property="twitter:url" content="https://spoo.me/" />
-<meta property="twitter:title" content="spoo.me URL Shortener" />
+<meta property="twitter:url" content="{{ app_url }}/" />
+<meta property="twitter:title" content="{{ app_name }} URL Shortener" />
 <meta property="twitter:description"
-    content="spoo.me is a free and easy-to-use URL shortener that lets you create short links for any website. You can even choose your own alias, set a password, and limit the number of clicks." />
-<meta property="twitter:image" content="https://spoo.me/static/images/banner.webp" />
-<meta property="twitter:domain" content="https://spoo.me">
+    content="{{ app_name }} is a fast, modern URL shortener that lets you create short links for any website with custom aliases, password protection, and click limits." />
+<meta property="twitter:image" content="{{ app_url }}/static/images/banner.webp" />
+<meta property="twitter:domain" content="{{ app_url }}">
 <meta content="#adb1ff" name="theme-color">
 <meta name="moz-appearance" content="#adb1ff">
 <meta content="#adb1ff" name="msapplication-TileColor">
@@ -102,8 +102,8 @@
             <h4>CLICKS REDIRECTED</h4>
         </div>
         <div class="github-stars">
-            <a id="github-stars-link" href="/github" target="_blank">
-                <h2 id="github-stars">200</h2>
+            <a id="github-stars-link" href="https://github.com/{{ github_repo }}" target="_blank" rel="noopener noreferrer">
+                <h2 id="github-stars">0</h2>
                 <h4>GITHUB STARS</h4>
             </a>
         </div>

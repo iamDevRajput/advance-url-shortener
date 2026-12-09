@@ -1,16 +1,15 @@
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "spoo.me",
-    "description": "REST API for spoo.me \u2014 free and open-source URL shortening service serving 400k+ redirects/day.\n\nAuthenticate using either:\n- **API Key**: `Authorization: Bearer spoo_<your_key>`\n- **JWT Token**: `Authorization: Bearer <jwt>` (obtained via /auth/login)\n- **Session Cookie**: `access_token` cookie (set automatically on login)",
+    "title": "SnapLink",
+    "description": "REST API for SnapLink \u2014 modern open-source URL shortening, link management, and real-time analytics platform.\n\nAuthenticate using either:\n- **API Key**: `Authorization: Bearer spoo_<your_key>`\n- **JWT Token**: `Authorization: Bearer <jwt>` (obtained via /auth/login)\n- **Session Cookie**: `access_token` cookie (set automatically on login)",
     "contact": {
-      "name": "spoo.me",
-      "url": "https://spoo.me/contact",
-      "email": "support@spoo.me"
+      "name": "SnapLink",
+      "url": "https://advance-url-shortener.onrender.com/contact"
     },
     "license": {
-      "name": "AGPL-3.0",
-      "url": "https://github.com/spoo-me/spoo/blob/main/LICENSE"
+      "name": "Source Repository",
+      "url": "https://github.com/iamDevRajput/advance-url-shortener"
     },
     "version": "1.0.0"
   },
@@ -20965,7 +20964,7 @@
   ],
   "servers": [
     {
-      "url": "https://spoo.me",
+      "url": "https://advance-url-shortener.onrender.com",
       "description": "Production"
     }
   ],

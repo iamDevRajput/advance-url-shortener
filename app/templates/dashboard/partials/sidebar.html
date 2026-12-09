@@ -2,9 +2,9 @@
     <div class="sidebar-header">
         <a href="/" class="sidebar-brand">
             <span class="brand-logo">
-                <img src="{{ url_for('static', path='images/logo-text-dark.png') }}" alt="spoo.me"
+                <img src="{{ url_for('static', path='images/snaplink-logo.svg') }}" alt="{{ app_name }}"
                     class="brand-logo-full">
-                <img src="{{ url_for('static', path='images/favicon.png') }}" alt="spoo.me"
+                <img src="{{ url_for('static', path='images/favicon.svg') }}" alt="{{ app_name }}"
                     class="brand-logo-icon">
             </span>
         </a>
@@ -57,13 +57,13 @@
     </nav>
 
     <div class="sidebar-bottom-links">
-        <a href="/api" class="nav-item" target="_blank" data-tooltip="API Docs">
+        <a href="/docs" class="nav-item" target="_blank" data-tooltip="API Docs">
             <i class="ti ti-book"></i>
             <span class="nav-text">API Docs</span>
         </a>
-        <a href="https://spoo.me/discord" class="nav-item" target="_blank" data-tooltip="Community">
-            <i class="ti ti-brand-discord"></i>
-            <span class="nav-text">Community</span>
+        <a href="https://github.com/{{ github_repo }}" class="nav-item" target="_blank" rel="noopener noreferrer" data-tooltip="GitHub">
+            <i class="ti ti-brand-github"></i>
+            <span class="nav-text">GitHub</span>
         </a>
     </div>
 

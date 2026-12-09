@@ -83,7 +83,7 @@ def _rate_limit_hint(request: Request) -> str | None:
     if request.method == "POST" and request.url.path in ("/", "/emoji"):
         return (
             "The legacy API is strictly rate limited. Use POST /api/v1/shorten "
-            "for higher limits: https://docs.spoo.me/rate-limits"
+            "for higher limits (see /docs)."
         )
     return None
 

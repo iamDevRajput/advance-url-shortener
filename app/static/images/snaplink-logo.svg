@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 210 44" fill="none">
+  <title>SnapLink</title>
+  <defs>
+    <linearGradient id="slWordGrad" x1="2" y1="2" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#6366F1"/>
+      <stop offset="55%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="36" height="36" rx="10" fill="url(#slWordGrad)"/>
+  <path d="M16 25L12.5 28.5C10.567 30.433 10.567 33.567 12.5 35.5C14.433 37.433 17.567 37.433 19.5 35.5L23 32" transform="translate(0 -7)" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M24 19L27.5 15.5C29.433 13.567 29.433 10.433 27.5 8.5C25.567 6.567 22.433 6.567 20.5 8.5L17 12" transform="translate(0 3)" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M21.5 15L16.5 22.5H20.8L18.5 29L25.5 20.5H21.2L21.5 15Z" fill="#FFFFFF"/>
+  <text x="48" y="29" fill="#FFFFFF" font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="800" letter-spacing="-0.6">Snap<tspan fill="#A5B4FC">Link</tspan></text>
+</svg>

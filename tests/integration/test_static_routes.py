@@ -130,12 +130,12 @@ def test_favicon_ico():
 # ── Docs redirects ───────────────────────────────────────────────────────────
 
 
-def test_docs_redirects_to_external():
+def test_docs_renders_scalar():
     app = _build_test_app()
-    with TestClient(app, follow_redirects=False) as c:
+    with TestClient(app) as c:
         resp = c.get("/docs")
-    assert resp.status_code == 301
-    assert resp.headers["location"] == "https://spoo.me/docs"
+    assert resp.status_code == 200
+    assert "text/html" in resp.headers["content-type"]
 
 
 def test_docs_wildcard_redirects():
@@ -143,7 +143,7 @@ def test_docs_wildcard_redirects():
     with TestClient(app, follow_redirects=False) as c:
         resp = c.get("/docs/some-topic")
     assert resp.status_code == 301
-    assert resp.headers["location"] == "https://spoo.me/docs/some-topic"
+    assert resp.headers["location"] == "/docs"
 
 
 # ── Legal pages ──────────────────────────────────────────────────────────────
@@ -293,10 +293,50 @@ def test_report_post_success():
 
 
 def test_the_legacy_api_docs_page_is_gone():
-    """?old=1 used to render a full copy of the pre-Mintlify docs: indexable,
-    self-titled, and competing with the real docs for the same queries."""
+    """/api redirects cleanly to the interactive /docs page."""
     app = _build_test_app()
     with TestClient(app, follow_redirects=False) as c:
         resp = c.get("/api?old=1")
     assert resp.status_code == 301
-    assert resp.headers["location"] == "https://spoo.me/docs/introduction"
+    assert resp.headers["location"] == "/docs"
+
+
+def test_qr_image_generates_png():
+    app = _build_test_app()
+    with TestClient(app) as c:
+        resp = c.get("/qr/image?content=https://example.com&size=240")
+    assert resp.status_code == 200
+    assert resp.headers["content-type"] == "image/png"
+    assert resp.content.startswith(b"\x89PNG")
+
+
+def test_contact_without_webhook_renders_and_saves():
+    app = _build_test_app()
+    app.dependency_overrides.clear()
+    with TestClient(app) as c:
+        app.state.settings = AppSettings(contact_webhook="", hcaptcha_sitekey="")
+        app.state.db = MagicMock()
+        app.state.db.__getitem__.return_value.insert_one = AsyncMock()
+        get_resp = c.get("/contact")
+        assert get_resp.status_code == 200
+        post_resp = c.post(
+            "/contact", data={"email": "user@example.com", "message": "Hello there!"}
+        )
+        assert post_resp.status_code == 200
+        app.state.db["contact_messages"].insert_one.assert_awaited_once()
+
+
+def test_report_without_webhook_renders_and_saves():
+    url_svc = _mock_url_service(alias_available=False)
+    app = _build_test_app(url_svc=url_svc)
+    with TestClient(app) as c:
+        app.state.settings = AppSettings(url_report_webhook="", hcaptcha_sitekey="")
+        app.state.db = MagicMock()
+        app.state.db.__getitem__.return_value.insert_one = AsyncMock()
+        get_resp = c.get("/report")
+        assert get_resp.status_code == 200
+        post_resp = c.post(
+            "/report", data={"short_code": "abc123", "reason": "phishing link test"}
+        )
+        assert post_resp.status_code == 200
+        app.state.db["url_reports"].insert_one.assert_awaited_once()

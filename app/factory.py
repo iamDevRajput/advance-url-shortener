@@ -13,7 +13,6 @@ from contextlib import asynccontextmanager, suppress
 import redis.asyncio as aioredis
 import sentry_sdk
 from fastapi import FastAPI, Request
-from fastapi.responses import RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from pymongo.asynchronous.mongo_client import AsyncMongoClient
 from starlette.middleware.sessions import SessionMiddleware
@@ -69,7 +68,6 @@ from app.shared.app_registry import load_app_registry
 log = get_logger(__name__)
 
 _SCALAR_CDN = "https://cdn.jsdelivr.net/npm/@scalar/api-reference"
-_DOCS_URL = "https://docs.spoo.me"
 
 
 def create_app(settings: AppSettings | None = None) -> FastAPI:
@@ -283,15 +281,14 @@ def create_app(settings: AppSettings | None = None) -> FastAPI:
         clarity_id=settings.clarity_id,
         sentry_client_key=settings.sentry.client_key,
         hcaptcha_sitekey=settings.hcaptcha_sitekey,
+        app_name=settings.app_name,
+        app_url=settings.app_url,
+        github_repo=settings.github_repo,
     )
 
-    # ── /docs — Scalar in dev, redirect in prod ──────────────────────────
-    _is_prod = settings.is_production
-
+    # ── /docs — Interactive Scalar API docs in all environments ─────────
     @app.get("/docs", include_in_schema=False)
     async def docs(request: Request):
-        if _is_prod:
-            return RedirectResponse(_DOCS_URL)
         return templates.TemplateResponse(
             request,
             "scalar_docs.html",

@@ -1,7 +1,7 @@
 {% extends "dashboard/base.html" %}
 {% from "partials/domain_picker.html" import domain_picker %}
 
-{% block title %}Links | Dashboard | spoo.me{% endblock %}
+{% block title %}Links | Dashboard | {{ app_name }}{% endblock %}
 
 {% block head_css %}
 <link rel="stylesheet" href="{{ url_for('static', path='css/dashboard/links.css') }}?v=21">

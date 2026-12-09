@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Link Preview | spoo.me</title>
+    <title>Link Preview | {{ app_name }}</title>
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -29,7 +29,7 @@
         <div class="preview-card error">
             <h1>URL Not Found</h1>
             <p class="error-message">The short URL <code>{{ short_code }}</code> does not exist.</p>
-            <a href="/" class="btn-primary">Go to spoo.me</a>
+            <a href="/" class="btn-primary">Go to {{ app_name }}</a>
         </div>
 
         {% elif password_protected %}
@@ -202,7 +202,7 @@
         <!-- Footer -->
         <div class="preview-footer">
             <a href="/" class="footer-link">
-                <img src="{{ url_for('static', path='images/logo-text-dark.png') }}" alt="spoo.me" height="20">
+                <img src="{{ url_for('static', path='images/snaplink-logo.svg') }}" alt="{{ app_name }}" height="20">
             </a>
         </div>
     </div>

@@ -8,9 +8,12 @@ Contact: GET/POST /contact, GET/POST /report
 
 from __future__ import annotations
 
+import io
 import os
+from datetime import datetime, timezone
 
-from fastapi import APIRouter, Request
+import segno
+from fastapi import APIRouter, Query, Request
 from fastapi.responses import FileResponse, RedirectResponse, Response
 
 from app.dependencies import ContactSvc, Settings, UrlSvc
@@ -74,21 +77,24 @@ async def favicon(request: Request) -> Response:
 
 # ── Docs / legal ─────────────────────────────────────────────────────────────
 
-# docs.spoo.me still resolves but 301s here, so pointing at it costs a hop.
-DOCS_ROOT = "https://spoo.me/docs"
+_SCALAR_CDN = "https://cdn.jsdelivr.net/npm/@scalar/api-reference"
 
 
 @router.get("/api")
 @limiter.exempt
 async def api_redirect(request: Request) -> Response:
-    return RedirectResponse(DOCS_ROOT + "/introduction", status_code=301)
+    return RedirectResponse("/docs", status_code=301)
 
 
 @router.get("/docs")
 @router.get("/docs/")
 @limiter.exempt
-async def docs_redirect(request: Request) -> Response:
-    return RedirectResponse(DOCS_ROOT, status_code=301)
+async def docs_redirect(request: Request, settings: Settings) -> Response:
+    return templates.TemplateResponse(
+        request,
+        "scalar_docs.html",
+        {"app_name": settings.app_name, "scalar_cdn": _SCALAR_CDN},
+    )
 
 
 @router.get("/docs/privacy-policy")
@@ -122,7 +128,27 @@ async def terms_of_service(request: Request) -> Response:
 @router.get("/docs/{path:path}")
 @limiter.exempt
 async def docs_wildcard(path: str, request: Request) -> Response:
-    return RedirectResponse(f"{DOCS_ROOT}/{path}", status_code=301)
+    return RedirectResponse("/docs", status_code=301)
+
+
+@router.get("/qr/image")
+@limiter.limit(Limits.QR_IMAGE)
+async def local_qr_image(
+    request: Request,
+    content: str = Query(..., min_length=1, max_length=2048),
+    size: int = Query(280, ge=64, le=1000),
+) -> Response:
+    """Render a self-hosted PNG QR code locally without external dependencies."""
+    qr = segno.make(content, error="m")
+    modules = qr.symbol_size(border=2)[0]
+    scale = max(2, min(20, round(size / max(modules, 1))))
+    buf = io.BytesIO()
+    qr.save(buf, kind="png", scale=scale, border=2, dark="#1d1919", light="#ffffff")
+    return Response(
+        content=buf.getvalue(),
+        media_type="image/png",
+        headers={"Cache-Control": "public, max-age=3600"},
+    )
 
 
 # ── Contact ──────────────────────────────────────────────────────────────────
@@ -136,18 +162,6 @@ async def contact(
     settings: Settings,
 ) -> Response:
     host_url = str(request.base_url)
-
-    if not settings.contact_webhook:
-        return templates.TemplateResponse(
-            request,
-            "error.html",
-            {
-                "error_code": "503",
-                "error_message": "CONTACT FORM NOT CONFIGURED",
-                "host_url": host_url,
-            },
-            status_code=503,
-        )
 
     if request.method == "GET":
         return templates.TemplateResponse(
@@ -180,6 +194,25 @@ async def contact(
             "contact.html",
             {"error": "All fields are required", "host_url": host_url},
             status_code=400,
+        )
+
+    if not settings.contact_webhook:
+        db = getattr(request.app.state, "db", None)
+        if db is not None:
+            await db["contact_messages"].insert_one(
+                {
+                    "email": str(email),
+                    "message": str(message),
+                    "created_at": datetime.now(timezone.utc),
+                }
+            )
+        return templates.TemplateResponse(
+            request,
+            "contact.html",
+            {
+                "success": "Message received! Thank you for reaching out.",
+                "host_url": host_url,
+            },
         )
 
     try:
@@ -217,18 +250,6 @@ async def report(
 ) -> Response:
     host_url = str(request.base_url)
 
-    if not settings.url_report_webhook:
-        return templates.TemplateResponse(
-            request,
-            "error.html",
-            {
-                "error_code": "503",
-                "error_message": "REPORT FORM NOT CONFIGURED",
-                "host_url": host_url,
-            },
-            status_code=503,
-        )
-
     if request.method == "GET":
         return templates.TemplateResponse(
             request,
@@ -264,6 +285,35 @@ async def report(
 
     short_code = short_code.split("/")[-1]
     url_exists = not await url_service.check_alias_available(short_code)
+
+    if not settings.url_report_webhook:
+        if not url_exists:
+            return templates.TemplateResponse(
+                request,
+                "report.html",
+                {
+                    "error": "Invalid short code, short code does not exist",
+                    "host_url": host_url,
+                    "short_code": short_code,
+                    "reason": reason,
+                },
+                status_code=400,
+            )
+        db = getattr(request.app.state, "db", None)
+        if db is not None:
+            await db["url_reports"].insert_one(
+                {
+                    "short_code": short_code,
+                    "reason": str(reason),
+                    "client_ip": get_client_ip(request),
+                    "created_at": datetime.now(timezone.utc),
+                }
+            )
+        return templates.TemplateResponse(
+            request,
+            "report.html",
+            {"success": "Report submitted successfully", "host_url": host_url},
+        )
 
     try:
         await contact_service.send_report(

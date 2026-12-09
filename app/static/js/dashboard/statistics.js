@@ -2181,7 +2181,7 @@ function setupExportFunctionality(dashboard) {
             const fileExtension = format === 'csv' ? 'zip' : format;
             const timestamp = new Date().toISOString().split('T')[0];
             link.href = url;
-            link.download = `spoo-me-stats-${timestamp}.${fileExtension}`;
+            link.download = `snaplink-stats-${timestamp}.${fileExtension}`;
             document.body.appendChild(link);
             
             link.click();

@@ -1,6 +1,6 @@
 {% extends "dashboard/base.html" %}
 
-{% block title %}Custom Domains | Dashboard | spoo.me{% endblock %}
+{% block title %}Custom Domains | Dashboard | {{ app_name }}{% endblock %}
 
 {% block head_css %}
 <link rel="stylesheet" href="{{ url_for('static', path='css/dashboard/keys.css') }}?v=7">
@@ -18,7 +18,7 @@
             </p>
         </div>
         <div class="page-header-actions">
-            <a href="https://docs.spoo.me" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
+            <a href="/docs" target="_blank" rel="noopener noreferrer" class="btn btn-ghost">
                 <i class="ti ti-book"></i>
                 <span>Setup Guide</span>
             </a>
@@ -165,7 +165,7 @@
 
                     <p class="setup-help">
                         Not sure where to add these?
-                        <a href="https://docs.spoo.me/custom-domains/dns-setup"
+                        <a href="/docs"
                            target="_blank" rel="noopener noreferrer" class="setup-help-link">
                             View the DNS setup guide
                             <i class="ti ti-external-link"></i>

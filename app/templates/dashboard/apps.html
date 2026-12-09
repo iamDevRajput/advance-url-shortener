@@ -1,6 +1,6 @@
 {% extends "dashboard/base.html" %}
 
-{% block title %}Apps | Dashboard | spoo.me{% endblock %}
+{% block title %}Apps | Dashboard | {{ app_name }}{% endblock %}
 
 {% block head_css %}
 <link rel="stylesheet" href="{{ url_for('static', path='css/dashboard/apps.css') }}?v=1">
@@ -13,7 +13,7 @@
     <div class="page-header-content">
         <div class="page-header-text">
             <h1 class="page-title">Apps</h1>
-            <p class="page-subtitle">Manage connected apps and discover the spoo.me ecosystem.</p>
+            <p class="page-subtitle">Manage connected apps and discover the {{ app_name }} ecosystem.</p>
         </div>
     </div>
 </div>

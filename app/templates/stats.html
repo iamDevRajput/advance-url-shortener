@@ -1,21 +1,21 @@
 {% extends "base.html" %}
 
-{% block title %}spoo.me URL Stats{% endblock %}
+{% block title %}{{ app_name }} URL Stats{% endblock %}
 
 {% block meta %}
-    <meta name="description" content="Unlock insights with spoo.me's URL statistics page. Track link performance, monitor clicks, and gauge audience engagement effortlessly. Make informed decisions to optimize your online presence with our user-friendly analytics interface.">
-    <link rel="canonical" href="https://spoo.me/stats">
+    <meta name="description" content="Unlock insights with {{ app_name }}'s URL statistics page. Track link performance, monitor clicks, and gauge audience engagement effortlessly.">
+    <link rel="canonical" href="{{ app_url }}/stats">
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://spoo.me/stats" />
-    <meta property="og:title" content="Advanced URL Statistics - Spoo.me" />
-    <meta property="og:description" content="Unlock insights with spoo.me's URL statistics page. Track link performance, monitor clicks, and gauge audience engagement effortlessly. Make informed decisions to optimize your online presence with our user-friendly analytics interface" />
-    <meta property="og:image" content="https://spoo.me/static/images/stats-banner.webp" />
+    <meta property="og:url" content="{{ app_url }}/stats" />
+    <meta property="og:title" content="Advanced URL Statistics - {{ app_name }}" />
+    <meta property="og:description" content="Unlock insights with {{ app_name }}'s URL statistics page. Track link performance, monitor clicks, and gauge audience engagement effortlessly." />
+    <meta property="og:image" content="{{ app_url }}/static/images/stats-banner.webp" />
     <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://spoo.me/stats" />
-    <meta property="twitter:title" content="Advanced URL Statistics - Spoo.me" />
-    <meta property="twitter:description" content="Unlock insights with spoo.me's URL statistics page. Track link performance, monitor clicks, and gauge audience engagement effortlessly. Make informed decisions to optimize your online presence with our user-friendly analytics interface" />
-    <meta property="twitter:image" content="https://spoo.me/static/images/stats-banner.webp" />
-    <meta property="twitter:domain" content="https://spoo.me">
+    <meta property="twitter:url" content="{{ app_url }}/stats" />
+    <meta property="twitter:title" content="Advanced URL Statistics - {{ app_name }}" />
+    <meta property="twitter:description" content="Unlock insights with {{ app_name }}'s URL statistics page. Track link performance, monitor clicks, and gauge audience engagement effortlessly." />
+    <meta property="twitter:image" content="{{ app_url }}/static/images/stats-banner.webp" />
+    <meta property="twitter:domain" content="{{ app_url }}">
     <meta content="#6af5dd" name="theme-color">
     <meta name="moz-appearance" content="#6af5dd">
     <meta content="#6af5dd" name="msapplication-TileColor">

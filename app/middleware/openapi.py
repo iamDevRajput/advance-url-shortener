@@ -59,8 +59,8 @@ PUBLIC_SECURITY: dict = {"security": []}
 OPTIONAL_AUTH_SECURITY: dict = {"security": [{}, {"ApiKeyAuth": []}, {"JWTAuth": []}]}
 
 API_DESCRIPTION = (
-    "REST API for spoo.me — free and open-source URL shortening service "
-    "serving 400k+ redirects/day.\n\n"
+    "REST API for SnapLink — modern open-source URL shortening, link management, "
+    "and real-time analytics platform.\n\n"
     "Authenticate using either:\n"
     "- **API Key**: `Authorization: Bearer spoo_<your_key>`\n"
     "- **JWT Token**: `Authorization: Bearer <jwt>` (obtained via /auth/login)\n"
@@ -68,14 +68,13 @@ API_DESCRIPTION = (
 )
 
 API_CONTACT = {
-    "name": "spoo.me",
-    "url": "https://spoo.me/contact",
-    "email": "support@spoo.me",
+    "name": "SnapLink",
+    "url": "https://advance-url-shortener.onrender.com/contact",
 }
 
 API_LICENSE = {
-    "name": "AGPL-3.0",
-    "url": "https://github.com/spoo-me/spoo/blob/main/LICENSE",
+    "name": "Source Repository",
+    "url": "https://github.com/iamDevRajput/advance-url-shortener",
 }
 
 OPENAPI_TAGS = [
@@ -133,7 +132,9 @@ SECURITY_SCHEMES = {
 }
 
 
-def configure_openapi(app: FastAPI, app_url: str = "https://spoo.me") -> None:
+def configure_openapi(
+    app: FastAPI, app_url: str = "https://advance-url-shortener.onrender.com"
+) -> None:
     """Attach a custom OpenAPI schema generator with security schemes and servers."""
 
     def _custom_openapi():

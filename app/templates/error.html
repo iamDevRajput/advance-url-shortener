@@ -4,16 +4,16 @@
 
 {% block meta %}
     <meta name="description" content="Oops! Something went wrong." />
-    <meta property="og:title" content="Error - spoo.me">
+    <meta property="og:title" content="Error - {{ app_name }}">
     <meta property="og:description" content="Oops! Something went wrong.">
-    <meta property="og:image:url" content="https://spoo.me/static/images/error-gradient.jpg">
-    <meta property="og:url" content="https://spoo.me/error">
+    <meta property="og:image:url" content="{{ app_url }}/static/images/error-gradient.jpg">
+    <meta property="og:url" content="{{ app_url }}/error">
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary">
-    <meta name="twitter:title" content="Error - spoo.me">
+    <meta name="twitter:title" content="Error - {{ app_name }}">
     <meta name="twitter:description" content="Oops! Something went wrong.">
-    <meta name="twitter:image:url" content="https://spoo.me/static/images/favicon-error.png">
-    <meta property="twitter:domain" content="https://spoo.me">
+    <meta name="twitter:image:url" content="{{ app_url }}/static/images/favicon-error.png">
+    <meta property="twitter:domain" content="{{ app_url }}">
 {% endblock %}
 
 {% block head_css %}
@@ -21,7 +21,7 @@
 {% endblock %}
 
 {% block content %}
-    <div class="gif-upper"><img class="gif" src="https://i.ibb.co/BBQgtVS/error.webp" alt="404 GIF" loading="lazy"></div>
+    <div class="gif-upper"><img class="gif" src="{{ url_for('static', path='images/error.webp') }}" alt="Error graphic" loading="lazy"></div>
     <div class="error-message">
         <div class="error-text">{{ error_code }}, {{ error_message }}</div>
         {% if error_appeal %}

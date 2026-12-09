@@ -223,7 +223,7 @@ class TestWelcomeProEmail:
         assert len(w.mailer.sent) == 1
         to, subject, template, ctx, text = w.mailer.sent[0]
         assert to == "alex@example.com"
-        assert subject == "Welcome to spoo.me Pro"
+        assert subject == "Welcome to SnapLink Pro"
         assert template == "welcome_pro.html"
         assert ctx["user_name"] == "Alex"
         assert "https://spoo.me/dashboard/domains" in text
@@ -729,6 +729,6 @@ class TestEndToEndZeptoMailRendering:
             assert "https://spoo.me//dashboard" not in payload["htmlbody"]
             assert "\u2014" not in payload["htmlbody"]
             assert "\u2014" not in payload["textbody"]
-        assert "Welcome to spoo.me Pro" in payloads[0]["htmlbody"]
+        assert "Welcome to SnapLink Pro" in payloads[0]["htmlbody"]
         assert "Your renewal payment failed" in payloads[1]["htmlbody"]
         assert "October 4, 2026" in payloads[2]["htmlbody"]

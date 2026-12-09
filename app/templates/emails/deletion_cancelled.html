@@ -1,7 +1,7 @@
 {% extends "base.html" %}
 
-{% block title %}Account deletion cancelled - spoo.me{% endblock %}
-{% block preview %}The scheduled deletion of your spoo.me account was cancelled{% endblock %}
+{% block title %}Account deletion cancelled - SnapLink{% endblock %}
+{% block preview %}The scheduled deletion of your SnapLink account was cancelled{% endblock %}
 
 {% block hero_icon %}
 <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="margin-bottom:20px;">
@@ -25,7 +25,7 @@
     Hello,
 </p>
 <p class="ink-body" style="margin:0 0 24px 0;font-size:15px;line-height:24px;color:#27272a;">
-    The scheduled deletion of your spoo.me account has been cancelled. Your account is active again and nothing was deleted.
+    The scheduled deletion of your SnapLink account has been cancelled. Your account is active again and nothing was deleted.
 </p>
 
 <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" class="surface-alert" style="border-collapse:separate;border-spacing:0;background-color:#fef2f2;border:1px solid #fecaca;border-radius:8px;margin-bottom:24px;">
@@ -36,7 +36,7 @@
                     Did not cancel this yourself?
                 </p>
                 <p class="alert-body" style="margin:0;font-size:13px;line-height:20px;color:#991b1b;">
-                    Someone else may have access to your account or inbox. Change your password and email <a href="mailto:support@spoo.me" class="link-accent" style="color:#7c3aed;text-decoration:none;" target="_blank">support@spoo.me</a> immediately.
+                    Someone else may have access to your account or inbox. Change your password and email <a href="{{ app_url }}/contact" class="link-accent" style="color:#7c3aed;text-decoration:none;" target="_blank">support@snaplink.local</a> immediately.
                 </p>
             </td>
         </tr>
@@ -56,6 +56,6 @@
 </table>
 
 <p class="ink-muted" style="margin:0;font-size:14px;line-height:22px;color:#63636b;">
-    Support Team, spoo.me
+    Support Team, SnapLink
 </p>
 {% endblock %}

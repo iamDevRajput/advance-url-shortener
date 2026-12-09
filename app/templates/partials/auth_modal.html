@@ -135,7 +135,7 @@
             const isRegister = mode === 'register';
 
             document.getElementById('authTitle').textContent = isRegister ? 'Create your account' : 'Sign in to Spoo.me';
-            document.getElementById('authSubtitle').textContent = isRegister ? 'Join spoo.me to manage your links' : 'Welcome back! Please sign in to continue';
+            document.getElementById('authSubtitle').textContent = isRegister ? 'Join {{ app_name }} to manage your links' : 'Welcome back! Please sign in to continue';
             document.getElementById('userNameRow').style.display = isRegister ? 'block' : 'none';
             document.getElementById('primaryBtn').innerHTML = `<span>${isRegister ? 'Register' : 'Continue'}</span>`;
             document.getElementById('toggleText').textContent = isRegister ? 'Already have an account?' : "Don't have an account?";
