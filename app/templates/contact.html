@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}Contact us - {{ app_name }}{% endblock %}
+{% block title %}Contact us — {{ app_name }}{% endblock %}
 
 {% block meta %}
     <meta name="description" content="Contact us at {{ app_name }} for any queries, feedback, or support.">
@@ -14,41 +14,73 @@
     <meta property="twitter:title" content="Contact us - {{ app_name }}" />
     <meta property="twitter:description" content="Contact us at {{ app_name }} for any queries, feedback, or support." />
     <meta property="twitter:domain" content="{{ app_url }}">
-    <meta content="#662ff4" name="theme-color">
-    <meta name="moz-appearance" content="#662ff4">
-    <meta content="#662ff4" name="msapplication-TileColor">
+    <meta content="#4f46e5" name="theme-color">
+    <meta name="moz-appearance" content="#4f46e5">
+    <meta content="#4f46e5" name="msapplication-TileColor">
 {% endblock %}
 
 {% block head_css %}
-    <link rel="stylesheet" href="{{ url_for('static', path='css/contact.css') }}?v=2">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/contact.css') }}?v=3">
 {% endblock %}
 
 {% block content %}
-    <h1 style="font-weight: bold;">Contact us</h1>
-    <form action="/contact" method="post" onsubmit="return validateEmail() && validateMessage();">
-        <p id="url-error"></p>
-        {% if error %}
-        <script>document.addEventListener('DOMContentLoaded', function () { showNotification({{ error | tojson }}, 'error', 10000); });</script>
-        {% endif %}
-        {% if success %}
-        <script>document.addEventListener('DOMContentLoaded', function () { showNotification({{ success | tojson }}, 'success', 10000); });</script>
-        {% endif %}
-        <input type="text" id="email" name="email" placeholder="Email" value="{{ email }}" required>
-        <textarea id="message" name="message" placeholder="Message" required>{{ message }}</textarea>
-        {% if hcaptcha_sitekey %}
-        <button type="submit" class="h-captcha" data-sitekey="{{ hcaptcha_sitekey }}" data-callback="onSubmit"><img alt="hCaptcha Logo" src="{{ url_for('static', path='images/hcaptcha.png') }}">Submit</button>
-        {% else %}
-        <button type="submit">Submit</button>
-        {% endif %}
-    </form>
+<div class="page-shell">
+    <div class="page-header">
+        <h1>Contact us</h1>
+        <p class="page-subtitle">Questions, feedback, or support requests—send us a message below.</p>
+    </div>
+
+    <div class="page-card">
+        <form action="/contact" method="post" onsubmit="return validateEmail() && validateMessage();">
+            <p id="url-error" hidden></p>
+            {% if error %}
+            <script>document.addEventListener('DOMContentLoaded', function () { showNotification({{ error | tojson }}, 'error', 10000); });</script>
+            {% endif %}
+            {% if success %}
+            <script>document.addEventListener('DOMContentLoaded', function () { showNotification({{ success | tojson }}, 'success', 10000); });</script>
+            {% endif %}
+
+            <div class="field-group">
+                <label for="email">Email address</label>
+                <input type="email" id="email" name="email" placeholder="you@example.com" value="{{ email }}" required>
+            </div>
+
+            <div class="field-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" placeholder="Tell us how we can help (minimum 30 characters)" required>{{ message }}</textarea>
+            </div>
+
+            <div class="form-actions">
+                {% if hcaptcha_sitekey %}
+                <button type="submit" class="h-captcha btn-submit" data-sitekey="{{ hcaptcha_sitekey }}" data-callback="onSubmit">
+                    <img alt="hCaptcha Logo" src="{{ url_for('static', path='images/hcaptcha.png') }}">
+                    <span>Send Message</span>
+                </button>
+                {% else %}
+                <button type="submit" class="btn-submit">Send Message</button>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+
     <p id="opts">or explore</p>
-    <div class="button-container-upper" style="display: flex; justify-content: center; align-items: center;">
+    <div class="button-container-upper">
         <div class="button-container">
-            <button class="contact-button" onclick="openContactLink('/docs');"><img src="https://img.icons8.com/ios-filled/100/ffffff/book.png" alt="API Docs" loading="lazy"></button>
-            <button class="contact-button" onclick="openContactLink('/report');"><img src="https://img.icons8.com/ios-filled/100/ffffff/flag--v1.png" alt="Report URL" loading="lazy"></button>
-            <button class="contact-button" onclick="openContactLink('https://github.com/{{ github_repo }}');"><img src="https://img.icons8.com/material-sharp/100/ffffff/github.png" alt="GitHub Logo" loading="lazy"></button>
+            <button type="button" class="contact-button" onclick="openContactLink('/docs');" aria-label="API Docs">
+                <i class="ti ti-book" aria-hidden="true"></i>
+                <span>API Docs</span>
+            </button>
+            <button type="button" class="contact-button" onclick="openContactLink('/report');" aria-label="Report URL">
+                <i class="ti ti-flag" aria-hidden="true"></i>
+                <span>Report URL</span>
+            </button>
+            <button type="button" class="contact-button" onclick="openContactLink('https://github.com/{{ github_repo }}');" aria-label="GitHub">
+                <i class="ti ti-brand-github" aria-hidden="true"></i>
+                <span>GitHub</span>
+            </button>
         </div>
     </div>
+</div>
 {% endblock %}
 
 {% block scripts %}
@@ -61,17 +93,20 @@
             document.getElementsByTagName('form')[0].submit();
         }
         function validateEmail() {
-            email = document.getElementById('email').value;
+            var email = document.getElementById('email').value;
             var re = /\S+@\S+\.\S+/;
             if (re.test(email)) { return true; }
-            else { showNotification("Invalid email", 'warning', 10000); return false; }
+            showNotification("Invalid email", 'warning', 10000);
+            return false;
         }
         function validateMessage() {
-            var message = document.getElementById('message').value;
-            message = message.trim();
-            if (message.length < 30) { showNotification("Message should be at least 30 characters long", 'warning', 10000); return false; }
-            else { return true; }
+            var message = document.getElementById('message').value.trim();
+            if (message.length < 30) {
+                showNotification("Message should be at least 30 characters long", 'warning', 10000);
+                return false;
+            }
+            return true;
         }
-        function openContactLink(link) { window.open(link, '_blank'); }
+        function openContactLink(link) { window.open(link, '_blank', 'noopener'); }
     </script>
 {% endblock %}

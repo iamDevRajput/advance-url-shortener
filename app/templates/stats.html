@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ app_name }} URL Stats{% endblock %}
+{% block title %}URL Stats — {{ app_name }}{% endblock %}
 
 {% block meta %}
     <meta name="description" content="Unlock insights with {{ app_name }}'s URL statistics page. Track link performance, monitor clicks, and gauge audience engagement effortlessly.">
@@ -16,37 +16,55 @@
     <meta property="twitter:description" content="Unlock insights with {{ app_name }}'s URL statistics page. Track link performance, monitor clicks, and gauge audience engagement effortlessly." />
     <meta property="twitter:image" content="{{ app_url }}/static/images/stats-banner.webp" />
     <meta property="twitter:domain" content="{{ app_url }}">
-    <meta content="#6af5dd" name="theme-color">
-    <meta name="moz-appearance" content="#6af5dd">
-    <meta content="#6af5dd" name="msapplication-TileColor">
+    <meta content="#4f46e5" name="theme-color">
+    <meta name="moz-appearance" content="#4f46e5">
+    <meta content="#4f46e5" name="msapplication-TileColor">
 {% endblock %}
 
 {% block head_css %}
-    <link rel="stylesheet" href="{{ url_for('static', path='css/stats.css') }}?v=5">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/stats.css') }}?v=6">
 {% endblock %}
 
 {% block content %}
-    <form action="/stats" method="post" onsubmit="return checkURL();">
-        <p id="url-error"></p>
-        {% if error %}
-        <script>document.addEventListener('DOMContentLoaded', function () { showNotification({{ error | tojson }}, 'error', 10000); });</script>
-        {% elif password_error %}
-        <script>document.addEventListener('DOMContentLoaded', function () { showNotification({{ password_error | tojson }}, 'error', 10000); });</script>
-        {% endif %}
-        <label for="short-code" style="font-weight: bold;">Enter the alias of the short URL</label>
-        <div class="buttonIn">
-            <div id="input-prefix"><span>{{ host_url }}</span></div>
-            <input type="text" id="short_code" name="short_code" required placeholder="alias" value="{{ url }}" spellcheck="false">
-            <button type="submit" value="Submit" id="submit" title="Submit Form"><svg class="icon-arrow" viewBox="0 0 31.49 31.49"><path d="M21.205 5.007c-.429-.444-1.143-.444-1.587 0-.429.429-.429 1.143 0 1.571l8.047 8.047H1.111C.492 14.626 0 15.118 0 15.737c0 .619.492 1.127 1.111 1.127h26.554l-8.047 8.032c-.429.444-.429 1.159 0 1.587.444.444 1.159.444 1.587 0l9.952-9.952c.444-.429.444-1.143 0-1.571l-9.952-9.953z" /></svg></button>
-        </div>
-        {% if password_error %}
-        <input type="password" id="password" name="password" placeholder="Password">
-        <script>document.getElementById("password").focus();document.getElementById("password").classList.add("shake");setTimeout(function(){document.getElementById("password").classList.remove("shake");},1000);</script>
-        {% else %}
-        <input type="password" id="password" name="password" placeholder="Password (optional)">
-        <script>document.getElementById("short_code").focus();</script>
-        {% endif %}
-    </form>
+<div class="stats-lookup-page">
+    <div class="stats-lookup-header">
+        <h1>Link Analytics</h1>
+        <p class="stats-lookup-subtitle">Enter any short alias to view click trends, referrers, devices, and geographic traffic.</p>
+    </div>
+
+    <div class="stats-card">
+        <form action="/stats" method="post" onsubmit="return checkURL();">
+            <p id="url-error" hidden></p>
+            {% if error %}
+            <script>document.addEventListener('DOMContentLoaded', function () { showNotification({{ error | tojson }}, 'error', 10000); });</script>
+            {% elif password_error %}
+            <script>document.addEventListener('DOMContentLoaded', function () { showNotification({{ password_error | tojson }}, 'error', 10000); });</script>
+            {% endif %}
+
+            <div class="field-group">
+                <label for="short_code">Short URL alias</label>
+                <div class="buttonIn">
+                    <div id="input-prefix"><span>{{ host_url }}</span></div>
+                    <input type="text" id="short_code" name="short_code" required placeholder="alias" value="{{ url }}" spellcheck="false" autocomplete="off">
+                    <button type="submit" value="Submit" id="submit" title="View stats" aria-label="View stats">
+                        <svg class="icon-arrow" viewBox="0 0 31.49 31.49" aria-hidden="true"><path d="M21.205 5.007c-.429-.444-1.143-.444-1.587 0-.429.429-.429 1.143 0 1.571l8.047 8.047H1.111C.492 14.626 0 15.118 0 15.737c0 .619.492 1.127 1.111 1.127h26.554l-8.047 8.032c-.429.444-.429 1.159 0 1.587.444.444 1.159.444 1.587 0l9.952-9.952c.444-.429.444-1.143 0-1.571l-9.952-9.953z" /></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="field-group">
+                <label for="password">Password</label>
+                {% if password_error %}
+                <input type="password" id="password" name="password" placeholder="Enter link password">
+                <script>document.getElementById("password").focus();document.getElementById("password").classList.add("shake");setTimeout(function(){document.getElementById("password").classList.remove("shake");},1000);</script>
+                {% else %}
+                <input type="password" id="password" name="password" placeholder="Optional (for password-protected links)">
+                <script>document.getElementById("short_code").focus();</script>
+                {% endif %}
+            </div>
+        </form>
+    </div>
+</div>
 {% endblock %}
 
 {% block scripts %}
@@ -62,9 +80,13 @@
                 document.querySelector(".buttonIn").classList.add("shake");
                 setTimeout(function () { document.querySelector(".buttonIn").classList.remove("shake"); }, 1000);
                 return false;
-            } else {
-                return true;
             }
+            return true;
+        }
+        const shortInput = document.getElementById("short_code");
+        if (shortInput) {
+            shortInput.addEventListener("focus", function () { document.querySelector(".buttonIn")?.classList.add("focus"); });
+            shortInput.addEventListener("blur", function () { document.querySelector(".buttonIn")?.classList.remove("focus"); });
         }
     </script>
 {% endblock %}

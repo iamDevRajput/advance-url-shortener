@@ -9,11 +9,11 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Nata+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 
     <!-- Base styles -->
-    <link rel="stylesheet" href="{{ url_for('static', path='css/dashboard/dashboard-base.css') }}?v=9">
-    <link rel="stylesheet" href="{{ url_for('static', path='css/notifications.css') }}?v=1">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/dashboard/dashboard-base.css') }}?v=10">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/notifications.css') }}?v=2">
 
     <!-- Icons -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons@latest/iconfont/tabler-icons.min.css">
@@ -72,7 +72,7 @@
             if (urlParams.get('verified') === 'true') {
                 // Show success notification
                 if (typeof showNotification === 'function') {
-                    showNotification('🎉 Email verified successfully! You can now create URLs and API keys.', 'success');
+                    showNotification('Email verified! You can now create URLs and API keys.', 'success');
                 }
                 // Clean up URL
                 const cleanUrl = window.location.pathname;

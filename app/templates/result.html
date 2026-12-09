@@ -1,54 +1,89 @@
 {% extends "base.html" %}
 
-{% block title %}URL Shortener Result{% endblock %}
+{% block title %}Shortened URL — {{ app_name }}{% endblock %}
 
 {% block head_css %}
-    <link rel="stylesheet" href="{{ url_for('static', path='css/result.css') }}?v=5">
-    <script src="https://s3-us-west-2.amazonaws.com/s.cdpn.io/16327/gsap-latest-beta.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/result.css') }}?v=6">
 {% endblock %}
 
-{% block setup %}{% if self_promo %}{% set self_promo_style = 'background-color: #1b1717' %}{% endif %}{% endblock %}
+{% block setup %}{% endblock %}
 
 {% block content %}
-    <div class="flex-container" id="url-container">
-        <div id="url-container-inner">
-            <a href="{{short_url}}" target="_blank" id="short-url">{{ short_url }}</a>
-            <div class="copy-button">
-                <img src="https://img.icons8.com/fluency-systems-filled/48/ffffff/copy.png" alt="Copy" width="35" height="35" loading="lazy">
+<div class="result-page">
+    <div class="result-header">
+        <span class="result-badge">
+            <i class="ti ti-circle-check" aria-hidden="true"></i>
+            Link created
+        </span>
+        <h1>Your short link is ready</h1>
+    </div>
+
+    <div class="result-card">
+        <div class="result-url-bar" id="url-container">
+            <div id="url-container-inner">
+                <a href="{{ short_url }}" target="_blank" rel="noopener" id="short-url">{{ short_url }}</a>
+                <button type="button" class="copy-button" aria-label="Copy short URL">
+                    <i class="ti ti-copy" aria-hidden="true"></i>
+                    <span>Copy</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="result-grid" id="main-container">
+            <div class="qr-panel">
+                <div id="qr-code-container" role="button" tabindex="0" aria-label="Download QR code PNG">
+                    <img class="qrcode" id="qrcode" alt="QR Code for sharing {{ short_url }}" src="/qr/image?content={{ short_url | urlencode }}&size=300" loading="lazy">
+                    <span id="qrcode-overlay">
+                        <i class="ti ti-download" aria-hidden="true"></i>
+                        Download PNG
+                    </span>
+                </div>
+                <button type="button" id="download-qr-button" class="btn-secondary" onclick="downloadQRCode()">
+                    <i class="ti ti-download" aria-hidden="true"></i>
+                    <span>Download QR</span>
+                </button>
+            </div>
+
+            <div class="right-container">
+                <div class="share-section">
+                    <span class="section-label">Share link</span>
+                    <div id="share-buttons">
+                        <a href="https://twitter.com/intent/tweet?url={{ short_url | urlencode }}" rel="noopener" target="_blank" data-platform="twitter" aria-label="Share on X">
+                            <i class="ti ti-brand-x" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.facebook.com/sharer/sharer.php?u={{ short_url | urlencode }}" rel="noopener" target="_blank" data-platform="facebook" aria-label="Share on Facebook">
+                            <i class="ti ti-brand-facebook" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://t.me/share/url?url={{ short_url | urlencode }}" rel="noopener" target="_blank" data-platform="telegram" aria-label="Share on Telegram">
+                            <i class="ti ti-brand-telegram" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://api.whatsapp.com/send?text={{ short_url | urlencode }}" rel="noopener" target="_blank" data-platform="whatsapp" aria-label="Share on WhatsApp">
+                            <i class="ti ti-brand-whatsapp" aria-hidden="true"></i>
+                        </a>
+                        <a href="https://www.reddit.com/submit?url={{ short_url | urlencode }}" rel="noopener" target="_blank" data-platform="reddit" aria-label="Share on Reddit">
+                            <i class="ti ti-brand-reddit" aria-hidden="true"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="result-actions" id="misc-buttons">
+                    <button type="button" id="view-stats-button" class="btn-secondary" onclick="viewStats()">
+                        <i class="ti ti-chart-bar" aria-hidden="true"></i>
+                        <span>View Stats</span>
+                    </button>
+                    <button type="button" id="short-another-button" class="btn-primary" onclick="shortenAnotherLink()">
+                        <i class="ti ti-plus" aria-hidden="true"></i>
+                        <span>Shorten another link</span>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
-    <div class="flex-container" id="main-container">
-        <div id="qr-code-container">
-            <img class="qrcode" id="qrcode" alt="Qr Code for Sharing the ShortURL" src="/qr/image?content={{ short_url | urlencode }}&size=300" loading="lazy">
-            <span id="qrcode-overlay">Download</span>
-        </div>
-        <div class="right-container">
-            <div class="inline-share-buttons">
-                <div id="share-buttons">
-                    <a href="https://twitter.com/intent/tweet?url={{short_url}}" rel="noopener" target="_blank" data-platform="twitter"><img class="share-button" width="45" height="45" src="https://img.icons8.com/ios-filled/80/ffffff/twitterx--v1.png" alt="TwitterX" /></a>
-                    <a href="https://www.facebook.com/sharer/sharer.php?u={{short_url}}" rel="noopener" target="_blank" data-platform="facebook"><img class="share-button" width="45" height="45" src="https://img.icons8.com/ios-filled/80/ffffff/facebook-new.png" alt="FaceBook" /></a>
-                    <a href="https://t.me/share/url?url={{short_url}}" rel="noopener" data-platform="telegram" target="_blank"><img style="scale: 0.9;" class="share-button" width="45" height="45" src="https://img.icons8.com/ios-filled/80/ffffff/telegram.png" alt="Telegram" /></a>
-                    <a href="https://api.whatsapp.com/send?text={{short_url}}" rel="noopener" data-platform="whatsapp" target="_blank"><img style="scale: 0.9;" class="share-button" width="45" height="45" src="https://img.icons8.com/ios-filled/80/ffffff/whatsapp--v4.png" alt="WhatsApp" /></a>
-                    <a href="https://www.reddit.com/submit?url={{short_url}}" rel="noopener" data-platform="reddit" target="_blank"><img class="share-button" width="45" height="45" src="https://img.icons8.com/ios-filled/80/ffffff/reddit--v2.png" alt="Reddit" /></a>
-                    <a href="https://snapchat.com/scan?attachmentUrl={{short_url}}" rel="noopener" data-platform="snapchat" target="_blank"><img class="share-button" width="45" height="45" src="https://img.icons8.com/ios-filled/80/ffffff/snapchat--v2.png" alt="snapchat" /></a>
-                </div>
-            </div>
-            <div class="flex-container" id="misc-buttons">
-                <div>
-                    <button id="short-another-button" onclick="viewStats()">View Stats</button>
-                </div>
-                <div>
-                    <button id="short-another-button" onclick="shortenAnotherLink()">Shorten another link</button>
-                </div>
-            </div>
-        </div>
-    </div>
+</div>
 {% endblock %}
 
 {% block scripts %}
-    <script src="{{ url_for('static', path='js/result-script.js') }}?v=2"></script>
-    <script src="{{ url_for('static', path='js/confetti.js') }}?v=2" defer></script>
+    <script src="{{ url_for('static', path='js/result-script.js') }}?v=3"></script>
     <script>
         function viewStats() { window.location.href = "/stats/{{ short_code }}"; }
     </script>

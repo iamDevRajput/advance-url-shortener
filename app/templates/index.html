@@ -1,6 +1,6 @@
 {% extends "base.html" %}
 
-{% block title %}{{ app_name }} URL Shortener{% endblock %}
+{% block title %}{{ app_name }} — Fast, Controllable URL Shortener{% endblock %}
 
 {% block meta %}
 <meta name="description"
@@ -20,100 +20,115 @@
     content="{{ app_name }} is a fast, modern URL shortener that lets you create short links for any website with custom aliases, password protection, and click limits." />
 <meta property="twitter:image" content="{{ app_url }}/static/images/banner.webp" />
 <meta property="twitter:domain" content="{{ app_url }}">
-<meta content="#adb1ff" name="theme-color">
-<meta name="moz-appearance" content="#adb1ff">
-<meta content="#adb1ff" name="msapplication-TileColor">
+<meta content="#4f46e5" name="theme-color">
+<meta name="moz-appearance" content="#4f46e5">
+<meta content="#4f46e5" name="msapplication-TileColor">
 {% endblock %}
 
 {% block head_css %}
-<link rel="stylesheet" href="{{ url_for('static', path='css/index.css') }}?v=9">
-<link rel="stylesheet" href="{{ url_for('static', path='css/landing-edit-modal.css') }}?v=1">
-<link rel="stylesheet" href="{{ url_for('static', path='css/v2-announcement.css') }}?v=4">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Allerta+Stencil&display=swap" rel="preload">
-<link href="https://fonts.googleapis.com/css2?family=Nata+Sans:wght@100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', path='css/index.css') }}?v=10">
+<link rel="stylesheet" href="{{ url_for('static', path='css/landing-edit-modal.css') }}?v=2">
 {% endblock %}
 
 {% block content %}
 <div class="form-section">
-    <form action="/" method="POST" onsubmit="return validateURL() && validatePassword();">
-        <h1>
-            <label for="long-url" id="tagline"><b>Shorten Your URLs, Not Your Possibilities.</b></label>
-        </h1>
-        <p id="url-error"></p>
-        <input type="text" id="long-url" name="url" required placeholder="https://your-long-url.com" value="{{ url }}">
-        {% if error %}
-        <script>
-            document.addEventListener('DOMContentLoaded', function () {
-                showNotification({{ error | tojson }}, 'warning', 10000);
-            });
-        </script>
-        {% endif %}
-        <div class="alias-time-container">
-            <div class="child">
-                <label for="alias">Custom Alias</label>
-                <div class="buttonIn">
-                    <div id="input-prefix">
-                        <span>{{ host_url }}</span>
-                    </div>
-                    <input type="text" id="alias" name="alias" placeholder="your-custom-alias">
-                </div>
-                <p id="non-imp">leave blank for random url slug</p>
+    <div class="hero-header">
+        <h1>Shorten your links with precision</h1>
+        <p class="hero-subtitle">Create clean short URLs with custom aliases, password gates, click caps, and real-time analytics.</p>
+    </div>
+
+    <div class="shorten-card">
+        <form action="/" method="POST" onsubmit="return validateURL() && validatePassword();">
+            <p id="url-error" hidden></p>
+
+            <div class="field-group">
+                <label for="long-url" id="tagline">Destination URL</label>
+                <input type="text" id="long-url" name="url" required placeholder="https://example.com/your-long-url" value="{{ url }}">
             </div>
-        </div>
-        <p id="password-error"></p>
-        <div id="password-div">
-            <label for="password">Password</label>
-            <input type="password" id="password" name="password" placeholder="optional" class="invalid">
-        </div>
-        <div id="clicks-div">
-            <label for="max-clicks">Max Clicks</label>
-            <input type="number" id="max-clicks" name="max-clicks" placeholder="optional" min="1">
-        </div>
-        <div class="checkbox-wrapper-4">
-            <input class="inp-cbx" id="block-bots" type="checkbox" name="block-bots" />
-            <label class="cbx" for="block-bots"><span>
-                    <svg width="12px" height="10px">
-                        <use xlink:href="#check-4"></use>
-                    </svg></span><span class="block-bot-label">Block Bots</span></label>
-            <svg class="inline-svg">
-                <symbol id="check-4" viewbox="0 0 12 10">
-                    <polyline points="1.5 6 4.5 9 10.5 1"></polyline>
-                </symbol>
-            </svg>
-        </div>
-        <div id="sub">
-            <button type="submit">Shorten URL</button>
-        </div>
-    </form>
+
+            {% if error %}
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    showNotification({{ error | tojson }}, 'warning', 10000);
+                });
+            </script>
+            {% endif %}
+
+            <div class="alias-time-container">
+                <div class="child">
+                    <div class="label-row">
+                        <label for="alias">Custom alias</label>
+                        <span id="non-imp" class="field-hint">Optional — leave blank for random slug</span>
+                    </div>
+                    <div class="buttonIn">
+                        <div id="input-prefix">
+                            <span>{{ host_url }}</span>
+                        </div>
+                        <input type="text" id="alias" name="alias" placeholder="your-custom-alias" autocomplete="off" spellcheck="false">
+                    </div>
+                </div>
+            </div>
+
+            <p id="password-error" hidden></p>
+
+            <div class="form-options-grid">
+                <div id="password-div">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" name="password" placeholder="Optional" class="invalid" autocomplete="new-password">
+                </div>
+                <div id="clicks-div">
+                    <label for="max-clicks">Max clicks</label>
+                    <input type="number" id="max-clicks" name="max-clicks" placeholder="Optional" min="1">
+                </div>
+            </div>
+
+            <div class="form-footer-row">
+                <div class="checkbox-wrapper-4">
+                    <input class="inp-cbx" id="block-bots" type="checkbox" name="block-bots" />
+                    <label class="cbx" for="block-bots">
+                        <span class="cbx-box">
+                            <svg width="12" height="10" viewBox="0 0 12 10" aria-hidden="true">
+                                <polyline points="1.5 6 4.5 9 10.5 1"></polyline>
+                            </svg>
+                        </span>
+                        <span class="block-bot-label">Filter automated bots</span>
+                    </label>
+                </div>
+
+                <div id="sub">
+                    <button type="submit" class="btn-shorten">
+                        <i class="ti ti-link" aria-hidden="true"></i>
+                        <span>Shorten URL</span>
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
 
     <div id="recentURLs"></div>
 </div>
 
-<div class="metrics-section">
+<section class="metrics-section" aria-label="Service statistics">
     <div class="metrics">
-        <div class="links-shortened">
-            <h2 id="total-urls"></h2>
-            <h4>LINKS SHORTENED</h4>
+        <div class="metric-item links-shortened">
+            <h2 id="total-urls">0</h2>
+            <p>Links shortened</p>
         </div>
-        <div class="clicks-served">
-            <h2 id="total-clicks"></h2>
-            <h4>CLICKS REDIRECTED</h4>
+        <div class="metric-item clicks-served">
+            <h2 id="total-clicks">0</h2>
+            <p>Clicks redirected</p>
         </div>
-        <div class="github-stars">
+        <div class="metric-item github-stars">
             <a id="github-stars-link" href="https://github.com/{{ github_repo }}" target="_blank" rel="noopener noreferrer">
                 <h2 id="github-stars">0</h2>
-                <h4>GITHUB STARS</h4>
+                <p>GitHub stars</p>
             </a>
         </div>
     </div>
-</div>
+</section>
 
 <!-- Landing Edit Modal -->
 {% include 'partials/landing_edit_modal.html' %}
-
-{% include 'partials/v2_announcement.html' %}
 {% endblock %}
 
 {% block scripts %}
@@ -121,5 +136,4 @@
 <script src="{{ url_for('static', path='js/index-recent-links.js') }}?v=1"></script>
 <script src="{{ url_for('static', path='js/index-validate.js') }}?v=1"></script>
 <script src="{{ url_for('static', path='js/index-script.js') }}?v=7" defer></script>
-<script src="{{ url_for('static', path='js/v2-announcement.js') }}?v=4" defer></script>
 {% endblock %}

@@ -2,26 +2,26 @@
 
 /* Define variables locally to ensure independence */
 .landing-edit-modal {
-    --bg: #090d1a;
-    --glass: rgba(15, 20, 40, 0.52);
-    --glass-2: rgba(255, 255, 255, 0.06);
-    --border: rgba(255, 255, 255, 0.10);
-    --border-2: rgba(255, 255, 255, 0.18);
-    --text: #ffffff;
-    --text-primary: #ffffff;
-    --text-secondary: rgba(255, 255, 255, 0.70);
-    --muted: rgba(255, 255, 255, 0.70);
-    --accent: #7c3aed;
-    --accent-color: #7c3aed;
-    --accent-primary: #7c3aed;
-    --accent-2: #2563eb;
+    --bg: #0b0e14;
+    --glass: #111622;
+    --glass-2: #171d2c;
+    --border: rgba(255, 255, 255, 0.09);
+    --border-2: rgba(255, 255, 255, 0.16);
+    --text: #f1f5f9;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --muted: #94a3b8;
+    --accent: #4f46e5;
+    --accent-color: #4f46e5;
+    --accent-primary: #4f46e5;
+    --accent-2: #0284c7;
     --success: #22c55e;
     --warning: #f59e0b;
     --danger: #ef4444;
-    --radius-lg: 16px;
-    --radius-md: 12px;
-    --radius-sm: 10px;
-    --shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+    --radius-lg: 14px;
+    --radius-md: 10px;
+    --radius-sm: 8px;
+    --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
 }
 
 /* Modal Base */
@@ -36,7 +36,7 @@
     opacity: 0 !important;
     visibility: hidden !important;
     transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.4s cubic-bezier(0.4, 0, 0.2, 1) !important;
-    font-family: 'Nata Sans', sans-serif !important;
+    font-family: var(--font-sans, 'DM Sans', sans-serif) !important;
     /* Ensure font matches if possible */
 }
 
@@ -75,11 +75,10 @@
 
 /* Modal Content */
 .landing-edit-content {
-    backdrop-filter: blur(60px) !important;
-    background: rgba(15, 20, 35, 0.5) !important;
-    border: 1px solid rgba(255, 255, 255, 0.1) !important;
-    border-radius: 16px !important;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05) !important;
+    background: #111622 !important;
+    border: 1px solid rgba(255, 255, 255, 0.16) !important;
+    border-radius: 14px !important;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.55) !important;
     width: 100% !important;
     max-width: 800px !important;
     max-height: 90vh !important;
@@ -545,7 +544,7 @@
     position: absolute !important;
     top: -8px !important;
     right: -8px !important;
-    background: linear-gradient(135deg, #7c3aed, #6366f1) !important;
+    background: #4f46e5 !important;
     color: white !important;
     font-size: 10px !important;
     padding: 3px 8px !important;

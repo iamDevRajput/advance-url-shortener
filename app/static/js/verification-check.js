@@ -146,7 +146,7 @@ function showVerificationModal(action = "perform this action") {
                 justify-content: center;
                 font-size: 24px;
                 flex-shrink: 0;
-                background: linear-gradient(135deg, #7c3aed, #6d28d9);
+                background: #4f46e5;
                 color: white;
             }
 
@@ -216,14 +216,14 @@ function showVerificationModal(action = "perform this action") {
             }
 
             .email-verification-btn-primary {
-                background: #7c3aed;
+                background: #4f46e5;
                 color: white;
-                border: 1px solid #7c3aed;
+                border: 1px solid #4f46e5;
             }
 
             .email-verification-btn-primary:hover {
-                background: #6d28d9;
-                border-color: #6d28d9;
+                background: #4338ca;
+                border-color: #4338ca;
             }
 
             @media (max-width: 768px) {

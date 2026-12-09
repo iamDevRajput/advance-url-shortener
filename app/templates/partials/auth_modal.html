@@ -4,7 +4,7 @@
         <div class="modal-content">
             <div class="modal-header">
                 <div class="modal-title-section">
-                    <h2 id="authTitle" class="modal-title">Sign in to Spoo.me</h2>
+                    <h2 id="authTitle" class="modal-title">Sign in to {{ app_name }}</h2>
                     <p id="authSubtitle" class="modal-subtitle">Welcome back! Please sign in to continue</p>
                 </div>
             </div>
@@ -134,7 +134,7 @@
             authMode = mode;
             const isRegister = mode === 'register';
 
-            document.getElementById('authTitle').textContent = isRegister ? 'Create your account' : 'Sign in to Spoo.me';
+            document.getElementById('authTitle').textContent = isRegister ? 'Create your account' : 'Sign in to {{ app_name }}';
             document.getElementById('authSubtitle').textContent = isRegister ? 'Join {{ app_name }} to manage your links' : 'Welcome back! Please sign in to continue';
             document.getElementById('userNameRow').style.display = isRegister ? 'block' : 'none';
             document.getElementById('primaryBtn').innerHTML = `<span>${isRegister ? 'Register' : 'Continue'}</span>`;

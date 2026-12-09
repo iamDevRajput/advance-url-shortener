@@ -1,32 +1,24 @@
-@import url('https://fonts.googleapis.com/css2?family=Allerta+Stencil&display=swap');
-
 .navbar {
-    background-color: rgba(255, 255, 255, 0.04);
-    padding: 6px 12px;
-    text-align: right;
-    border-radius: 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    background-color: rgba(11, 14, 20, 0.92);
+    padding: 0 24px;
+    height: 60px;
+    border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.09));
     position: sticky;
-    z-index: var(--z-max, 9999);
     top: 0;
-    backdrop-filter: blur(20px);
+    z-index: var(--z-max, 9999);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     display: flex;
     flex-direction: row;
-    font-family: 'Allerta Stencil', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: var(--font-sans, 'DM Sans', sans-serif);
     align-items: center;
     gap: 20px;
+    transition: background-color var(--transition-fast, 0.16s ease), border-color var(--transition-fast, 0.16s ease);
 }
 
 .navbar.scrolled {
-    position: fixed;
-    width: calc(100% - 40px);
-    margin: 12px 20px;
-    border-radius: 12px;
-    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(255, 255, 255, 0.1);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    backdrop-filter: saturate(1.4) blur(16px);
-    background-color: rgba(255, 255, 255, 0.06);
+    background-color: rgba(11, 14, 20, 0.98);
+    border-bottom-color: var(--border-strong, rgba(255, 255, 255, 0.16));
 }
 
 .navbar ul {
@@ -37,13 +29,12 @@
     justify-content: flex-end;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     outline: none;
 }
 
 .navbar .links {
     padding: 0;
-    width: -webkit-fill-available;
     width: 100%;
 }
 
@@ -53,46 +44,51 @@
 }
 
 .navbar a {
-    color: rgba(255, 255, 255, 0.75);
+    color: var(--text-secondary, #94a3b8);
     text-decoration: none;
-    font-size: 15px;
-    padding: 8px 14px;
-    transition: all 0.2s ease;
-    letter-spacing: 0.5px;
-    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 7px 12px;
+    border-radius: var(--radius-sm, 8px);
+    transition: color var(--transition-fast, 0.16s ease), background-color var(--transition-fast, 0.16s ease);
 }
 
 .navbar a:hover {
     text-decoration: none;
-    color: rgba(255, 255, 255, 0.95);
+    color: var(--text-primary, #f1f5f9);
+    background-color: var(--bg-hover, rgba(255, 255, 255, 0.06));
 }
 
 .navbar a.active {
-    color: #fff;
+    color: var(--text-primary, #f1f5f9);
+    background-color: var(--accent-primary-soft, rgba(79, 70, 229, 0.14));
 }
 
 .navbar-logo-link {
     display: flex;
     align-items: center;
+    padding: 4px 0 !important;
+    background: transparent !important;
     text-decoration: none;
-    transition: opacity 0.2s ease;
+    transition: opacity var(--transition-fast, 0.16s ease);
 }
 
 .navbar-logo-link:hover {
-    opacity: 0.85;
+    opacity: 0.88;
+    background: transparent !important;
 }
 
-.navbar-logo-link:focus {
-    outline: 2px solid rgba(255, 255, 255, 0.3);
+.navbar-logo-link:focus-visible {
+    outline: 2px solid var(--accent-primary, #4f46e5);
     outline-offset: 4px;
-    border-radius: 4px;
+    border-radius: 6px;
 }
 
 .navbar-image {
-    height: 32px;
+    height: 30px;
+    display: block;
 }
 
-/* Navigation groups */
 .nav-group-primary,
 .nav-group-secondary,
 .nav-group-auth {
@@ -100,15 +96,13 @@
     align-items: center;
 }
 
-/* Divider */
 .nav-divider {
     width: 1px;
-    height: 20px;
-    background-color: rgba(255, 255, 255, 0.15);
-    margin: 0 8px;
+    height: 18px;
+    background-color: var(--border-subtle, rgba(255, 255, 255, 0.09));
+    margin: 0 6px;
 }
 
-/* External link icon */
 .external-link {
     display: inline-flex;
     align-items: center;
@@ -117,12 +111,6 @@
 
 .external-link svg {
     opacity: 0.7;
-    transition: all 0.2s ease;
-}
-
-.external-link:hover svg {
-    opacity: 1;
-    transform: translate(1px, -1px);
 }
 
 /* GitHub badge */
@@ -131,115 +119,89 @@
     align-items: center;
     gap: 0;
     padding: 0 !important;
-    background: rgba(255, 255, 255, 0.08) !important;
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    border-radius: 8px;
+    background: var(--bg-surface, #111622) !important;
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.09));
+    border-radius: var(--radius-sm, 8px);
     overflow: hidden;
-    transition: all 0.2s ease;
 }
 
 .github-badge:hover {
-    background: rgba(255, 255, 255, 0.12) !important;
-    border-color: rgba(255, 255, 255, 0.25);
-    transform: translateY(-1px);
+    background: var(--bg-surface-2, #171d2c) !important;
+    border-color: var(--border-strong, rgba(255, 255, 255, 0.16));
 }
 
 .github-icon {
     display: flex;
     align-items: center;
-    padding: 6px 10px;
-    background: rgba(255, 255, 255, 0.05);
+    padding: 6px 9px;
+    color: var(--text-primary, #f1f5f9);
 }
 
 .github-icon svg {
-    width: 20px;
-    height: 20px;
+    width: 16px;
+    height: 16px;
     display: block;
 }
 
 .github-divider {
     width: 1px;
-    height: 24px;
-    background: rgba(255, 255, 255, 0.15);
+    height: 20px;
+    background: var(--border-subtle, rgba(255, 255, 255, 0.09));
 }
 
 .github-stars {
     display: flex;
     align-items: center;
-    gap: 6px;
-    padding: 6px 12px;
-    font-size: 14px;
+    gap: 5px;
+    padding: 6px 10px;
+    font-size: 13px;
     font-weight: 500;
-    color: #fff;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary, #f1f5f9);
 }
 
 .star-icon {
-    width: 14px;
-    height: 14px;
-    color: #fbbf24;
+    width: 13px;
+    height: 13px;
+    color: #eab308;
 }
 
 /* Sign in button */
 .nav-signin-btn {
-    background: rgba(255, 255, 255, 0.08) !important;
-    border: 1px solid rgba(255, 255, 255, 0.15) !important;
+    background: var(--accent-primary, #4f46e5) !important;
+    border: 1px solid transparent !important;
     color: #fff !important;
-    padding: 7px 16px !important;
-    border-radius: 8px;
+    padding: 7px 14px !important;
+    border-radius: var(--radius-sm, 8px);
     font-weight: 500;
-    transition: all 0.2s ease;
 }
 
 .nav-signin-btn:hover {
-    background: rgba(255, 255, 255, 0.12) !important;
-    border-color: rgba(255, 255, 255, 0.25) !important;
-    transform: translateY(-1px);
+    background: var(--accent-primary-hover, #4338ca) !important;
+    color: #fff !important;
 }
 
 /* Locked dashboard button */
 .nav-dashboard-locked-btn {
-    background: rgba(124, 58, 237, 0.12) !important;
-    border: 1px solid rgba(124, 58, 237, 0.3) !important;
-    color: rgba(255, 255, 255, 0.85) !important;
-    padding: 7px 14px !important;
-    border-radius: 8px;
+    background: var(--bg-surface, #111622) !important;
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.09)) !important;
+    color: var(--text-secondary, #94a3b8) !important;
+    padding: 7px 12px !important;
+    border-radius: var(--radius-sm, 8px);
     font-weight: 500;
-    transition: all 0.2s ease;
     display: inline-flex !important;
     align-items: center;
     gap: 6px;
 }
 
 .nav-dashboard-locked-btn i {
-    font-size: 16px;
-    opacity: 0.9;
+    font-size: 15px;
 }
 
 .nav-dashboard-locked-btn:hover {
-    background: rgba(124, 58, 237, 0.2) !important;
-    border-color: rgba(124, 58, 237, 0.5) !important;
-    color: #fff !important;
-    transform: translateY(-1px);
-}
-
-.nav-dashboard-locked-btn:hover i {
-    animation: shake 0.5s ease-in-out;
-}
-
-@keyframes shake {
-
-    0%,
-    100% {
-        transform: rotate(0deg);
-    }
-
-    25% {
-        transform: rotate(-5deg);
-    }
-
-    75% {
-        transform: rotate(5deg);
-    }
+    background: var(--bg-surface-2, #171d2c) !important;
+    border-color: var(--border-strong, rgba(255, 255, 255, 0.16)) !important;
+    color: var(--text-primary, #f1f5f9) !important;
 }
 
 /* Profile menu */
@@ -257,46 +219,38 @@
     border-radius: 9999px;
 }
 
-.profile-btn:hover,
-.profile-btn:focus {
-    outline: none;
-    box-shadow: none;
+.profile-btn:focus-visible {
+    outline: 2px solid var(--accent-primary, #4f46e5);
+    outline-offset: 2px;
 }
 
 .profile-avatar-container {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     position: relative;
 }
 
 .profile-btn img {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    border: 1px solid rgba(255, 255, 255, 0.2);
+    border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.16));
     display: block;
-}
-
-.profile-btn:hover img {
-    filter: brightness(1.05);
+    object-fit: cover;
 }
 
 .profile-initials-circle {
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #7c3aed, #2563eb);
+    background: var(--accent-primary, #4f46e5);
     display: flex;
     align-items: center;
     justify-content: center;
     font-weight: 600;
-    font-size: 14px;
-    color: white;
-    border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.profile-btn:hover .profile-initials-circle {
-    filter: brightness(1.05);
+    font-size: 13px;
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.16);
 }
 
 .profile-dropdown {
@@ -304,12 +258,11 @@
     right: 0;
     top: calc(100% + 8px);
     min-width: 180px;
-    background: rgba(13, 17, 35, 0.96);
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    border-radius: 10px;
-    padding: 8px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(12px);
+    background: var(--bg-surface, #111622);
+    border: 1px solid var(--border-strong, rgba(255, 255, 255, 0.16));
+    border-radius: var(--radius-md, 10px);
+    padding: 6px;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
     z-index: var(--z-overlay, 1000);
 }
 
@@ -318,31 +271,31 @@
     display: block;
     width: 100%;
     text-align: left;
-    color: #fff;
+    color: var(--text-primary, #f1f5f9);
     text-decoration: none;
     padding: 8px 10px;
     background: transparent;
     border: 0;
-    border-radius: 8px;
+    border-radius: var(--radius-sm, 8px);
     font-size: 14px;
+    font-weight: 500;
     cursor: pointer;
-    text-shadow: none;
 }
 
 .profile-dropdown a:hover,
 .profile-dropdown button:hover {
-    background: rgba(255, 255, 255, 0.08);
-    text-shadow: none !important;
-    width: -webkit-fill-available;
+    background: var(--bg-hover, rgba(255, 255, 255, 0.06));
 }
 
+/* Self-promo banner */
 .self-promo {
     width: 100%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 7px 10px;
-    background-color: rgba(0, 0, 0, 0.5);
+    padding: 8px 16px;
+    background-color: var(--bg-surface, #111622);
+    border-bottom: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.09));
 }
 
 .self-promo-inner {
@@ -350,18 +303,15 @@
     justify-content: center;
     align-items: center;
     width: 100%;
-    width: -webkit-fill-available;
 }
 
 .self-promo-inner a {
-    all: unset;
-    color: white;
-    font-weight: normal;
-    font-size: 17px;
-    letter-spacing: 0.8px;
+    color: var(--text-primary, #f1f5f9);
+    font-weight: 500;
+    font-size: 14px;
     cursor: pointer;
     text-align: center;
-    font-family: "Allerta Stencil", sans-serif;
+    text-decoration: none;
 }
 
 .self-promo-inner a:hover {
@@ -369,26 +319,23 @@
 }
 
 .self-promo button {
-    background-color: rgba(255, 255, 255, 0.125);
-    backdrop-filter: blur(10px);
-    border: none;
-    color: #fff;
-    font-size: 1.2rem;
+    background-color: var(--bg-hover, rgba(255, 255, 255, 0.06));
+    border: 1px solid var(--border-subtle, rgba(255, 255, 255, 0.09));
+    color: var(--text-secondary, #94a3b8);
+    font-size: 1rem;
     cursor: pointer;
-    outline: none;
     border-radius: 50%;
-    height: 27px;
-    width: 27px;
-    padding: 3px;
-    margin: 0;
+    height: 26px;
+    width: 26px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
 }
 
 .self-promo button:hover {
-    background-color: rgba(255, 255, 255, 0.25);
-}
-
-.self-promo button img {
-    vertical-align: initial;
+    background-color: rgba(255, 255, 255, 0.12);
+    color: var(--text-primary, #f1f5f9);
 }
 
 .self-promo.hidden {

@@ -1,57 +1,61 @@
 function copyShortUrl() {
     const shortUrl = document.getElementById('short-url');
-    navigator.clipboard.writeText(shortUrl.textContent)
+    if (!shortUrl) return;
+    navigator.clipboard.writeText(shortUrl.textContent.trim())
         .then(() => {
-            alert('Short URL copied to clipboard!');
+            if (typeof showNotification === 'function') {
+                showNotification('Short link copied to clipboard', 'success', 3000);
+            }
+            const copySpan = document.querySelector('.copy-button span');
+            if (copySpan) {
+                const prev = copySpan.textContent;
+                copySpan.textContent = 'Copied';
+                setTimeout(() => { copySpan.textContent = prev; }, 1500);
+            }
         })
         .catch((error) => {
             console.error('Error copying short URL:', error);
+            if (typeof showNotification === 'function') {
+                showNotification('Could not copy link automatically', 'error');
+            }
         });
 }
 
 function downloadQRCode() {
-    var qrcode = document.getElementById("qrcode");
-    fetch(qrcode.src, { mode: "cors" })
-        .then(function (res) { return res.blob(); })
-        .then(function (blob) {
-            var link = document.createElement("a");
+    const qrcode = document.getElementById('qrcode');
+    if (!qrcode) return;
+    fetch(qrcode.src)
+        .then((res) => res.blob())
+        .then((blob) => {
+            const link = document.createElement('a');
             link.href = URL.createObjectURL(blob);
-            link.download = "qrcode.png";
+            link.download = 'snaplink-qr.png';
             link.click();
             URL.revokeObjectURL(link.href);
+        })
+        .catch((error) => {
+            console.error('Error downloading QR code:', error);
         });
 }
 
 function shortenAnotherLink() {
-    window.location.href = "/";
+    window.location.href = '/';
 }
 
-var qrcode = document.getElementById("qrcode");
+document.addEventListener('DOMContentLoaded', () => {
+    const qrcodeContainer = document.getElementById('qr-code-container');
+    if (qrcodeContainer) {
+        qrcodeContainer.addEventListener('click', downloadQRCode);
+        qrcodeContainer.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                downloadQRCode();
+            }
+        });
+    }
 
-qrcode.onload = function () {
-
-    var qrcodeContainer = document.getElementById("qr-code-container");
-    qrcodeContainer.style.animation = "none";
-
-    qrcodeContainer.addEventListener("mouseenter", function () {
-        qrcodeContainer.style.cursor = "pointer";
-        var qrcodeOverlay = document.getElementById("qrcode-overlay");
-        qrcodeOverlay.style.display = "flex";
-    });
-
-    qrcodeContainer.addEventListener("mouseleave", function () {
-        const qrcodeOverlay = document.getElementById("qrcode-overlay");
-        qrcodeOverlay.style.display = "none";
-    });
-
-    qrcodeContainer.addEventListener("click", function () {
-        downloadQRCode();
-    });
-
-};
-
-var copyButton = document.querySelector(".copy-button");
-
-copyButton.addEventListener("click", function () {
-    copyShortUrl();
+    const copyButton = document.querySelector('.copy-button');
+    if (copyButton) {
+        copyButton.addEventListener('click', copyShortUrl);
+    }
 });

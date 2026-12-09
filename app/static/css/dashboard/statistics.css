@@ -189,8 +189,8 @@
 }
 
 .export-btn.is-active {
-    background: rgba(124, 58, 237, 0.15);
-    border-color: rgba(124, 58, 237, 0.4);
+    background: rgba(79, 70, 229, 0.15);
+    border-color: rgba(79, 70, 229, 0.4);
     color: rgba(255, 255, 255, 0.95);
 }
 
@@ -276,8 +276,8 @@
 }
 
 .filters-btn.is-active {
-    background: rgba(124, 58, 237, 0.15);
-    border-color: rgba(124, 58, 237, 0.4);
+    background: rgba(79, 70, 229, 0.15);
+    border-color: rgba(79, 70, 229, 0.4);
     color: rgba(255, 255, 255, 0.95);
 }
 
@@ -286,7 +286,7 @@
 }
 
 .active-filters-count {
-    background: rgba(124, 58, 237, 0.9);
+    background: rgba(79, 70, 229, 0.9);
     color: white;
     border-radius: 10px;
     padding: 2px 6px;
@@ -571,8 +571,8 @@
 }
 
 .multi-select-trigger.active {
-    background: rgba(124, 58, 237, 0.15);
-    border-color: rgba(124, 58, 237, 0.4);
+    background: rgba(79, 70, 229, 0.15);
+    border-color: rgba(79, 70, 229, 0.4);
 }
 
 .selected-summary {
@@ -647,7 +647,7 @@
     outline: none;
     border-color: var(--accent-primary);
     background: rgba(255, 255, 255, 0.15);
-    box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
 }
 
 .search-input::placeholder {
@@ -739,7 +739,7 @@
 .option-item input[type="checkbox"]:checked+.checkmark {
     background: var(--accent-primary);
     border-color: var(--accent-primary);
-    box-shadow: 0 0 0 2px rgba(124, 58, 237, 0.2);
+    box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
     transform: scale(1.1);
 }
 
@@ -749,9 +749,9 @@
 }
 
 .option-item input[type="checkbox"]:checked~.option-count {
-    background: rgba(124, 58, 237, 0.2);
-    color: rgba(124, 58, 237, 1);
-    border: 1px solid rgba(124, 58, 237, 0.3);
+    background: rgba(79, 70, 229, 0.2);
+    color: rgba(79, 70, 229, 1);
+    border: 1px solid rgba(79, 70, 229, 0.3);
 }
 
 .option-item input[type="checkbox"]:checked+.checkmark::after {
@@ -833,12 +833,12 @@
 }
 
 .options-list::-webkit-scrollbar-thumb {
-    background: rgba(124, 58, 237, 0.4);
+    background: rgba(79, 70, 229, 0.4);
     border-radius: 3px;
 }
 
 .options-list::-webkit-scrollbar-thumb:hover {
-    background: rgba(124, 58, 237, 0.6);
+    background: rgba(79, 70, 229, 0.6);
 }
 
 /* Loading state */
@@ -1027,7 +1027,7 @@
     padding: 8px 12px;
     border-radius: 8px;
     border: 1px solid var(--accent-primary);
-    background: rgba(124, 58, 237, 0.3);
+    background: rgba(79, 70, 229, 0.3);
     color: white;
     cursor: pointer;
     font-size: 14px;
@@ -1038,7 +1038,7 @@
 }
 
 .cascade-btn:hover:not(:disabled) {
-    background: rgba(124, 58, 237, 0.45);
+    background: rgba(79, 70, 229, 0.45);
 }
 
 .cascade-btn:disabled {
@@ -1586,7 +1586,7 @@
 }
 
 .view-toggle-btn.active {
-    background: rgba(124, 58, 237, 0.3);
+    background: rgba(79, 70, 229, 0.3);
     border-color: var(--accent-primary);
     color: white;
     z-index: 2;

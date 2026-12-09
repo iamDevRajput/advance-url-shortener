@@ -40,7 +40,7 @@
     text-decoration: none;
     filter: brightness(1.12);
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 /* Success modal must sit above all other modals on this page */
@@ -457,7 +457,7 @@
     border-color: var(--accent-primary);
     filter: brightness(1.12);
     transform: translateY(-1px);
-    box-shadow: 0 6px 18px rgba(124, 58, 237, 0.35);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
 }
 
 .btn-ghost {
@@ -634,7 +634,7 @@ input[type="datetime-local"]::-webkit-inner-spin-button {
     bottom: 2.5px;
     left: 2.5px;
     width: calc(33.33% - 2.67px);
-    background: rgba(124, 58, 237, 0.3);
+    background: rgba(79, 70, 229, 0.3);
     border-radius: calc(var(--radius-sm) - 2px);
     transition: transform 0.3s ease;
     pointer-events: none;
@@ -892,7 +892,7 @@ input[type="datetime-local"]::-webkit-inner-spin-button {
     height: 80px;
     margin: 0 auto 24px;
     border-radius: 50%;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(37, 99, 235, 0.1));
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(37, 99, 235, 0.1));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1215,12 +1215,12 @@ input[type="datetime-local"]::-webkit-inner-spin-button {
     }
 
     .list-container::-webkit-scrollbar-thumb {
-        background: rgba(124, 58, 237, 0.6);
+        background: rgba(79, 70, 229, 0.6);
         border-radius: 3px;
     }
 
     .list-container::-webkit-scrollbar-thumb:hover {
-        background: rgba(124, 58, 237, 0.8);
+        background: rgba(79, 70, 229, 0.8);
     }
 
     /* Table stays in table format, just scrollable */

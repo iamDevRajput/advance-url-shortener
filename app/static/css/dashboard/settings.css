@@ -22,7 +22,7 @@
     width: 40px;
     height: 40px;
     border-radius: var(--radius-sm);
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(37, 99, 235, 0.1));
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(37, 99, 235, 0.1));
     display: flex;
     align-items: center;
     justify-content: center;
@@ -70,7 +70,7 @@
 .placeholder-badge {
     display: inline-block;
     padding: 4px 12px;
-    background: rgba(124, 58, 237, 0.1);
+    background: rgba(79, 70, 229, 0.1);
     color: var(--accent-primary);
     border-radius: var(--radius-sm);
     font-size: 12px;
@@ -361,7 +361,7 @@
     justify-content: center;
     font-size: 24px;
     flex-shrink: 0;
-    background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(37, 99, 235, 0.1));
+    background: linear-gradient(135deg, rgba(79, 70, 229, 0.1), rgba(37, 99, 235, 0.1));
     color: var(--accent-primary);
 }
 

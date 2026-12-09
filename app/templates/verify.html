@@ -5,29 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Verify Email - {{ app_name }}</title>
-    <link rel="stylesheet" href="{{ url_for('static', path='css/base.css') }}?v=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/base.css') }}?v=3">
     <link rel="icon" type="image/svg+xml" href="{{ url_for('static', path='images/favicon.svg') }}" />
     <style>
         body {
-            background: radial-gradient(1000px 600px at -10% -10%, rgba(124, 58, 237, 0.18), transparent 60%), radial-gradient(900px 600px at 110% 0%, rgba(37, 99, 235, 0.16), transparent 60%), linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
-            background-color: #090d1a;
+            background-color: #0b0e14;
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            padding: 20px;
+            font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
         }
 
         .verify-container {
-            background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 1px solid rgb(255, 255, 255, 0.10);
-            border-radius: 16px;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 30px 40px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
-            max-width: 480px;
+            background: #111622;
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 14px;
+            padding: 32px 36px;
+            box-shadow: 0 18px 44px rgba(0, 0, 0, 0.45);
+            max-width: 460px;
             width: 100%;
             text-align: center;
         }
@@ -51,7 +51,7 @@
         }
 
         .verify-header .email {
-            color: #7c3aed;
+            color: #a5b4fc;
             font-weight: 600;
         }
 
@@ -77,9 +77,9 @@
         }
 
         .code-input:focus {
-            border-color: #7c3aed;
-            background: rgba(124, 58, 237, 0.1);
-            box-shadow: 0 0 0 4px rgba(124, 58, 237, 0.15);
+            border-color: #4f46e5;
+            background: #171d2c;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
         }
 
         .code-input:disabled {
@@ -112,28 +112,25 @@
 
         .verify-btn {
             width: 100%;
-            padding: 16px;
-            background: #7c3aed;
+            padding: 14px 16px;
+            background: #4f46e5;
             color: white;
-            border: 1px solid rgba(124, 58, 237, 0.3);
-            border-radius: 12px;
-            font-size: 16px;
+            border: 1px solid transparent;
+            border-radius: 10px;
+            font-size: 15px;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: background-color 0.16s ease;
             margin-top: 24px;
         }
 
         .verify-btn:hover:not(:disabled) {
-            background: #6d28d9;
-            transform: translateY(-1px);
-            box-shadow: 0 8px 24px rgba(124, 58, 237, 0.4);
+            background: #4338ca;
         }
 
         .verify-btn:disabled {
             opacity: 0.5;
             cursor: not-allowed;
-            background: rgba(124, 58, 237, 0.4);
         }
 
         .resend-section {
@@ -152,7 +149,7 @@
         .resend-btn {
             background: none;
             border: none;
-            color: #7c3aed;
+            color: #a5b4fc;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
@@ -160,18 +157,18 @@
         }
 
         .resend-btn:hover:not(:disabled) {
-            color: #6d28d9;
+            color: #f1f5f9;
         }
 
         .resend-btn:disabled {
-            color: rgba(124, 58, 237, 0.5);
+            color: #94a3b8;
             cursor: not-allowed;
             text-decoration: none;
-            opacity: 0.5;
+            opacity: 0.6;
         }
 
         .timer {
-            color: rgba(255, 255, 255, 0.5);
+            color: #94a3b8;
             font-size: 14px;
             margin-top: 8px;
         }
@@ -184,14 +181,14 @@
         }
 
         .logout-link a {
-            color: rgba(255, 255, 255, 0.6);
+            color: #94a3b8;
             text-decoration: none;
             font-size: 14px;
             transition: color 0.2s;
         }
 
         .logout-link a:hover {
-            color: #7c3aed;
+            color: #f1f5f9;
         }
 
         @media (max-width: 600px) {
@@ -214,7 +211,7 @@
         <div class="verify-header">
             <h1>Verify Your Email</h1>
             <p>We've sent a 6-digit code to<br><span class="email">{{ email }}</span></p>
-            <p style="font-size: 13px; color: rgba(255, 255, 255, 0.6); margin-top: 12px;">📬 Don't forget to check your spam or junk folder</p>
+            <p style="font-size: 13px; color: #94a3b8; margin-top: 12px;">Check your spam or junk folder if you don't see it</p>
         </div>
 
         <div id="errorMessage" class="error-message"></div>

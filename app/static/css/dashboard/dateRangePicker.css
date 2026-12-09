@@ -26,8 +26,8 @@
 }
 
 .date-range-trigger.active {
-    background: rgba(124, 58, 237, 0.15);
-    border-color: rgba(124, 58, 237, 0.4);
+    background: rgba(79, 70, 229, 0.15);
+    border-color: rgba(79, 70, 229, 0.4);
     color: rgba(255, 255, 255, 0.95);
 }
 
@@ -149,7 +149,7 @@
 }
 
 .relative-option.selected {
-    background: rgba(124, 58, 237, 0.3);
+    background: rgba(79, 70, 229, 0.3);
     color: white;
     border-left: 3px solid var(--accent-primary);
 }
@@ -333,7 +333,7 @@
         border: 1px solid rgba(255, 255, 255, 0.1);
         border-bottom: none;
         box-shadow: 0 -10px 50px rgba(0, 0, 0, 0.5),
-            0 -2px 20px rgba(124, 58, 237, 0.1);
+            0 -2px 20px rgba(79, 70, 229, 0.1);
 
         /* Animation for smooth slide-up */
         display: block !important;
