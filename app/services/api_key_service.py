@@ -43,7 +43,7 @@ class ApiKeyService:
         """Create a new API key.
 
         Returns:
-            (ApiKeyDoc, raw_token) — the raw token (prefixed with ``spoo_``) is
+            (ApiKeyDoc, raw_token) — the raw token (prefixed with ``snap_``) is
             returned ONLY here and is hashed before storage.
 
         Raises:
@@ -101,7 +101,7 @@ class ApiKeyService:
             expires_at=expires_at.isoformat() if expires_at else None,
         )
 
-        return api_key_doc, f"spoo_{raw}"
+        return api_key_doc, f"snap_{raw}"
 
     async def list_by_user(self, user_id: ObjectId) -> list[ApiKeyDoc]:
         """Return all API keys for a user (active and revoked)."""

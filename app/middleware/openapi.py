@@ -62,7 +62,7 @@ API_DESCRIPTION = (
     "REST API for SnapLink — modern open-source URL shortening, link management, "
     "and real-time analytics platform.\n\n"
     "Authenticate using either:\n"
-    "- **API Key**: `Authorization: Bearer spoo_<your_key>`\n"
+    "- **API Key**: `Authorization: Bearer snap_<your_key>`\n"
     "- **JWT Token**: `Authorization: Bearer <jwt>` (obtained via /auth/login)\n"
     "- **Session Cookie**: `access_token` cookie (set automatically on login)"
 )
@@ -120,8 +120,8 @@ SECURITY_SCHEMES = {
     "ApiKeyAuth": {
         "type": "http",
         "scheme": "bearer",
-        "bearerFormat": "spoo_<key>",
-        "description": "API key authentication. Pass your key as: `Bearer spoo_<your_key>`",
+        "bearerFormat": "snap_<key>",
+        "description": "API key authentication. Pass your key as: `Bearer snap_<your_key>`",
     },
     "JWTAuth": {
         "type": "http",

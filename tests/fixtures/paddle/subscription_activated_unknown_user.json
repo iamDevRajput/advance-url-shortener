@@ -38,7 +38,7 @@
       {
         "price": {
           "id": "pri_pro_monthly_test",
-          "product_id": "pro_spoo_pro",
+          "product_id": "pro_snaplink_pro",
           "name": "Pro monthly",
           "type": "standard",
           "status": "active",

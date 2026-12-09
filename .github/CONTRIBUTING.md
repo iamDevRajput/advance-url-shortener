@@ -1,10 +1,10 @@
 # Contributing Guidelines
 
-Thank you for considering contributing to spoo.me! Every contribution helps.
+Thank you for considering contributing to SnapLink! Every contribution helps.
 
 > [!NOTE]
 >
-> ## View the full contribution guidelines at <https://docs.spoo.me/contributing>
+> ## View the interactive API documentation at `/docs` on a running instance
 
 ## Quick Start
 
@@ -12,8 +12,8 @@ All you need is Docker — one command sets up MongoDB, Redis, and the app with 
 
 ```bash
 # Fork and clone the repository
-git clone https://github.com/YOUR_USERNAME/spoo.git
-cd spoo
+git clone https://github.com/iamDevRajput/advance-url-shortener.git
+cd advance-url-shortener
 
 # Copy environment config and start everything
 cp .env.example .env
@@ -63,7 +63,7 @@ uv run pytest -v
 ## Project Structure
 
 ```bash
-spoo/
+snaplink/
 ├── app/                        # Application package
 │   ├── main.py                 # Entry point (uvicorn app.main:app)
 │   ├── factory.py              # FastAPI app factory
@@ -130,15 +130,9 @@ This adds a `Signed-off-by` line to the commit message.
 
 ## Getting Help
 
-- [Discord](https://spoo.me/discord) for real-time help
-- [GitHub Issues](https://github.com/spoo-me/spoo/issues) for bugs and feature requests
-- [Documentation](https://docs.spoo.me) for API details and guides
+- [GitHub Issues](https://github.com/iamDevRajput/advance-url-shortener/issues) for bugs and feature requests
+- Interactive API docs at `/docs` once the server is running
 
 ## License
 
 This project is licensed under the AGPL-3.0 License - see the [LICENSE](../LICENSE) file for details.
-Versions released before the switch remain available under Apache 2.0.
-
-The spoo.me name and logo are not covered by the code license - see [TRADEMARK.md](TRADEMARK.md).
-
-![Contribution Charts](https://repobeats.axiom.co/api/embed/48a40934896cbcaff2812e80478ebb701ee49dd4.svg)

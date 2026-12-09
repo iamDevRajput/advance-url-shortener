@@ -19,15 +19,15 @@ from app.infrastructure.logging import get_logger, hash_ip
 from app.shared.client_tag import parse_client_tag
 from app.shared.ip_utils import get_client_ip
 
-log = get_logger("spoo.request")
+log = get_logger("snaplink.request")
 
 # Paths to skip detailed logging (high-volume, low-value)
 _SKIP_PATHS = frozenset({"/health", "/favicon.ico"})
 
 
 def _client_tag(request: Request) -> tuple[str | None, str | None]:
-    """Parse the X-Spoo-Client header into (client, client_version)."""
-    return parse_client_tag(request.headers.get("x-spoo-client"))
+    """Parse the X-SnapLink-Client header into (client, client_version)."""
+    return parse_client_tag(request.headers.get("x-snaplink-client"))
 
 
 def _auth_kind(request: Request) -> str:
@@ -40,7 +40,7 @@ def _auth_kind(request: Request) -> str:
     auth = request.headers.get("authorization", "")
     if auth.lower().startswith("bearer "):
         token = auth.split(" ", 1)[1].strip()
-        if token.startswith("spoo_"):
+        if token.startswith("snap_"):
             return "api_key"
         if token.count(".") == 2:
             return "jwt"

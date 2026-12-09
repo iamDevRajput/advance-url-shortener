@@ -22,8 +22,8 @@ from app.schemas.models.api_key import ApiKeyDoc
 USER_OID = ObjectId("aaaaaaaaaaaaaaaaaaaaaaaa")
 KEY_OID = ObjectId("cccccccccccccccccccccccc")
 JWT_SECRET = "test-secret-key-at-least-32-chars!!"
-JWT_ISSUER = "spoo.me"
-JWT_AUDIENCE = "spoo.me.api"
+JWT_ISSUER = "snaplink.app"
+JWT_AUDIENCE = "snaplink.api"
 
 
 # ── Helpers ───────────────────────────────────────────────────────────────────
@@ -121,7 +121,7 @@ class TestGetCurrentUser:
             MockKeyRepo.return_value.find_by_hash = AsyncMock(return_value=key_doc)
             MockUserRepo.return_value.find_by_id = AsyncMock(return_value=user_mock)
 
-            req = make_request(auth_header="Bearer spoo_testrawtoken123")
+            req = make_request(auth_header="Bearer snap_testrawtoken123")
             result = await get_current_user(req, db=MagicMock())
 
         assert result is not None
@@ -154,7 +154,7 @@ class TestGetCurrentUser:
             MockKeyRepo.return_value.find_by_hash = AsyncMock(return_value=key_doc)
             MockUserRepo.return_value.find_by_id = AsyncMock(return_value=user_mock)
 
-            req = make_request(auth_header="Bearer spoo_testrawtoken123")
+            req = make_request(auth_header="Bearer snap_testrawtoken123")
             with pytest.raises(AccountPendingDeletionError) as exc_info:
                 await get_current_user(req, db=MagicMock())
 
@@ -182,7 +182,7 @@ class TestGetCurrentUser:
             MockKeyRepo.return_value.find_by_hash = AsyncMock(return_value=key_doc)
             MockUserRepo.return_value.find_by_id = AsyncMock(return_value=user_mock)
 
-            req = make_request(auth_header="Bearer spoo_testrawtoken123")
+            req = make_request(auth_header="Bearer snap_testrawtoken123")
             result = await get_current_user(req, db=MagicMock())
 
         assert result is not None
@@ -208,7 +208,7 @@ class TestGetCurrentUser:
             MockKeyRepo.return_value.find_by_hash = AsyncMock(return_value=key_doc)
             MockUserRepo.return_value.find_by_id = AsyncMock(return_value=user_mock)
 
-            req = make_request(auth_header="Bearer spoo_testrawtoken123")
+            req = make_request(auth_header="Bearer snap_testrawtoken123")
             result = await get_current_user(req, db=MagicMock())
 
         assert result is not None
@@ -223,7 +223,7 @@ class TestGetCurrentUser:
         ):
             MockKeyRepo.return_value.find_by_hash = AsyncMock(return_value=key_doc)
 
-            req = make_request(auth_header="Bearer spoo_testrawtoken123")
+            req = make_request(auth_header="Bearer snap_testrawtoken123")
             result = await get_current_user(req, db=MagicMock())
 
         assert result is None
@@ -239,7 +239,7 @@ class TestGetCurrentUser:
         ):
             MockKeyRepo.return_value.find_by_hash = AsyncMock(return_value=key_doc)
 
-            req = make_request(auth_header="Bearer spoo_testrawtoken123")
+            req = make_request(auth_header="Bearer snap_testrawtoken123")
             result = await get_current_user(req, db=MagicMock())
 
         assert result is None
@@ -252,7 +252,7 @@ class TestGetCurrentUser:
         ):
             MockKeyRepo.return_value.find_by_hash = AsyncMock(return_value=None)
 
-            req = make_request(auth_header="Bearer spoo_notfound")
+            req = make_request(auth_header="Bearer snap_notfound")
             result = await get_current_user(req, db=MagicMock())
 
         assert result is None
@@ -267,7 +267,7 @@ class TestGetCurrentUser:
                 side_effect=RuntimeError("db error")
             )
 
-            req = make_request(auth_header="Bearer spoo_sometoken")
+            req = make_request(auth_header="Bearer snap_sometoken")
             result = await get_current_user(req, db=MagicMock())
 
         assert result is None
@@ -459,7 +459,7 @@ class TestCheckApiKeyScope:
 # ── Scoped app tokens (device auth) ───────────────────────────────────────────
 
 
-def make_scoped_jwt(scopes=None, app_id="spoo-cli", ttl_seconds: int = 900):
+def make_scoped_jwt(scopes=None, app_id="snaplink-cli", ttl_seconds: int = 900):
     now = datetime.now(timezone.utc)
     payload = {
         "sub": str(USER_OID),
@@ -487,7 +487,7 @@ class TestScopedTokenParsing:
             user = await get_current_user(req, db=MagicMock())
         assert user is not None
         assert user.scopes == ["urls:read", "stats:read"]
-        assert user.app_id == "spoo-cli"
+        assert user.app_id == "snaplink-cli"
 
     @pytest.mark.asyncio
     async def test_session_token_has_no_scopes(self):
@@ -513,7 +513,7 @@ class TestScopedTokenParsing:
 class TestCredentialScopeCheck:
     def _scoped_user(self, scopes):
         return CurrentUser(
-            user_id=USER_OID, email_verified=True, scopes=scopes, app_id="spoo-cli"
+            user_id=USER_OID, email_verified=True, scopes=scopes, app_id="snaplink-cli"
         )
 
     def test_token_scopes_pass_when_intersecting(self):
@@ -568,7 +568,7 @@ class TestRequireJwtRejectsScopedTokens:
             user_id=USER_OID,
             email_verified=True,
             scopes=["urls:read"],
-            app_id="spoo-cli",
+            app_id="snaplink-cli",
         )
         with pytest.raises(ForbiddenError, match="interactive session"):
             await require_jwt(user)
@@ -579,7 +579,7 @@ class TestRequireJwtRejectsScopedTokens:
         from app.dependencies.auth import require_jwt
 
         user = CurrentUser(
-            user_id=USER_OID, email_verified=True, scopes=None, app_id="spoo-cli"
+            user_id=USER_OID, email_verified=True, scopes=None, app_id="snaplink-cli"
         )
         with pytest.raises(ForbiddenError, match="interactive session"):
             await require_jwt(user)
@@ -608,7 +608,7 @@ class TestRequireKeysAccess:
             user_id=USER_OID,
             email_verified=True,
             scopes=["keys:manage"],
-            app_id="spoo-cli",
+            app_id="snaplink-cli",
         )
         assert await require_keys_access(user) is user
 
@@ -620,7 +620,7 @@ class TestRequireKeysAccess:
             user_id=USER_OID,
             email_verified=True,
             scopes=["shorten:create", "admin:all"],
-            app_id="spoo-cli",
+            app_id="snaplink-cli",
         )
         with pytest.raises(ForbiddenError):
             await require_keys_access(user)
@@ -644,7 +644,7 @@ class TestRequireKeysAccess:
         from app.dependencies.auth import require_keys_access
 
         user = CurrentUser(
-            user_id=USER_OID, email_verified=True, scopes=None, app_id="spoo-cli"
+            user_id=USER_OID, email_verified=True, scopes=None, app_id="snaplink-cli"
         )
         with pytest.raises(ForbiddenError):
             await require_keys_access(user)
@@ -670,7 +670,7 @@ class TestApiKeyHygiene:
         MockUserRepo.return_value.find_by_id = AsyncMock(
             return_value=MagicMock(email_verified=True, email="o@e.com")
         )
-        req = make_request(auth_header="Bearer spoo_testrawtoken123")
+        req = make_request(auth_header="Bearer snap_testrawtoken123")
         return await get_current_user(req, db=MagicMock())
 
     @pytest.mark.asyncio
@@ -726,7 +726,7 @@ class TestApiKeyHygiene:
             MockUserRepo.return_value.find_by_id = AsyncMock(
                 return_value=MagicMock(email_verified=True, email="o@e.com")
             )
-            req = make_request(auth_header="Bearer spoo_testrawtoken123")
+            req = make_request(auth_header="Bearer snap_testrawtoken123")
             result = await get_current_user(req, db=MagicMock())
         assert result is not None
         assert result.user_id == USER_OID
@@ -739,7 +739,7 @@ class TestApiKeyHygiene:
             patch("app.dependencies.auth.log") as mock_log,
         ):
             MockKeyRepo.return_value.find_by_hash = AsyncMock(return_value=None)
-            req = make_request(auth_header="Bearer spoo_notfoundtoken99")
+            req = make_request(auth_header="Bearer snap_notfoundtoken99")
             result = await get_current_user(req, db=MagicMock())
 
         assert result is None
@@ -756,7 +756,7 @@ class TestApiKeyHygiene:
             patch("app.dependencies.auth.log") as mock_log,
         ):
             MockKeyRepo.return_value.find_by_hash = AsyncMock(return_value=key_doc)
-            req = make_request(auth_header="Bearer spoo_testrawtoken123")
+            req = make_request(auth_header="Bearer snap_testrawtoken123")
             result = await get_current_user(req, db=MagicMock())
 
         assert result is None
@@ -778,7 +778,7 @@ class TestApiKeyHygiene:
             patch("app.dependencies.auth.log") as mock_log,
         ):
             MockKeyRepo.return_value.find_by_hash = AsyncMock(return_value=key_doc)
-            req = make_request(auth_header="Bearer spoo_testrawtoken123")
+            req = make_request(auth_header="Bearer snap_testrawtoken123")
             result = await get_current_user(req, db=MagicMock())
 
         assert result is None
@@ -795,7 +795,7 @@ class TestPausedApiKey:
     @pytest.mark.asyncio
     async def test_paused_key_is_denied(self):
         key = make_key_doc().model_copy(update={"paused_by_limit": True})
-        req = make_request(auth_header="Bearer spoo_rawtoken")
+        req = make_request(auth_header="Bearer snap_rawtoken")
         db = MagicMock()
         with (
             patch("app.dependencies.auth.get_settings", return_value=make_settings()),

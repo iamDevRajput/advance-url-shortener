@@ -39,7 +39,7 @@ from app.schemas.models.url import EmojiUrlDoc, LegacyUrlDoc, UrlStatus, UrlV2Do
 USER_OID = ObjectId("aaaaaaaaaaaaaaaaaaaaaaaa")
 URL_OID = ObjectId("bbbbbbbbbbbbbbbbbbbbbbbb")
 ALIAS = "abc1234"
-SYSTEM_DEFAULT_DOMAIN = "spoo.me"
+SYSTEM_DEFAULT_DOMAIN = "snaplink.app"
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -842,7 +842,7 @@ class TestUrlServiceCreate:
 
         from app.schemas.dto.requests.url import CreateUrlRequest
 
-        req = CreateUrlRequest(long_url="https://spoo.me/abc")
+        req = CreateUrlRequest(long_url="https://snaplink.app/abc")
         with pytest.raises(ValidationError):
             await svc.create(req, owner_id=USER_OID, client_ip="1.2.3.4")
 
@@ -1372,7 +1372,7 @@ class TestUrlServiceUpdate:
             url_repo, legacy_repo, emoji_repo, blocked_url_repo, url_cache
         )
 
-        existing = make_url_v2_doc(domain="spoo.me")
+        existing = make_url_v2_doc(domain="snaplink.app")
         url_repo.find_by_id.return_value = existing
         url_repo.update.return_value = True
         # Alias is free on the target tenant.
@@ -1388,7 +1388,7 @@ class TestUrlServiceUpdate:
         assert update_doc["$set"]["domain"] == "links.acme.com"
         # Both keys cleared — order doesn't matter, just both calls happened.
         invalidated = {tuple(c.args) for c in url_cache.invalidate.await_args_list}
-        assert (ALIAS, "spoo.me") in invalidated
+        assert (ALIAS, "snaplink.app") in invalidated
         assert (ALIAS, "links.acme.com") in invalidated
 
     @pytest.mark.asyncio
@@ -1443,7 +1443,7 @@ class TestUrlServiceUpdate:
             url_repo, legacy_repo, emoji_repo, blocked_url_repo, url_cache
         )
 
-        existing = make_url_v2_doc(domain="spoo.me")
+        existing = make_url_v2_doc(domain="snaplink.app")
         url_repo.find_by_id.return_value = existing
         # Target domain already has this alias.
         url_repo.check_alias_exists.return_value = True
@@ -1465,7 +1465,7 @@ class TestUrlServiceUpdate:
             url_repo, legacy_repo, emoji_repo, blocked_url_repo, url_cache
         )
 
-        existing = make_url_v2_doc(alias=ALIAS, domain="spoo.me")
+        existing = make_url_v2_doc(alias=ALIAS, domain="snaplink.app")
         url_repo.find_by_id.return_value = existing
         url_repo.update.return_value = True
         url_repo.check_alias_exists.return_value = False
@@ -2349,7 +2349,7 @@ class TestUrlServiceExpiredFallback:
 
         req = CreateUrlRequest(
             long_url="https://example.com",
-            expired_redirect_url="https://spoo.me/other",
+            expired_redirect_url="https://snaplink.app/other",
         )
         with pytest.raises(ValidationError) as exc:
             await svc.create(req, owner_id=USER_OID, client_ip="1.2.3.4")
@@ -2588,7 +2588,7 @@ class TestUrlServiceGeoRules:
 
         req = CreateUrlRequest(
             long_url="https://example.com",
-            geo_rules={"IN": "https://spoo.me/other"},
+            geo_rules={"IN": "https://snaplink.app/other"},
         )
         with pytest.raises(ValidationError) as exc:
             await svc.create(req, owner_id=USER_OID, client_ip="1.2.3.4")
@@ -2919,7 +2919,7 @@ class TestUrlServiceAbVariants:
 
         req = CreateUrlRequest(
             long_url="https://example.com",
-            ab_variants=[{"url": "https://spoo.me/other", "weight": 50}],
+            ab_variants=[{"url": "https://snaplink.app/other", "weight": 50}],
         )
         with pytest.raises(ValidationError) as exc:
             await svc.create(req, owner_id=USER_OID, client_ip="1.2.3.4")

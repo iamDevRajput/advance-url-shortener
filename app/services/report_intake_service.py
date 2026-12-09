@@ -62,8 +62,8 @@ def normalize_report_target(
     """Normalize a reported ``code_or_url`` to ``(domain, code)``.
 
     Accepts bare codes (``abc123``), schemeless short URLs
-    (``spoo.me/abc123``), full URLs with query/fragment noise
-    (``https://spoo.me/abc123?x=1``), and custom-domain short URLs
+    (``snaplink.app/abc123``), full URLs with query/fragment noise
+    (``https://snaplink.app/abc123?x=1``), and custom-domain short URLs
     (``go.customer.com/deal``).
 
     ``domain`` is ``None`` for the system default domain, the lowercased
@@ -94,7 +94,7 @@ def normalize_report_target(
         return None
 
     code = unquote(path)
-    # www.spoo.me serves the same site as spoo.me (Caddy vhost pair) —
+    # www.snaplink.app serves the same site as snaplink.app (Caddy vhost pair) —
     # reporters paste www URLs; both are the system domain.
     is_system = hostname == system_domain or hostname == f"www.{system_domain}"
     domain = None if is_system else hostname

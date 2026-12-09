@@ -1,6 +1,6 @@
 """Async Cloudflare API client — Custom Hostnames endpoints only.
 
-Scope: SaaS Custom Hostnames CRUD (create/get/delete) for the spoo.me zone.
+Scope: SaaS Custom Hostnames CRUD (create/get/delete) for the snaplink.app zone.
 Anything broader belongs in a separate client. Bearer-token auth, tolerant
 of missing config so self-hosters who skip CF entirely don't crash on
 import.

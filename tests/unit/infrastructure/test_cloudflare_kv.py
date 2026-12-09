@@ -55,13 +55,13 @@ class TestPut:
     async def test_put_success(self):
         http, request = _http_with_response(200)
         ok = await _client(http).put(
-            "cache:spoo.me:abc", '{"type":"redirect"}', expiration_ttl=300
+            "cache:snaplink.app:abc", '{"type":"redirect"}', expiration_ttl=300
         )
         assert ok is True
         method, url = request.await_args.args
         assert method == "PUT"
         # keys are URL-encoded into the path (CF requirement; emoji keys)
-        assert url.endswith("/storage/kv/namespaces/ns/values/cache%3Aspoo.me%3Aabc")
+        assert url.endswith("/storage/kv/namespaces/ns/values/cache%3Asnaplink.app%3Aabc")
         assert "/accounts/acc/" in url
         kwargs = request.await_args.kwargs
         assert kwargs["content"] == '{"type":"redirect"}'
@@ -72,9 +72,9 @@ class TestPut:
         """Emoji short codes must survive the REST path — raw emoji in a
         URL is undefined behavior; CF expects percent-encoding."""
         http, request = _http_with_response(200)
-        assert await _client(http).put("cache:spoo.me:🚀", "v", expiration_ttl=60)
+        assert await _client(http).put("cache:snaplink.app:🚀", "v", expiration_ttl=60)
         url = request.await_args.args[1]
-        assert url.endswith("/values/cache%3Aspoo.me%3A%F0%9F%9A%80")
+        assert url.endswith("/values/cache%3Asnaplink.app%3A%F0%9F%9A%80")
         assert "🚀" not in url
 
     async def test_put_retries_on_5xx_then_succeeds(self):
@@ -113,7 +113,7 @@ class TestPut:
 class TestDelete:
     async def test_delete_success(self):
         http, request = _http_with_response(200)
-        assert await _client(http).delete("cache:spoo.me:abc") is True
+        assert await _client(http).delete("cache:snaplink.app:abc") is True
         assert request.await_args.args[0] == "DELETE"
 
     async def test_delete_404_is_success(self):
@@ -125,14 +125,14 @@ class TestDelete:
 class TestBulkPut:
     async def test_bulk_put_success(self):
         http, request = _http_with_response(200)
-        pairs = [("cache:spoo.me:a", "v1"), ("cache:spoo.me:b", "v2")]
+        pairs = [("cache:snaplink.app:a", "v1"), ("cache:snaplink.app:b", "v2")]
         assert await _client(http).bulk_put(pairs, expiration_ttl=86_400) is True
         method, url = request.await_args.args
         assert method == "PUT"
         assert url.endswith("/storage/kv/namespaces/ns/bulk")
         assert request.await_args.kwargs["json"] == [
-            {"key": "cache:spoo.me:a", "value": "v1", "expiration_ttl": 86_400},
-            {"key": "cache:spoo.me:b", "value": "v2", "expiration_ttl": 86_400},
+            {"key": "cache:snaplink.app:a", "value": "v1", "expiration_ttl": 86_400},
+            {"key": "cache:snaplink.app:b", "value": "v2", "expiration_ttl": 86_400},
         ]
 
     async def test_bulk_put_without_ttl_omits_field(self):
@@ -183,7 +183,7 @@ class TestBulkPut:
 class TestBulkDelete:
     async def test_bulk_delete_success(self):
         http, request = _http_with_response(200)
-        keys = ["cache:spoo.me:a", "cache:spoo.me:b"]
+        keys = ["cache:snaplink.app:a", "cache:snaplink.app:b"]
         assert await _client(http).bulk_delete(keys) is True
         method, url = request.await_args.args
         assert method == "POST"
@@ -249,7 +249,7 @@ class TestBulkFallback:
 
     async def test_bulk_delete_route_404_falls_back_to_per_key(self):
         http, request = self._http_404_then_ok()
-        keys = ["cache:spoo.local:a", "cache:spoo.local:b"]
+        keys = ["cache:snaplink.local:a", "cache:snaplink.local:b"]
         assert await _client(http).bulk_delete(keys) is True
         assert request.await_count == 3  # 1 bulk attempt + 2 single deletes
         single_urls = [call.args[1] for call in request.await_args_list[1:]]
@@ -261,7 +261,7 @@ class TestBulkFallback:
 
     async def test_bulk_put_route_404_falls_back_to_per_key_with_ttl(self):
         http, request = self._http_404_then_ok()
-        pairs = [("cache:spoo.local:a", "v1"), ("cache:spoo.local:b", "v2")]
+        pairs = [("cache:snaplink.local:a", "v1"), ("cache:snaplink.local:b", "v2")]
         assert await _client(http).bulk_put(pairs, expiration_ttl=86_400) is True
         assert request.await_count == 3
         for call in request.await_args_list[1:]:

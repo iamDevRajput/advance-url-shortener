@@ -41,9 +41,9 @@ class ReportItemRequest(RequestBase):
         max_length=2048,
         description=(
             "Bare short code or full short URL — custom-domain URLs included "
-            "(e.g. `abc123`, `spoo.me/abc123`, `https://go.customer.com/deal`)"
+            "(e.g. `abc123`, `snaplink.app/abc123`, `https://go.customer.com/deal`)"
         ),
-        examples=["abc123", "https://spoo.me/abc123"],
+        examples=["abc123", "https://snaplink.app/abc123"],
     )
     reason: ReportReason = Field(description="Reporter-claimed reason (triage hint)")
     details: str | None = Field(

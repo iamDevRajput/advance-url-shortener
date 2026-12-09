@@ -222,14 +222,14 @@ def test_cors_private_route_allowed_origin():
 
     for mw in app.user_middleware:
         if mw.cls is SplitCORSMiddleware:
-            mw.kwargs["private_origins"] = ["https://spoo.me"]
+            mw.kwargs["private_origins"] = ["https://snaplink.app"]
     app.include_router(_test_router)
     with TestClient(app, base_url="http://testserver") as c:
         resp = c.get(
             "/auth/test-401",
-            headers={"Origin": "https://spoo.me"},
+            headers={"Origin": "https://snaplink.app"},
         )
-    assert resp.headers.get("access-control-allow-origin") == "https://spoo.me"
+    assert resp.headers.get("access-control-allow-origin") == "https://snaplink.app"
     assert resp.headers.get("access-control-allow-credentials") == "true"
 
 
@@ -254,7 +254,7 @@ def test_cors_public_route_exposes_headers():
             headers={"Origin": "https://example.com"},
         )
     assert resp.headers.get("access-control-expose-headers") == (
-        "X-Request-ID, X-Error-Code, X-Spoo-Hint, X-RateLimit-Limit, "
+        "X-Request-ID, X-Error-Code, X-SnapLink-Hint, X-RateLimit-Limit, "
         "X-RateLimit-Remaining, X-RateLimit-Reset, Retry-After, "
         "X-Entitlements-Version"
     )
@@ -266,15 +266,15 @@ def test_cors_private_route_exposes_headers():
 
     for mw in app.user_middleware:
         if mw.cls is SplitCORSMiddleware:
-            mw.kwargs["private_origins"] = ["https://spoo.me"]
+            mw.kwargs["private_origins"] = ["https://snaplink.app"]
     app.include_router(_test_router)
     with TestClient(app, base_url="http://testserver") as c:
         resp = c.get(
             "/auth/test-401",
-            headers={"Origin": "https://spoo.me"},
+            headers={"Origin": "https://snaplink.app"},
         )
     assert resp.headers.get("access-control-expose-headers") == (
-        "X-Request-ID, X-Error-Code, X-Spoo-Hint, X-RateLimit-Limit, "
+        "X-Request-ID, X-Error-Code, X-SnapLink-Hint, X-RateLimit-Limit, "
         "X-RateLimit-Remaining, X-RateLimit-Reset, Retry-After, "
         "X-Entitlements-Version"
     )

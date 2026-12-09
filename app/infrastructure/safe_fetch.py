@@ -32,7 +32,7 @@ from app.infrastructure.logging import get_logger
 log = get_logger(__name__)
 
 # Default only — deployments configure META_TAGS_FETCH_USER_AGENT (config.py).
-DEFAULT_USER_AGENT = "spoo.me-og-validator/1.0 (+https://spoo.me)"
+DEFAULT_USER_AGENT = "snaplink.app-og-validator/1.0 (+https://snaplink.app)"
 _REDIRECT_STATUSES = (301, 302, 303, 307, 308)
 
 

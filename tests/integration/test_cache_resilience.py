@@ -105,7 +105,7 @@ def _make_url_service(
         blocked_url_repo,
         cache,
         [],
-        system_default_domain="spoo.me",
+        system_default_domain="snaplink.app",
         url_policy=UrlPolicyService([], blocked_self_domains=[]),
     )
 
@@ -142,7 +142,7 @@ def _make_v2_doc_mock(
     doc.created_at = now
     doc.updated_at = None
     doc.private_stats = True
-    doc.domain = "spoo.me"
+    doc.domain = "snaplink.app"
     doc.meta_tags = None
     return doc
 
@@ -163,7 +163,7 @@ def _make_real_v2_doc(
             "long_url": long_url,
             "status": "ACTIVE",
             "total_clicks": 0,
-            "domain": "spoo.me",
+            "domain": "snaplink.app",
         }
     )
 
@@ -217,7 +217,7 @@ def test_redirect_works_when_cache_miss():
         resp = client.get("/abc1234")
     assert resp.status_code == 302
     assert resp.headers["location"] == "https://example.com"
-    cache.get.assert_called_once_with("abc1234", "spoo.me")
+    cache.get.assert_called_once_with("abc1234", "snaplink.app")
 
 
 def test_redirect_populates_cache_on_miss():
@@ -247,7 +247,7 @@ def test_redirect_populates_cache_on_miss():
     call_args = cache.set.call_args
     assert call_args[0][0] == "abc1234"
     assert isinstance(call_args[0][1], UrlCacheData)
-    assert call_args[0][1].domain == "spoo.me"
+    assert call_args[0][1].domain == "snaplink.app"
 
 
 def test_redirect_uses_cached_data():
@@ -301,7 +301,7 @@ def test_cache_invalidated_on_url_update():
     finally:
         loop.close()
 
-    cache.invalidate.assert_called_once_with("abc1234", "spoo.me")
+    cache.invalidate.assert_called_once_with("abc1234", "snaplink.app")
 
 
 def test_cache_invalidated_on_url_delete():
@@ -325,7 +325,7 @@ def test_cache_invalidated_on_url_delete():
     finally:
         loop.close()
 
-    cache.invalidate.assert_called_once_with("abc1234", "spoo.me")
+    cache.invalidate.assert_called_once_with("abc1234", "snaplink.app")
 
 
 def test_redis_error_on_get_falls_back_to_db():

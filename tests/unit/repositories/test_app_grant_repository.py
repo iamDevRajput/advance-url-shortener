@@ -30,7 +30,7 @@ class _AsyncIter:
             raise StopAsyncIteration from None
 
 
-_APP_ID = "spoo-snap"
+_APP_ID = "snaplink-snap"
 _GRANT_OID = ObjectId("eeeeeeeeeeeeeeeeeeeeeeee")
 
 
@@ -91,7 +91,7 @@ class TestFindActiveForUser:
     @pytest.mark.asyncio
     async def test_returns_list(self):
         col = make_collection()
-        docs = [_grant_doc(), _grant_doc(app_id="spoo-desktop")]
+        docs = [_grant_doc(), _grant_doc(app_id="snaplink-desktop")]
         col.find = MagicMock(return_value=_AsyncIter(docs))
 
         results = await _repo(col).find_active_for_user(USER_OID)

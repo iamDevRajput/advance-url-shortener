@@ -94,7 +94,7 @@ class ContactService:
             short_code:    The reported short code (already stripped to base code).
             reason:        Reporter's reason.
             ip_address:    Reporter's client IP.
-            app_url:       Base URL of the application (e.g. ``"https://spoo.me/"``).
+            app_url:       Base URL of the application (e.g. ``"https://snaplink.app/"``).
             captcha_token: hCaptcha response token.
             url_exists:    Whether the short_code was found in any URL collection.
                            The route layer performs the existence check.

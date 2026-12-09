@@ -4,7 +4,7 @@ GET    /api/v1/keys          — list API keys for the current user
 DELETE /api/v1/keys/{key_id} — delete (?revoke=false) or revoke (?revoke=true) a key
 
 All endpoints require an interactive session (JWT without app scopes) OR a
-device-app token whose grant holds `keys:manage` (e.g. spoo-cli). API keys
+device-app token whose grant holds `keys:manage` (e.g. snaplink-cli). API keys
 may NOT be used to manage other API keys — keys:manage is excluded from
 ALLOWED_SCOPES at creation, so a key can never propagate itself.
 """
@@ -56,7 +56,7 @@ async def create_api_key(
     """Create a new API key for programmatic access.
 
     Generate a new API key with the specified name and scopes. The full token
-    (prefixed with `spoo_`) is returned **only in this response** and cannot be
+    (prefixed with `snap_`) is returned **only in this response** and cannot be
     retrieved again.
 
     **Authentication**: Required — interactive session only. Connected apps

@@ -27,16 +27,16 @@ class TestLoadAppRegistry:
             yaml_file,
             """
             apps:
-              spoo-snap:
-                name: Spoo Snap
+              snaplink-snap:
+                name: SnapLink Snap
                 description: Browser extension
                 verified: true
                 status: live
                 type: device_auth
                 scopes:
                   - shorten:create
-              spoo-cli:
-                name: Spoo CLI
+              snaplink-cli:
+                name: SnapLink CLI
                 description: Terminal tool
                 status: coming_soon
                 type: device_auth
@@ -44,11 +44,11 @@ class TestLoadAppRegistry:
         )
         registry = load_app_registry(yaml_file)
         assert len(registry) == 2
-        assert "spoo-snap" in registry
-        assert "spoo-cli" in registry
-        assert registry["spoo-snap"].name == "Spoo Snap"
-        assert registry["spoo-snap"].is_live_device_app() is True
-        assert registry["spoo-cli"].is_live_device_app() is False
+        assert "snaplink-snap" in registry
+        assert "snaplink-cli" in registry
+        assert registry["snaplink-snap"].name == "SnapLink Snap"
+        assert registry["snaplink-snap"].is_live_device_app() is True
+        assert registry["snaplink-cli"].is_live_device_app() is False
 
     def test_returns_empty_dict_when_file_missing(self, tmp_path: Path):
         registry = load_app_registry(tmp_path / "nope.yaml")

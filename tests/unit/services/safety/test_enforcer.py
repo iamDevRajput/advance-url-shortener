@@ -18,7 +18,7 @@ def _owned_doc(alias: str) -> UrlV2Doc:
         _id=ObjectId(),
         alias=alias,
         owner_id=ObjectId(),
-        domain="spoo.me",
+        domain="snaplink.app",
         created_at=datetime.now(timezone.utc),
         long_url="https://evil.com/kit",
     )
@@ -58,7 +58,7 @@ def _build(
         url_cache,
         events=events,
         edge_kv=edge_kv,
-        system_default_domain="spoo.me",
+        system_default_domain="snaplink.app",
     )
     return enforcer, url_repo, url_cache, legacy_repo, emoji_repo
 
@@ -66,7 +66,7 @@ def _build(
 class TestBlockHost:
     @pytest.mark.asyncio
     async def test_flips_invalidates_and_counts(self):
-        pairs = [("abc", "spoo.me"), ("xyz", "spoo.me"), ("cus", "go.acme.com")]
+        pairs = [("abc", "snaplink.app"), ("xyz", "snaplink.app"), ("cus", "go.acme.com")]
         enforcer, url_repo, url_cache, _, _ = _build(
             pairs, [], 3, legacy_ids=["old1", "old2"], emoji_ids=["🎉🎉"]
         )
@@ -82,7 +82,7 @@ class TestBlockHost:
             call.args[1]: call.args[0]
             for call in url_cache.invalidate_many.await_args_list
         }
-        assert invalidated["spoo.me"] == ["abc", "xyz", "old1", "old2", "🎉🎉"]
+        assert invalidated["snaplink.app"] == ["abc", "xyz", "old1", "old2", "🎉🎉"]
         assert invalidated["go.acme.com"] == ["cus"]
         assert result.blocked_count == 3
         assert result.legacy_count == 3  # urls (2) + emojis (1), now BLOCKED
@@ -120,7 +120,7 @@ class TestBlockHost:
     @pytest.mark.asyncio
     async def test_edge_purge_system_domain_only(self):
         edge_kv = AsyncMock()
-        pairs = [("abc", "spoo.me"), ("cus", "go.acme.com")]
+        pairs = [("abc", "snaplink.app"), ("cus", "go.acme.com")]
         enforcer, _, _, _, _ = _build(
             pairs, [], 2, legacy_ids=["old1"], edge_kv=edge_kv
         )
@@ -128,7 +128,7 @@ class TestBlockHost:
         await enforcer.block_host("evil.com", reason="test")
 
         edge_kv.bulk_delete.assert_awaited_once_with(
-            ["cache:spoo.me:abc", "cache:spoo.me:old1"]
+            ["cache:snaplink.app:abc", "cache:snaplink.app:old1"]
         )
 
     @pytest.mark.asyncio
@@ -140,7 +140,7 @@ class TestBlockHost:
         anon = _owned_doc("anon")
         anon.owner_id = ANONYMOUS_OWNER_ID
         enforcer, _, _, _, _ = _build(
-            [("abc", "spoo.me")], [*owned, anon], 1, events=events
+            [("abc", "snaplink.app")], [*owned, anon], 1, events=events
         )
 
         await enforcer.block_host("evil.com", reason="phishing kit")
@@ -174,7 +174,7 @@ class TestBlockAliases:
             return_value=[_owned_doc("abc")]
         )
         url_repo.block_active_by_aliases = AsyncMock(return_value=2)
-        pairs = [("abc", "spoo.me"), ("xyz", "spoo.me")]
+        pairs = [("abc", "snaplink.app"), ("xyz", "snaplink.app")]
 
         result = await enforcer.block_aliases(
             pairs, host="real-bakery.com", reason="compromised path"
@@ -189,7 +189,7 @@ class TestBlockAliases:
         emoji_repo.block_by_dest_host.assert_not_awaited()
         assert url_cache.invalidate_many.await_args.args == (
             ["abc", "xyz"],
-            "spoo.me",
+            "snaplink.app",
         )
         assert events.emit.await_count == 1
         assert result.blocked_count == 2
@@ -215,8 +215,8 @@ class TestBlockMatching:
         )
         url_repo.list_by_dest_host_with_urls = AsyncMock(
             return_value=[
-                ("evil1", "spoo.me", "https://sites.google.com/view/evil/a"),
-                ("club", "spoo.me", "https://sites.google.com/view/school-club/x"),
+                ("evil1", "snaplink.app", "https://sites.google.com/view/evil/a"),
+                ("club", "snaplink.app", "https://sites.google.com/view/school-club/x"),
                 ("evil2", "cust.om", "https://sites.google.com/view/evil/b"),
             ]
         )
@@ -239,7 +239,7 @@ class TestBlockMatching:
         )
 
         pairs = url_repo.block_active_by_aliases.await_args.args[0]
-        assert pairs == [("evil1", "spoo.me"), ("evil2", "cust.om")]
+        assert pairs == [("evil1", "snaplink.app"), ("evil2", "cust.om")]
         assert legacy_repo.block_by_ids.await_args.args[0] == ["old1"]
         url_repo.block_active_by_dest_host.assert_not_awaited()
         legacy_repo.block_by_dest_host.assert_not_awaited()
@@ -251,7 +251,7 @@ class TestBlockMatching:
     async def test_nothing_matches_is_a_noop(self):
         enforcer, url_repo, _cache, legacy_repo, emoji_repo = _build([], [], 0)
         url_repo.list_by_dest_host_with_urls = AsyncMock(
-            return_value=[("a", "spoo.me", "https://ok.com/x")]
+            return_value=[("a", "snaplink.app", "https://ok.com/x")]
         )
         url_repo.list_active_owned_by_aliases = AsyncMock(return_value=[])
         url_repo.block_active_by_aliases = AsyncMock(return_value=0)
@@ -271,7 +271,7 @@ class TestUnblockHost:
     @pytest.mark.asyncio
     async def test_reverses_all_three_collections_and_evicts(self):
         enforcer, url_repo, url_cache, legacy_repo, emoji_repo = _build(
-            [("abc", "spoo.me")], [], 0, legacy_ids=["old1"], emoji_ids=[]
+            [("abc", "snaplink.app")], [], 0, legacy_ids=["old1"], emoji_ids=[]
         )
         url_repo.unblock_by_dest_host = AsyncMock(return_value=2)
         legacy_repo.unblock_by_dest_host = AsyncMock(return_value=1)

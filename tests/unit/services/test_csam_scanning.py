@@ -74,10 +74,10 @@ class _StubBlocklist:
 class TestParseTarget:
     def test_parses_full_og_url(self):
         parsed = parse_r2_asset_target(
-            f"https://media.spoo.me/og/{PREFIX}/{DIGEST}.png"
+            f"https://media.snaplink.app/og/{PREFIX}/{DIGEST}.png"
         )
         assert parsed.key == f"og/{PREFIX}/{DIGEST}.png"
-        assert parsed.public_url == f"https://media.spoo.me/og/{PREFIX}/{DIGEST}.png"
+        assert parsed.public_url == f"https://media.snaplink.app/og/{PREFIX}/{DIGEST}.png"
         assert parsed.asset_kind == "og"
         assert parsed.owner_prefix == PREFIX
         assert parsed.sha256 == DIGEST
@@ -85,12 +85,12 @@ class TestParseTarget:
     def test_parses_leading_slash_path_with_base_url(self):
         parsed = parse_r2_asset_target(
             f"/profile-pictures/{PREFIX}/{DIGEST}.webp?v=1",
-            public_base_url="https://media.spoo.me/",
+            public_base_url="https://media.snaplink.app/",
         )
         assert parsed.key == f"profile-pictures/{PREFIX}/{DIGEST}.webp"
         assert (
             parsed.public_url
-            == f"https://media.spoo.me/profile-pictures/{PREFIX}/{DIGEST}.webp"
+            == f"https://media.snaplink.app/profile-pictures/{PREFIX}/{DIGEST}.webp"
         )
         assert parsed.asset_kind == "profile-pictures"
         assert parsed.owner_prefix == PREFIX
@@ -99,7 +99,7 @@ class TestParseTarget:
     def test_parses_bare_qr_logo_key(self):
         parsed = parse_r2_asset_target(
             f"qr-logos/{PREFIX}/{DIGEST}.jpg",
-            public_base_url="https://media.spoo.me",
+            public_base_url="https://media.snaplink.app",
         )
         assert parsed.asset_kind == "qr-logos"
         assert parsed.owner_prefix == PREFIX
@@ -198,7 +198,7 @@ class TestHashBlocklistGates:
                 {
                     "url_id": str(LINK_ID),
                     "alias": "abc",
-                    "domain": "spoo.me",
+                    "domain": "snaplink.app",
                     "image_url": "https://cdn.example.com/bad.png",
                 }
             )
@@ -207,14 +207,14 @@ class TestHashBlocklistGates:
             LINK_ID, "https://cdn.example.com/bad.png"
         )
         url_repo.record_meta_image_validation.assert_not_called()
-        url_cache.invalidate.assert_awaited_once_with("abc", "spoo.me")
+        url_cache.invalidate.assert_awaited_once_with("abc", "snaplink.app")
 
 
 class TestR2WarmOnPut:
     def test_is_r2_dev_url(self):
         assert is_r2_dev_url("https://pub-1234.r2.dev") is True
         assert is_r2_dev_url("https://r2.dev/foo") is True
-        assert is_r2_dev_url("https://media.spoo.me") is False
+        assert is_r2_dev_url("https://media.snaplink.app") is False
         assert is_r2_dev_url(None) is False
 
     @pytest.mark.asyncio
@@ -229,8 +229,8 @@ class TestR2WarmOnPut:
             account_id="acct",
             access_key_id="ak",
             secret_access_key="sk",
-            bucket="spoo-media",
-            public_base_url="https://media.spoo.me",
+            bucket="snaplinkdia",
+            public_base_url="https://media.snaplink.app",
             warm_on_put=True,
         )
 
@@ -239,7 +239,7 @@ class TestR2WarmOnPut:
         )
         await asyncio.gather(*list(client._bg_tasks))
 
-        assert url == f"https://media.spoo.me/og/{PREFIX}/{DIGEST}.png"
+        assert url == f"https://media.snaplink.app/og/{PREFIX}/{DIGEST}.png"
         assert http.request.await_count == 2
         assert http.request.await_args_list[1].args[:2] == ("GET", url)
 
@@ -252,7 +252,7 @@ class TestR2WarmOnPut:
             account_id="acct",
             access_key_id="ak",
             secret_access_key="sk",
-            bucket="spoo-media",
+            bucket="snaplinkdia",
             public_base_url="https://pub-abc123.r2.dev",
             warm_on_put=True,
         )
@@ -274,8 +274,8 @@ class TestR2WarmOnPut:
             account_id="acct",
             access_key_id="ak",
             secret_access_key="sk",
-            bucket="spoo-media",
-            public_base_url="https://media.spoo.me",
+            bucket="snaplinkdia",
+            public_base_url="https://media.snaplink.app",
             warm_on_put=True,
         )
 
@@ -283,7 +283,7 @@ class TestR2WarmOnPut:
             f"og/{PREFIX}/{DIGEST}.png", b"png", content_type="image/png"
         )
         await asyncio.gather(*list(client._bg_tasks))
-        assert url == f"https://media.spoo.me/og/{PREFIX}/{DIGEST}.png"
+        assert url == f"https://media.snaplink.app/og/{PREFIX}/{DIGEST}.png"
 
 
 class TestCsamTakedownService:
@@ -291,7 +291,7 @@ class TestCsamTakedownService:
     async def test_full_takedown_remediates_links_cache_r2_user_and_bans_hash(self):
         key = f"qr-logos/{PREFIX}/{DIGEST}.png"
         other_key = f"og/0123456789abcdef/{DIGEST}.png"
-        public_url = f"https://media.spoo.me/{key}"
+        public_url = f"https://media.snaplink.app/{key}"
         owner = SimpleNamespace(
             id=OWNER,
             email="bad@example.com",
@@ -305,7 +305,7 @@ class TestCsamTakedownService:
             pfp=None,
             qr_logos=[
                 QrLogoDoc(
-                    id=DIGEST, url=f"https://media.spoo.me/{other_key}", name="Copy"
+                    id=DIGEST, url=f"https://media.snaplink.app/{other_key}", name="Copy"
                 )
             ],
         )
@@ -341,7 +341,7 @@ class TestCsamTakedownService:
             url_cache=url_cache,
             edge_kv=edge_kv,
             r2_storage=r2,
-            public_base_url="https://media.spoo.me",
+            public_base_url="https://media.snaplink.app",
         )
 
         res = await svc.takedown(
@@ -381,10 +381,10 @@ class TestCsamTakedownService:
 
     @pytest.mark.asyncio
     async def test_dry_run_makes_zero_mutations(self):
-        public_url = f"https://media.spoo.me/og/{PREFIX}/{DIGEST}.png"
+        public_url = f"https://media.snaplink.app/og/{PREFIX}/{DIGEST}.png"
         owner = SimpleNamespace(id=OWNER, email="u@example.com", pfp=None, qr_logos=[])
         link = SimpleNamespace(
-            id=LINK_ID, alias="abc", domain="spoo.me", owner_id=OWNER
+            id=LINK_ID, alias="abc", domain="snaplink.app", owner_id=OWNER
         )
         user_repo = MagicMock(
             find_by_storage_prefix=AsyncMock(return_value=owner),
@@ -428,7 +428,7 @@ class TestCsamTakedownService:
     async def test_bare_sha256_takedown_sweeps_links_users_and_r2(self):
         other_key = f"og/0123456789abcdef/{DIGEST}.webp"
         link = SimpleNamespace(
-            id=LINK_ID, alias="bare", domain="spoo.me", owner_id=OWNER
+            id=LINK_ID, alias="bare", domain="snaplink.app", owner_id=OWNER
         )
         user_repo = MagicMock(
             find_by_storage_prefix=AsyncMock(),
@@ -496,7 +496,7 @@ class TestCsamTakedownService:
         )
 
         with pytest.raises(RuntimeError, match="r2 outage"):
-            await svc.takedown(f"https://media.spoo.me/{key}")
+            await svc.takedown(f"https://media.snaplink.app/{key}")
         assert DIGEST in blocklist.blocked
 
 
@@ -510,14 +510,14 @@ class TestCsamRepositoryAndCli:
 
         col = FakeCollection("urlsV2")
         now = datetime.now(timezone.utc)
-        url_a = f"https://media.spoo.me/qr-logos/{PREFIX}/{DIGEST}.png"
-        url_b = f"https://media.spoo.me/og/1111222233334444/{DIGEST}.png"
+        url_a = f"https://media.snaplink.app/qr-logos/{PREFIX}/{DIGEST}.png"
+        url_b = f"https://media.snaplink.app/og/1111222233334444/{DIGEST}.png"
         await col.insert_one(
             {
                 "_id": ObjectId(),
                 "alias": "qrlink",
                 "long_url": "https://example.com/a",
-                "domain": "spoo.me",
+                "domain": "snaplink.app",
                 "owner_id": OWNER,
                 "status": "ACTIVE",
                 "created_at": now,
@@ -529,7 +529,7 @@ class TestCsamRepositoryAndCli:
                 "_id": ObjectId(),
                 "alias": "oglink",
                 "long_url": "https://example.com/b",
-                "domain": "spoo.me",
+                "domain": "snaplink.app",
                 "owner_id": ObjectId(),
                 "status": "ACTIVE",
                 "created_at": now,

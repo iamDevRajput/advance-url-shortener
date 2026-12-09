@@ -16,7 +16,7 @@ Args:
   name          — name of the hidden input
   value         — initial selected value (None = default)
   domains       — list of {fqdn, id} dicts for the user's ACTIVE custom domains
-  system_default — fqdn of the system-default host (spoo.me in prod)
+  system_default — fqdn of the system-default host (snaplink.app in prod)
   mode          — "select" (default) or "filter" (adds an "All" option, sentinel "")
   display       — "picker" (default standalone trigger) or "prefix" (renders
                   inside an .input-group; label formatted as https://<fqdn>/)
@@ -28,7 +28,7 @@ Args:
     id,
     name,
     domains=[],
-    system_default="spoo.me",
+    system_default="snaplink.app",
     value=None,
     mode="select",
     display="picker",

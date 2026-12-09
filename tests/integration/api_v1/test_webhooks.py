@@ -51,7 +51,7 @@ from .conftest import _make_api_key_doc, _make_user
 
 _URL = "/api/v1/webhooks"
 _MASTER = "test-master-secret"
-_HOOK_URL = "https://example.com/hooks/spoo"
+_HOOK_URL = "https://example.com/hooks/snaplink"
 
 
 @pytest.fixture(autouse=True)
@@ -583,7 +583,7 @@ def test_send_test_renders_discord_flavor_and_signature_covers_it():
         headers = post.await_args.kwargs["headers"]
         assert url.endswith("?with_components=true")
         sent = json.loads(body)
-        assert sent["username"] == "spoo.me"
+        assert sent["username"] == "SnapLink"
         assert sent["flags"] == 32768
         texts = [
             c["content"] for c in sent["components"][0]["components"] if c["type"] == 10

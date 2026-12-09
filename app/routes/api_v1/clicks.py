@@ -264,7 +264,7 @@ async def export_clicks_v1(
         body,
         media_type=media_type,
         headers={
-            "Content-Disposition": f'attachment; filename="spoo-clicks-{stamp}.{query.format}"',
+            "Content-Disposition": f'attachment; filename="snaplink-clicks-{stamp}.{query.format}"',
             "Cache-Control": "no-store",
         },
     )

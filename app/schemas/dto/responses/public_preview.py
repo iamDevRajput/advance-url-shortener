@@ -1,7 +1,7 @@
 """
 Response DTOs for GET /api/v1/public/preview/{short_code}.
 
-The wire shape is frozen against the spoo-landing preview page
+The wire shape is frozen against the snaplink-frontend preview page
 (lib/api/public-preview.ts). DTOs serialize only — all derivation
 (status, withholding, destination splitting) lives in
 services/public_preview_service.py.

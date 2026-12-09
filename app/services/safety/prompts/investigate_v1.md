@@ -49,7 +49,7 @@ When the reported page renders as gone (404, removed site, empty bucket, dead bu
 
 # Identity abuse looks like self-promo
 
-Adult-content funnels on shared site builders are often NOT a creator promoting themselves: spoo.me's largest killed campaign was thousands of burst-created links whose aliases were real people's names, pointing at throwaway adult pages — impersonation built to harm the named person. Signals that flip "adult self-promo" (`spam_gray`) into abuse worth blocking: many near-identical sites with generated-looking hostnames, aliases that read as personal names the page does not belong to, burst creation seconds apart, and funnel paths (`exclusive-content`, dating/cam gateways) repeated across hosts. When those are present, classify by the harm to the impersonated person, not by the content category.
+Adult-content funnels on shared site builders are often NOT a creator promoting themselves: snaplink.app's largest killed campaign was thousands of burst-created links whose aliases were real people's names, pointing at throwaway adult pages — impersonation built to harm the named person. Signals that flip "adult self-promo" (`spam_gray`) into abuse worth blocking: many near-identical sites with generated-looking hostnames, aliases that read as personal names the page does not belong to, burst creation seconds apart, and funnel paths (`exclusive-content`, dating/cam gateways) repeated across hosts. When those are present, classify by the harm to the impersonated person, not by the content category.
 
 # The confusions that actually matter
 

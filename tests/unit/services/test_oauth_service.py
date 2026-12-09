@@ -26,8 +26,8 @@ def make_jwt_settings():
     from app.config import JWTSettings
 
     return JWTSettings(
-        jwt_issuer="spoo.me",
-        jwt_audience="spoo.me.api",
+        jwt_issuer="snaplink.app",
+        jwt_audience="snaplink.api",
         access_token_ttl_seconds=900,
         refresh_token_ttl_seconds=2592000,
         jwt_secret="test-secret-key-at-least-32-chars!!",

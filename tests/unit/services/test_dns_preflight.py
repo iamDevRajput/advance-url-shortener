@@ -32,10 +32,10 @@ class TestCheckCname:
         with patch(
             "app.services.dns_preflight._query",
             side_effect=_stub_query(
-                cname_per_resolver={"1.1.1.1": ["customers.spoo.me"]},
+                cname_per_resolver={"1.1.1.1": ["customers.snaplink.local"]},
             ),
         ):
-            result = await check_cname("links.acme.com", "customers.spoo.me")
+            result = await check_cname("links.acme.com", "customers.snaplink.local")
         assert result.ok is True
 
     @pytest.mark.asyncio
@@ -44,12 +44,12 @@ class TestCheckCname:
             "app.services.dns_preflight._query",
             side_effect=_stub_query(
                 cname_per_resolver={
-                    "1.1.1.1": ["customers.spoo.me"],
-                    "8.8.8.8": ["customers.spoo.me"],
+                    "1.1.1.1": ["customers.snaplink.local"],
+                    "8.8.8.8": ["customers.snaplink.local"],
                 },
             ),
         ):
-            result = await check_cname("links.acme.com.", "customers.spoo.me.")
+            result = await check_cname("links.acme.com.", "customers.snaplink.local.")
         assert result.ok is True
 
     @pytest.mark.asyncio
@@ -59,7 +59,7 @@ class TestCheckCname:
             "app.services.dns_preflight._query",
             side_effect=_stub_query(),
         ):
-            result = await check_cname("links.acme.com", "customers.spoo.me")
+            result = await check_cname("links.acme.com", "customers.snaplink.local")
         assert result.ok is False
         assert "Try again" in result.reason
 
@@ -74,10 +74,10 @@ class TestCheckCname:
                 },
             ),
         ):
-            result = await check_cname("links.acme.com", "customers.spoo.me")
+            result = await check_cname("links.acme.com", "customers.snaplink.local")
         assert result.ok is False
         assert "someoneelse.example" in result.reason
-        assert "customers.spoo.me" in result.reason
+        assert "customers.snaplink.local" in result.reason
 
     @pytest.mark.asyncio
     async def test_transport_errors_treated_as_unpropagated(self):
@@ -85,7 +85,7 @@ class TestCheckCname:
             return None
 
         with patch("app.services.dns_preflight._query", side_effect=_all_none):
-            result = await check_cname("links.acme.com", "customers.spoo.me")
+            result = await check_cname("links.acme.com", "customers.snaplink.local")
         assert result.ok is False
 
     @pytest.mark.asyncio
@@ -98,11 +98,11 @@ class TestCheckCname:
             side_effect=_stub_query(
                 a_per_fqdn={
                     "acme.com": cf_ips,
-                    "customers.spoo.me": cf_ips,
+                    "customers.snaplink.local": cf_ips,
                 },
             ),
         ):
-            result = await check_cname("acme.com", "customers.spoo.me")
+            result = await check_cname("acme.com", "customers.snaplink.local")
         assert result.ok is True
 
     @pytest.mark.asyncio
@@ -112,11 +112,11 @@ class TestCheckCname:
             side_effect=_stub_query(
                 a_per_fqdn={
                     "acme.com": ["1.2.3.4"],
-                    "customers.spoo.me": ["104.21.84.220"],
+                    "customers.snaplink.local": ["104.21.84.220"],
                 },
             ),
         ):
-            result = await check_cname("acme.com", "customers.spoo.me")
+            result = await check_cname("acme.com", "customers.snaplink.local")
         assert result.ok is False
         assert "Try again" in result.reason
 

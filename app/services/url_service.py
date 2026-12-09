@@ -1029,7 +1029,7 @@ class UrlService:
         the system default. Callers MUST validate domain ownership + ACTIVE
         status before calling — service treats the value as opaque.
 
-        ``created_via`` is the parsed X-Spoo-Client slug (see
+        ``created_via`` is the parsed X-SnapLink-Client slug (see
         shared.client_tag) — callers pass the validated value, never the
         raw header.
 
@@ -1643,7 +1643,7 @@ class UrlService:
     ) -> int:
         """Bulk-delete all URLs owned by *owner_id* under *domain*.
 
-        Refuses the system default — that would nuke all of a user's spoo.me
+        Refuses the system default — that would nuke all of a user's snaplink.app
         URLs in one call. Returns number of URLs deleted.
 
         ``retain_blocked`` is the account-erasure mode
@@ -1689,7 +1689,7 @@ class UrlService:
         """Erase the owner's URLs across ALL domains — BLOCKED docs excepted.
 
         Account-erasure counterpart of ``delete_all_by_domain`` — no
-        system-default guard here: nuking the user's spoo.me links is the
+        system-default guard here: nuking the user's snaplink.app links is the
         whole point. BLOCKED links are RETAINED with creator PII scrubbed
         in place (GDPR Art. 17(3) abuse-prevention retention — the
         enforcement audit trail and the alias reservation must outlive the

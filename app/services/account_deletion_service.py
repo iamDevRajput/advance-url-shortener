@@ -49,7 +49,7 @@ _RESTORE_FAILED = "unable to restore account"
 
 # Burned on restore's early-failure paths so response timing doesn't
 # reveal account existence or type (CWE-203); computed once at import.
-_TIMING_DUMMY_HASH = hash_password("spoo-restore-timing-equalizer")
+_TIMING_DUMMY_HASH = hash_password("snaplink-restore-timing-equalizer")
 
 
 class AccountDeletionService:

@@ -1,5 +1,5 @@
 /**
- * spoo-edge-cache — pure-reader edge cache for hot short URLs.
+ * snaplink-edge-cache — pure-reader edge cache for hot short URLs.
  *
  * The Worker makes NO decisions: origin promotes eligible hot URLs into
  * KV (app/services/edge_cache/) and this Worker serves
@@ -182,7 +182,7 @@ export default {
           headers: {
             "Content-Type": "text/html; charset=utf-8",
             "X-Robots-Tag": "noindex, nofollow, noarchive",
-            "X-Spoo-Edge": "hit",
+            "X-SnapLink-Edge": "hit",
           },
         });
       }
@@ -239,7 +239,7 @@ export default {
       const headers: Record<string, string> = {
         Location: location,
         "X-Robots-Tag": "noindex, nofollow, noarchive",
-        "X-Spoo-Edge": "hit",
+        "X-SnapLink-Edge": "hit",
       };
       // Response varies per visitor country — nothing may cache it.
       if (isGeo) headers["Cache-Control"] = "no-store";
@@ -359,9 +359,9 @@ async function deliverClicks(
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        "X-Spoo-Edge-Timestamp": timestamp,
-        "X-Spoo-Edge-Signature": signature,
-        "X-Spoo-Edge-Key-Id": env.EDGE_CLICKS_KEY_ID,
+        "X-SnapLink-Edge-Timestamp": timestamp,
+        "X-SnapLink-Edge-Signature": signature,
+        "X-SnapLink-Edge-Key-Id": env.EDGE_CLICKS_KEY_ID,
       },
       body,
     });

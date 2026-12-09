@@ -29,7 +29,7 @@ def _doc(**overrides) -> CustomDomainDoc:
         "verification_token": "tok-123",
         "created_at": datetime(2025, 1, 1, tzinfo=timezone.utc),
         "dns_instructions": [
-            {"type": "CNAME", "name": "links.acme.com", "value": "spoo.me"},
+            {"type": "CNAME", "name": "links.acme.com", "value": "snaplink.app"},
             {
                 "type": "TXT",
                 "name": "_cf-custom-hostname.links.acme.com",
@@ -48,7 +48,7 @@ class TestCustomDomainResponse:
         assert len(r.dns_records) == 2
         assert r.dns_records[0].type == "CNAME"
         assert r.dns_records[0].name == "links.acme.com"
-        assert r.dns_records[0].value == "spoo.me"
+        assert r.dns_records[0].value == "snaplink.app"
         assert r.dns_records[1].type == "TXT"
 
     def test_setup_notes_passthrough(self):

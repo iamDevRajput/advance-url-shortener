@@ -29,7 +29,7 @@ _BOT_UA_PATH = os.path.join(
 )
 
 # Package data/ (same home as bot_user_agents.txt above).
-# Canonical copy; edge/spoo-edge-cache/contract/preview_bots.json must stay
+# Canonical copy; edge/snaplink-edge-cache/contract/preview_bots.json must stay
 # byte-identical — pinned by tests on both sides.
 _PREVIEW_BOTS_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))),

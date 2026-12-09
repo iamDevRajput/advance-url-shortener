@@ -18,12 +18,12 @@ _PRIVATE_PREFIXES = ("/auth", "/oauth", "/dashboard")
 _PUBLIC_PREFIXES = ("/api/v1", "/auth/device", "/stats", "/export", "/metric")
 
 _ALLOWED_METHODS = "GET, POST, PUT, PATCH, DELETE, OPTIONS"
-_ALLOWED_HEADERS = "Authorization, Content-Type, Accept, X-Request-ID, X-Spoo-Client"
+_ALLOWED_HEADERS = "Authorization, Content-Type, Accept, X-Request-ID, X-SnapLink-Client"
 # Response headers cross-origin JS may read. Retry-After is included because
 # only the CORS-safelisted set (Cache-Control, Content-Language, Content-Length,
 # Content-Type, Expires, Last-Modified, Pragma) is readable without it.
 _EXPOSED_HEADERS = (
-    "X-Request-ID, X-Error-Code, X-Spoo-Hint, X-RateLimit-Limit, "
+    "X-Request-ID, X-Error-Code, X-SnapLink-Hint, X-RateLimit-Limit, "
     "X-RateLimit-Remaining, X-RateLimit-Reset, Retry-After, "
     "X-Entitlements-Version"
 )

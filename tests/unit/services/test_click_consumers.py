@@ -124,7 +124,7 @@ class TestHotUrlDetector:
         await detector.consume(_payload())
 
         key = pipe.incr.call_args.args[0]
-        assert key.startswith("hot:spoo.me:abc:")
+        assert key.startswith("hot:snaplink.app:abc:")
         window_bucket = int(key.rsplit(":", 1)[1])
         assert window_bucket > 0
         pipe.expire.assert_called_once_with(key, 120)  # 2x window
@@ -153,7 +153,7 @@ class TestHotUrlDetector:
         hot = action.on_hot.await_args.args[0]
         assert isinstance(hot, HotUrl)
         assert hot.short_code == "abc"
-        assert hot.domain == "spoo.me"
+        assert hot.domain == "snaplink.app"
         assert hot.count == 50
 
     async def test_does_not_fire_below_threshold(self):
@@ -221,5 +221,5 @@ class TestLogHotUrlAction:
     async def test_logs_without_error(self):
         action = LogHotUrlAction()
         await action.on_hot(
-            HotUrl(domain="spoo.me", short_code="abc", count=50, window_bucket=1)
+            HotUrl(domain="snaplink.app", short_code="abc", count=50, window_bucket=1)
         )

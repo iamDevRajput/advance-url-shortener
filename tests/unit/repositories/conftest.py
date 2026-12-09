@@ -44,7 +44,7 @@ def _url_v2_doc():
         "_id": URL_OID,
         "alias": "abc1234",
         "owner_id": USER_OID,
-        "domain": "spoo.me",
+        "domain": "snaplink.app",
         "created_at": datetime(2024, 1, 1, tzinfo=timezone.utc),
         "creation_ip": "1.2.3.4",
         "long_url": "https://example.com",
@@ -63,7 +63,7 @@ def _api_key_doc():
     return {
         "_id": KEY_OID,
         "user_id": USER_OID,
-        "token_prefix": "spoo_abc",
+        "token_prefix": "snap_abc",
         "token_hash": "deadbeef" * 8,
         "name": "My Key",
         "scopes": ["urls:read"],

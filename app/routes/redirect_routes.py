@@ -86,7 +86,7 @@ def _error_page(
     """Render the error page for a resolve/redirect failure.
 
     Custom-tenant requests get a self-contained minimal page (no external
-    asset references — `spoo.ink/static/...` would 404 on a custom domain,
+    asset references — `snaplink.app/static/...` would 404 on a custom domain,
     leaving the marketing template unstyled). System-default requests keep
     the original branded ``error.html``.
 
@@ -173,7 +173,7 @@ async def redirect_alias_qr(
     Registered above the catch-all so the literal suffix wins; aliases are
     alphanumeric or emoji-only, so the dot is unambiguous. Custom-tenant
     hosts never reach here (the tenant allowlist stops at /{alias}), which
-    keeps .qr spoo.me-only like the + stats suffix.
+    keeps .qr snaplink.app-only like the + stats suffix.
     """
     return await qr_image_response(request, url_service, settings, alias, size)
 

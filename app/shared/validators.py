@@ -28,7 +28,7 @@ def is_self_referential(host: str | None, blocked_self_domains: Sequence[str]) -
 
     Host-scoped on purpose. A destination is only a redirect loop when the
     request would come back to us, which is decided by the host alone — a
-    blocked name appearing in a path or query string ("?filter=spoo.me") is
+    blocked name appearing in a path or query string ("?filter=snaplink.app") is
     someone else's URL that happens to mention us.
     """
     if not host:
@@ -42,7 +42,7 @@ def is_self_referential(host: str | None, blocked_self_domains: Sequence[str]) -
 
 def validate_url(
     url: str,
-    blocked_self_domains: Sequence[str] = ("spoo.me",),
+    blocked_self_domains: Sequence[str] = ("snaplink.app",),
 ) -> bool:
     """Return True if *url* is a valid, non-self-referential http(s) URL.
 
@@ -50,7 +50,7 @@ def validate_url(
         url: The URL string to validate.
         blocked_self_domains: Bare hostnames that mark the URL as
             self-referential when they are the destination's HOST (or a
-            parent of it). Defaults to ``("spoo.me",)`` to prevent redirect
+            parent of it). Defaults to ``("snaplink.app",)`` to prevent redirect
             loops. Matching is host-scoped: a destination that merely
             mentions the name in its path or query is not a loop.
     """
@@ -65,7 +65,7 @@ def validate_url(
     if not _validators.url(url, skip_ipv4_addr=True, skip_ipv6_addr=True):
         return False
     # hostname is already lowercased and strips any userinfo/port, so
-    # "https://spoo.me:443@evil.com" can't smuggle the check either way.
+    # "https://snaplink.app:443@evil.com" can't smuggle the check either way.
     return not is_self_referential(parsed.hostname, blocked_self_domains)
 
 

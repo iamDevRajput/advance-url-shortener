@@ -266,7 +266,7 @@ class LifecycleService:
                 sub,
                 f"lapsed:{lapsed_at.date()}",
                 now,
-                subject="Your spoo.me account is back on Free",
+                subject="Your SnapLink account is back on Free",
                 template="plan_lapsed.html",
                 context={"lapsed_date": _date(lapsed_at)},
                 text=(
@@ -307,7 +307,7 @@ class LifecycleService:
                 sub,
                 f"term:{end.date()}:{threshold}",
                 now,
-                subject=f"Your spoo.me Pro term ends in {days_left} "
+                subject=f"Your SnapLink Pro term ends in {days_left} "
                 f"{'day' if days_left == 1 else 'days'}",
                 template="plan_reminder.html",
                 context={
@@ -317,7 +317,7 @@ class LifecycleService:
                     "scheduled_cancel": scheduled_cancel,
                 },
                 text=(
-                    f"Your spoo.me Pro term ends on {_date(end)}. After that you keep "
+                    f"Your SnapLink Pro term ends on {_date(end)}. After that you keep "
                     f"Pro for {GRACE_DAYS} more days, then the account goes back to "
                     f"Free. {action}"
                 ),
@@ -423,7 +423,7 @@ class LifecycleService:
                 f"\n\nLinks on {', '.join(domains)} stop resolving when Pro ends; "
                 "the domain settings and links stay saved."
             )
-        text = f"Hello,\n\n{text}\n\nSupport Team, spoo.me"
+        text = f"Hello,\n\n{text}\n\nSupport Team, SnapLink"
         try:
             sent = await self._mailer.send_html(
                 user.email, subject, template, {**context, "domains": domains}, text

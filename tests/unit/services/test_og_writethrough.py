@@ -10,7 +10,7 @@ import pytest
 from app.services.edge_cache.og_writethrough import OgEdgeWritethrough
 from tests.factories import make_url_cache
 
-SYSTEM = "spoo.me"
+SYSTEM = "snaplink.app"
 
 META = dict(
     meta_title="Custom Card",
@@ -38,7 +38,7 @@ class TestSync:
         await _wt(kv, ttl_seconds=3600).sync(make_url_cache(**META))
         kv.put.assert_awaited_once()
         key, value = kv.put.call_args.args
-        assert key == "cache:spoo.me:abc1234"
+        assert key == "cache:snaplink.app:abc1234"
         entry = json.loads(value)
         assert entry["type"] == "og_only"
         assert "og:title" in entry["og_html"]
@@ -61,7 +61,7 @@ class TestSync:
         kv = _kv()
         await _wt(kv).sync(make_url_cache())  # no meta_title
         kv.put.assert_not_called()
-        kv.delete.assert_awaited_once_with("cache:spoo.me:abc1234")
+        kv.delete.assert_awaited_once_with("cache:snaplink.app:abc1234")
 
     @pytest.mark.asyncio
     async def test_non_active_status_deletes_key(self):
@@ -97,7 +97,7 @@ class TestRemove:
     async def test_remove_deletes_key(self):
         kv = _kv()
         await _wt(kv).remove(SYSTEM, "oldalias")
-        kv.delete.assert_awaited_once_with("cache:spoo.me:oldalias")
+        kv.delete.assert_awaited_once_with("cache:snaplink.app:oldalias")
 
     @pytest.mark.asyncio
     async def test_remove_skips_tenant_domain(self):

@@ -11,15 +11,15 @@ class TestZeptoMailProvider:
     def _make(self, token="test-token"):
         settings = EmailSettings(
             zepto_api_token=token,
-            zepto_from_email="noreply@spoo.me",
-            zepto_from_name="spoo.me",
+            zepto_from_email="noreply@snaplink.app",
+            zepto_from_name="snaplink.app",
         )
         http = MagicMock()
         # Patch template rendering so tests don't need real template files
         jinja = MagicMock()
         jinja.get_template.return_value.render.return_value = "<html>test</html>"
         provider = ZeptoMailProvider(
-            settings=settings, http_client=http, app_url="https://spoo.me"
+            settings=settings, http_client=http, app_url="https://snaplink.app"
         )
         provider._jinja = jinja
         return provider, http
@@ -83,13 +83,13 @@ class TestDeletionEmails:
     def _make(self):
         settings = EmailSettings(
             zepto_api_token="test-token",
-            zepto_from_email="noreply@spoo.me",
-            zepto_from_name="spoo.me",
+            zepto_from_email="noreply@snaplink.app",
+            zepto_from_name="snaplink.app",
         )
         http = MagicMock()
         http.post = AsyncMock(return_value=MagicMock(status_code=200))
         provider = ZeptoMailProvider(
-            settings=settings, http_client=http, app_url="https://spoo.me"
+            settings=settings, http_client=http, app_url="https://snaplink.app"
         )
         return provider, http
 
@@ -111,7 +111,7 @@ class TestDeletionEmails:
             assert "restore option" in body
             assert "Support Team, SnapLink" in body
         # Restore path points at the frontend login page.
-        assert "https://spoo.me/login" in payload["htmlbody"]
+        assert "https://snaplink.app/login" in payload["htmlbody"]
 
     async def test_deletion_requested_with_token_carries_cancel_link(self):
         provider, http = self._make()
@@ -120,11 +120,11 @@ class TestDeletionEmails:
         )
         assert result is True
         payload = self._sent_payload(http)
-        cancel_url = "https://spoo.me/restore-account?token=tok-secret-123"
+        cancel_url = "https://snaplink.app/restore-account?token=tok-secret-123"
         for body in (payload["htmlbody"], payload["textbody"]):
             assert cancel_url in body
         # The password fallback stays documented next to the link.
-        assert "https://spoo.me/login" in payload["textbody"]
+        assert "https://snaplink.app/login" in payload["textbody"]
 
     async def test_deletion_requested_naive_datetime_treated_as_utc(self):
         provider, http = self._make()

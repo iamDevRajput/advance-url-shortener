@@ -186,11 +186,11 @@ def register_error_handlers(app: FastAPI) -> None:
             if hint:
                 content["hint"] = hint
             return _json_error(
-                429, content, headers={"X-Spoo-Hint": hint} if hint else None
+                429, content, headers={"X-SnapLink-Hint": hint} if hint else None
             )
         response = _error_html(request, 429, "TOO MANY REQUESTS", "rate_limit_exceeded")
         if hint:
-            response.headers["X-Spoo-Hint"] = hint
+            response.headers["X-SnapLink-Hint"] = hint
         return response
 
     @app.exception_handler(StarletteHTTPException)

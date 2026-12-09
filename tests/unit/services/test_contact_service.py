@@ -117,7 +117,7 @@ class TestSendReport:
             short_code="abc123",
             reason="spam",
             ip_address="1.2.3.4",
-            app_url="https://spoo.me/",
+            app_url="https://snaplink.app/",
             captcha_token="valid-token",
             url_exists=True,
         )
@@ -131,7 +131,7 @@ class TestSendReport:
                 short_code="abc123",
                 reason="spam",
                 ip_address="1.2.3.4",
-                app_url="https://spoo.me/",
+                app_url="https://snaplink.app/",
                 captcha_token="bad-token",
                 url_exists=True,
             )
@@ -145,7 +145,7 @@ class TestSendReport:
                 short_code="ghost",
                 reason="spam",
                 ip_address="1.2.3.4",
-                app_url="https://spoo.me/",
+                app_url="https://snaplink.app/",
                 captcha_token="valid-token",
                 url_exists=False,
             )
@@ -159,7 +159,7 @@ class TestSendReport:
                 short_code="abc123",
                 reason="spam",
                 ip_address="1.2.3.4",
-                app_url="https://spoo.me/",
+                app_url="https://snaplink.app/",
                 captcha_token="valid-token",
                 url_exists=True,
             )
@@ -174,7 +174,7 @@ class TestSendReport:
                 short_code="abc123",
                 reason="spam",
                 ip_address="1.2.3.4",
-                app_url="https://spoo.me/",
+                app_url="https://snaplink.app/",
                 captcha_token="bad-token",
                 url_exists=True,
             )
@@ -188,12 +188,12 @@ class TestSendReport:
             short_code="abc123",
             reason="phishing",
             ip_address="1.2.3.4",
-            app_url="https://spoo.me/",
+            app_url="https://snaplink.app/",
             captcha_token="valid-token",
             url_exists=True,
         )
         notifier.url_report.assert_awaited_once_with(
-            "abc123", "phishing", "1.2.3.4", "https://spoo.me/"
+            "abc123", "phishing", "1.2.3.4", "https://snaplink.app/"
         )
 
     @pytest.mark.asyncio
@@ -203,7 +203,7 @@ class TestSendReport:
             short_code="abc123",
             reason="spam",
             ip_address="1.2.3.4",
-            app_url="https://spoo.me/",
+            app_url="https://snaplink.app/",
             captcha_token="valid-token",
             url_exists=True,
         )

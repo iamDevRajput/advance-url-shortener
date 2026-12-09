@@ -20,7 +20,7 @@ class _WebhookFieldsMixin(RequestBase):
 class CreateWebhookEndpointRequest(_WebhookFieldsMixin):
     url: str = Field(
         description="HTTPS URL that receives event deliveries.",
-        examples=["https://example.com/hooks/spoo"],
+        examples=["https://example.com/hooks/snaplink"],
         max_length=2048,
     )
     events: list[str] = Field(

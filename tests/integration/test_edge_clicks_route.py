@@ -57,16 +57,16 @@ def _post(client, payload, *, secret=SECRET, key_id="k1", at=None):
         content=body,
         headers={
             "Content-Type": "application/json",
-            "X-Spoo-Edge-Timestamp": ts,
-            "X-Spoo-Edge-Signature": sign(secret, ts, body),
-            "X-Spoo-Edge-Key-Id": key_id,
+            "X-SnapLink-Edge-Timestamp": ts,
+            "X-SnapLink-Edge-Signature": sign(secret, ts, body),
+            "X-SnapLink-Edge-Key-Id": key_id,
         },
     )
 
 
 def _click(ray="r1"):
     return {
-        "host": "spoo.me",
+        "host": "snaplink.app",
         "code": "abc1234",
         "ts": int(time.time() * 1000),
         "ray": ray,

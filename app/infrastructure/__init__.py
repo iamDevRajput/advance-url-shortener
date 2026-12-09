@@ -1,1 +1,1 @@
-# infrastructure — external service adapters for spoo.me
+# infrastructure — external service adapters for snaplink.app

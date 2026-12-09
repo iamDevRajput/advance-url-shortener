@@ -2,7 +2,7 @@ name: Deploy Edge Worker
 
 # Production deploys ride release publish — the same cadence as the app
 # image (deploy.yml). The two share a wire contract
-# (app/services/edge_cache/contract.py ⇄ edge/spoo-edge-cache/contract/),
+# (app/services/edge_cache/contract.py ⇄ edge/snaplink-edge-cache/contract/),
 # so deploying the worker on merge while the app waits for a release
 # would open a contract-skew window. Releases without edge changes
 # redeploy the same worker code — idempotent and cheap.
@@ -12,14 +12,14 @@ name: Deploy Edge Worker
 # NOTE: the FIRST deploy to a new environment must be run locally, not
 # here — wrangler auto-provisions the KV namespace and writes its id
 # back into wrangler.jsonc, and a CI runner's write is lost. See
-# edge/spoo-edge-cache/README.md "Provisioning".
+# edge/snaplink-edge-cache/README.md "Provisioning".
 
 on:
   release:
     types: [published]
   pull_request:
     paths:
-      - "edge/spoo-edge-cache/**"
+      - "edge/snaplink-edge-cache/**"
   workflow_dispatch:
     inputs:
       environment:
@@ -38,7 +38,7 @@ jobs:
     runs-on: ubuntu-latest
     defaults:
       run:
-        working-directory: edge/spoo-edge-cache
+        working-directory: edge/snaplink-edge-cache
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -50,7 +50,7 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: edge/spoo-edge-cache/package-lock.json
+          cache-dependency-path: edge/snaplink-edge-cache/package-lock.json
 
       - name: Install
         run: npm ci
@@ -85,19 +85,19 @@ jobs:
         with:
           node-version: 24
           cache: npm
-          cache-dependency-path: edge/spoo-edge-cache/package-lock.json
+          cache-dependency-path: edge/snaplink-edge-cache/package-lock.json
 
       # wrangler-action runs the wrangler from node_modules — without
       # this install the runner falls back to a stray global wrangler
       # in the wrong directory.
       - name: Install
         run: npm ci
-        working-directory: edge/spoo-edge-cache
+        working-directory: edge/snaplink-edge-cache
 
       - name: Deploy
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          workingDirectory: edge/spoo-edge-cache
+          workingDirectory: edge/snaplink-edge-cache
           command: deploy --env ${{ github.event_name == 'workflow_dispatch' && inputs.environment || 'production' }}

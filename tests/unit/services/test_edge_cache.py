@@ -21,7 +21,7 @@ from app.services.entitlements.resolver import for_plan
 from app.services.features.catalog import Plan
 from tests.factories import make_url_cache
 
-SYSTEM = "spoo.me"
+SYSTEM = "snaplink.app"
 OWNER = "507f1f77bcf86cd799439022"
 
 

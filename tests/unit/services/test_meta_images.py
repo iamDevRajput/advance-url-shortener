@@ -35,7 +35,7 @@ def _data_uri(data: bytes, mime="image/png") -> str:
 def _storage(configured=True) -> MagicMock:
     s = MagicMock()
     s.is_configured = configured
-    s.put_object = AsyncMock(return_value="https://og.spoo.me/og/x/abc.png")
+    s.put_object = AsyncMock(return_value="https://og.snaplink.app/og/x/abc.png")
     return s
 
 
@@ -56,7 +56,7 @@ class TestIngest:
             _data_uri(_png_bytes(3, 2)), owner_id=OWNER, storage=storage, max_bytes=MAX
         )
         assert result.r2_hosted is True
-        assert result.url == "https://og.spoo.me/og/x/abc.png"
+        assert result.url == "https://og.snaplink.app/og/x/abc.png"
         assert result.image_meta["width"] == 3
         assert result.image_meta["height"] == 2
         assert result.image_meta["content_type"] == "image/png"

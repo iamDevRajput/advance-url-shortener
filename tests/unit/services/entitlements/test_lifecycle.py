@@ -106,7 +106,7 @@ class World:
             self.domains,
             self.flags,
             self.mailer,
-            app_url="https://spoo.me",
+            app_url="https://snaplink.app",
             provider=provider,
             clock=self.clock,
         )
@@ -672,10 +672,10 @@ def test_templates_render_with_the_context_the_job_builds(template, context, exp
     from app.infrastructure.email.zeptomail import ZeptoMailProvider
 
     provider = ZeptoMailProvider(
-        EmailSettings(), MagicMock(), app_url="https://spoo.me"
+        EmailSettings(), MagicMock(), app_url="https://snaplink.app"
     )
     html = provider._jinja.get_template(template).render(
-        app_url="https://spoo.me", domains=["links.acme.com"], **context
+        app_url="https://snaplink.app", domains=["links.acme.com"], **context
     )
     assert expected in html
     assert any(tok == "links.acme.com" for tok in re.findall(r"[a-z0-9.-]+", html))

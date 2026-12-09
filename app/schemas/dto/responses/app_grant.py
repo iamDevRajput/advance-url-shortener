@@ -4,7 +4,7 @@ Response DTOs for GET /api/v1/apps.
 AppGrantResponse      — one connected app (active device-auth grant)
 AppGrantsListResponse — GET /api/v1/apps (200)
 
-The wire serves the spoo-landing Apps page (lib/api/apps.ts). Grants carry
+The wire serves the snaplink-frontend Apps page (lib/api/apps.ts). Grants carry
 the effective scope slugs plus their derived consent sentences; legacy
 grants (pre-scopes) surface an empty scope list and the full-access
 sentence.
@@ -33,16 +33,16 @@ class AppGrantResponse(ResponseBase):
             "frontend catalogue slugs and is the `app_id` handle for "
             "POST /auth/device/revoke."
         ),
-        examples=["spoo-cli"],
+        examples=["snaplink-cli"],
     )
     app_name: str = Field(
         description="Display name from the registry (falls back to `app`)",
-        examples=["Spoo CLI"],
+        examples=["SnapLink CLI"],
     )
     icon: str | None = Field(
         default=None,
         description="Registry icon filename, or null when the entry is gone",
-        examples=["spoo-cli.svg"],
+        examples=["snaplink-cli.svg"],
     )
     scopes: list[str] = Field(
         description=(

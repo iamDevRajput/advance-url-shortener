@@ -93,7 +93,7 @@ async def _render_dashboard_page(
 
     # The domain picker's "DEFAULT" item must use the same fqdn the service
     # writes to `urls.domain` for system-default URLs. In dev these diverge
-    # from the request host (settings=spoo.local, base_url=localhost:8000)
+    # from the request host (settings=snaplink.local, base_url=localhost:8000)
     # so deriving from host_url alone breaks the `is-selected` highlight on
     # default-domain URLs. Pull the actual setting instead.
     settings = getattr(request.app.state, "settings", None)

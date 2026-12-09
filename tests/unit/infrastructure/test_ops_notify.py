@@ -48,13 +48,13 @@ class TestChannelRouting:
 
     async def test_url_report_goes_to_report_channel(self):
         notifier, http = _make()
-        await notifier.url_report("abc123", "spam", "1.2.3.4", "https://spoo.me/")
+        await notifier.url_report("abc123", "spam", "1.2.3.4", "https://snaplink.app/")
         assert http.post.call_args[0][0] == _REPORT_URL
 
     async def test_unconfigured_report_channel_does_not_leak_to_contact(self):
         notifier, http = _make(report_url="")
         assert (
-            await notifier.url_report("abc123", "spam", "1.2.3.4", "https://spoo.me/")
+            await notifier.url_report("abc123", "spam", "1.2.3.4", "https://snaplink.app/")
             is False
         )
         http.post.assert_not_awaited()
@@ -76,13 +76,13 @@ class TestContactEmbed:
         await notifier.contact_message("user@example.com", "Hello")
         embed = http.post.call_args.kwargs["json"]["embeds"][0]
         assert "Contact" in embed["title"]
-        assert embed["footer"]["text"] == "spoo-me"
+        assert embed["footer"]["text"] == "snaplink"
 
 
 class TestUrlReportEmbed:
     async def test_embed_contains_short_code_reason_ip(self):
         notifier, http = _make()
-        await notifier.url_report("abc123", "phishing", "1.2.3.4", "https://spoo.me/")
+        await notifier.url_report("abc123", "phishing", "1.2.3.4", "https://snaplink.app/")
         embed = http.post.call_args.kwargs["json"]["embeds"][0]
         field_names = [f["name"] for f in embed["fields"]]
         assert "Short Code" in field_names
@@ -91,15 +91,15 @@ class TestUrlReportEmbed:
 
     async def test_embed_title_contains_short_code(self):
         notifier, http = _make()
-        await notifier.url_report("abc123", "spam", "1.2.3.4", "https://spoo.me/")
+        await notifier.url_report("abc123", "spam", "1.2.3.4", "https://snaplink.app/")
         embed = http.post.call_args.kwargs["json"]["embeds"][0]
         assert "abc123" in embed["title"]
 
     async def test_embed_url_points_to_stats_page(self):
         notifier, http = _make()
-        await notifier.url_report("abc123", "spam", "1.2.3.4", "https://spoo.me/")
+        await notifier.url_report("abc123", "spam", "1.2.3.4", "https://snaplink.app/")
         embed = http.post.call_args.kwargs["json"]["embeds"][0]
-        assert embed["url"] == "https://spoo.me/stats/abc123"
+        assert embed["url"] == "https://snaplink.app/stats/abc123"
 
 
 class TestSendEmbed:

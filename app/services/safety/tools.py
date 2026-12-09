@@ -467,7 +467,7 @@ class InvestigationToolDeps:
     feed_repo: FeedDomainRepository
     web_risk: WebRiskProvider | None = None
     url_repo: UrlRepository | None = None
-    # fetch_page refuses these: a hostile page must not steer the loop into spoo.
+    # fetch_page refuses these: a hostile page must not steer the loop into SnapLink.
     own_domains: tuple[str, ...] = ()
 
 

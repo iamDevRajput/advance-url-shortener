@@ -314,7 +314,7 @@ class TestExportRoute:
         assert resp.headers["content-type"].startswith("text/csv")
         assert resp.headers["cache-control"] == "no-store"
         assert re.fullmatch(
-            r'attachment; filename="spoo-clicks-\d{8}-\d{6}\.csv"',
+            r'attachment; filename="snaplink-clicks-\d{8}-\d{6}\.csv"',
             resp.headers["content-disposition"],
         )
         header, line = resp.text.strip().split("\r\n")

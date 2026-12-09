@@ -275,7 +275,7 @@ async def device_token(
     """Exchange a one-time device auth code for JWT tokens.
 
     The code is obtained from the callback page after the user authenticates
-    on spoo.me. The PKCE ``code_verifier`` must match the ``code_challenge``
+    on snaplink.app. The PKCE ``code_verifier`` must match the ``code_challenge``
     the app sent when initiating the flow. Returns access and refresh tokens
     scoped to the app's grant.
 

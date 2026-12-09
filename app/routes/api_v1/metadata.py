@@ -2,7 +2,7 @@
 
 Two consumers, one route: the custom meta-tags editor prefills
 title/description/image from here before customizing, and the public
-link preview checker at spoo.me/tools/link-preview shows how a page
+link preview checker at snaplink.app/tools/link-preview shows how a page
 unfurls. Auth is optional — the fetch-proxy
 concern is held by rate limits, not login: authenticated callers spend a
 per-account budget, anonymous callers a tighter per-IP one. Fetching

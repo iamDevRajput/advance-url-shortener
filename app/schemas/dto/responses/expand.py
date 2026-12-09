@@ -26,7 +26,7 @@ class ExpandResponse(ResponseBase):
     """A URL's redirect chain, every hop listed in order.
 
     ``blocklist_match`` is the only safety claim: whether any hop matches
-    the abuse blocklist spoo.me enforces at link creation.
+    the abuse blocklist snaplink.app enforces at link creation.
     """
 
     url: str = Field(description="The URL that was requested.")

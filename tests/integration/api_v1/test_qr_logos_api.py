@@ -1,6 +1,6 @@
 """QR logos on /me/qr-logos, and the per-link styles that use them.
 
-Styles are free; anything but the spoo mark in the center is Pro, and a
+Styles are free; anything but the SnapLink mark in the center is Pro, and a
 custom logo must be one of the owner's uploads.
 """
 

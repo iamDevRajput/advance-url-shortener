@@ -36,7 +36,7 @@ class MockDcvBackend(HostnameRegistrar, DomainVerifier, EdgeProvisioner):
                 "type": "CNAME",
                 "name": fqdn,
                 "value": self._cname_target,
-                "purpose": "routes traffic to spoo.me",
+                "purpose": "routes traffic to snaplink.app",
             },
             {
                 "type": "TXT",

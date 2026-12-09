@@ -3,9 +3,9 @@
 # so hot URLs promote automatically during local load tests — no real
 # Cloudflare account involved.
 #
-# Usage (see edge/spoo-edge-cache/README.md "Local dev loop"):
+# Usage (see edge/snaplink-edge-cache/README.md "Local dev loop"):
 #   1. echo "127.0.0.1 spoo.local" | sudo tee -a /etc/hosts   # once
-#   2. npx wrangler dev            # in edge/spoo-edge-cache
+#   2. npx wrangler dev            # in edge/snaplink-edge-cache
 #   3. docker compose --profile click-events \
 #        -f docker-compose.yml -f deploy/docker-compose.edge-dev.yml up -d click-worker
 services:

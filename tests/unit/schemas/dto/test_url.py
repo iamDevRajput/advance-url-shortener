@@ -276,7 +276,7 @@ class TestUrlResponse:
         r = UrlResponse(
             id="661f1f77bcf86cd799439099",
             alias="abc1234",
-            short_url="https://spoo.me/abc1234",
+            short_url="https://snaplink.app/abc1234",
             long_url="https://example.com",
             owner_id="507f1f77bcf86cd799439011",
             created_at=1704067200,
@@ -293,7 +293,7 @@ class TestUrlResponse:
         r = UrlResponse(
             id="661f1f77bcf86cd799439099",
             alias="abc1234",
-            short_url="https://spoo.me/abc1234",
+            short_url="https://snaplink.app/abc1234",
             long_url="https://example.com",
             created_at=1704067200,
             status="ACTIVE",
@@ -330,7 +330,7 @@ def _make_doc(**overrides) -> UrlV2Doc:
         "_id": ObjectId(),
         "alias": "test123",
         "owner_id": ObjectId(),
-        "domain": "spoo.me",
+        "domain": "snaplink.app",
         "created_at": datetime(2025, 1, 1, tzinfo=timezone.utc),
         "long_url": "https://example.com/long",
         "password": None,
@@ -350,18 +350,18 @@ def _make_doc(**overrides) -> UrlV2Doc:
 class TestUrlResponseFromDoc:
     def test_basic_fields(self):
         doc = _make_doc()
-        r = UrlResponse.from_doc(doc, "https://spoo.me")
+        r = UrlResponse.from_doc(doc, "https://snaplink.app")
         # Same serialization the list item uses — the ObjectId hex the
         # management endpoints address.
         assert r.id == str(doc.id)
         assert r.alias == "test123"
-        assert r.short_url == "https://spoo.me/test123"
+        assert r.short_url == "https://snaplink.app/test123"
         assert r.long_url == "https://example.com/long"
         assert r.status == "ACTIVE"
 
     def test_owner_id_stringified(self):
         oid = ObjectId()
-        r = UrlResponse.from_doc(_make_doc(owner_id=oid), "https://spoo.me")
+        r = UrlResponse.from_doc(_make_doc(owner_id=oid), "https://snaplink.app")
         assert r.owner_id == str(oid)
 
     def test_anonymous_owner_id_returns_none(self):
@@ -369,20 +369,20 @@ class TestUrlResponseFromDoc:
         from app.schemas.models.base import ANONYMOUS_OWNER_ID
 
         r = UrlResponse.from_doc(
-            _make_doc(owner_id=ANONYMOUS_OWNER_ID), "https://spoo.me"
+            _make_doc(owner_id=ANONYMOUS_OWNER_ID), "https://snaplink.app"
         )
         assert r.owner_id is None
 
     def test_created_at_is_unix_timestamp(self):
-        r = UrlResponse.from_doc(_make_doc(), "https://spoo.me")
+        r = UrlResponse.from_doc(_make_doc(), "https://snaplink.app")
         assert isinstance(r.created_at, int)
         assert r.created_at == int(
             datetime(2025, 1, 1, tzinfo=timezone.utc).timestamp()
         )
 
     def test_app_url_trailing_slash_stripped(self):
-        r = UrlResponse.from_doc(_make_doc(), "https://spoo.me/")
-        assert r.short_url == "https://spoo.me/test123"
+        r = UrlResponse.from_doc(_make_doc(), "https://snaplink.app/")
+        assert r.short_url == "https://snaplink.app/test123"
 
 
 class TestUpdateUrlResponseFromDoc:
@@ -491,8 +491,8 @@ class TestUrlListItemDomain:
     def test_domain_default_system(self):
         from app.schemas.dto.responses.url import UrlListItem
 
-        r = UrlListItem.from_doc(_make_doc())  # domain = spoo.me
-        assert r.domain == "spoo.me"
+        r = UrlListItem.from_doc(_make_doc())  # domain = snaplink.app
+        assert r.domain == "snaplink.app"
 
 
 class TestCreateUrlRequestDomainField:
@@ -674,7 +674,7 @@ class TestFromDocDerivedStatus:
     PAST = datetime(2020, 1, 1, tzinfo=timezone.utc)
 
     def test_url_response_derives_expired(self):
-        r = UrlResponse.from_doc(_make_doc(expire_after=self.PAST), "https://spoo.me")
+        r = UrlResponse.from_doc(_make_doc(expire_after=self.PAST), "https://snaplink.app")
         assert r.status == "EXPIRED"
 
     def test_update_response_derives_expired(self):
@@ -814,7 +814,7 @@ class TestAbVariantsResponse:
             "_id": ObjectId(),
             "alias": "abc1234",
             "owner_id": ObjectId(),
-            "domain": "spoo.me",
+            "domain": "snaplink.app",
             "created_at": datetime(2024, 1, 1, tzinfo=timezone.utc),
             "long_url": "https://example.com",
         }
@@ -829,7 +829,7 @@ class TestAbVariantsResponse:
     def test_echoed_on_all_three_shapes(self):
         doc = self._doc(ab_variants=self.VARIANTS)
         assert (
-            UrlResponse.from_doc(doc, "https://spoo.me").model_dump()["ab_variants"]
+            UrlResponse.from_doc(doc, "https://snaplink.app").model_dump()["ab_variants"]
             == self.VARIANTS
         )
         assert UpdateUrlResponse.from_doc(doc).model_dump()["ab_variants"] == (
@@ -839,5 +839,5 @@ class TestAbVariantsResponse:
 
     def test_null_when_unset(self):
         doc = self._doc()
-        assert UrlResponse.from_doc(doc, "https://spoo.me").ab_variants is None
+        assert UrlResponse.from_doc(doc, "https://snaplink.app").ab_variants is None
         assert UrlListItem.from_doc(doc).ab_variants is None

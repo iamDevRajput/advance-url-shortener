@@ -99,7 +99,7 @@ class TestApiCalls:
                         "id": "txn_123",
                         "status": "ready",
                         "checkout": {
-                            "url": "https://spoo.me/upgrade/checkout?_ptxn=txn_123"
+                            "url": "https://snaplink.app/upgrade/checkout?_ptxn=txn_123"
                         },
                     }
                 },
@@ -109,14 +109,14 @@ class TestApiCalls:
             price_id="pri_m",
             discount_id="dsc_f",
             custom_data={"user_id": "u1"},
-            checkout_url="https://spoo.me/upgrade/checkout?return=/x",
+            checkout_url="https://snaplink.app/upgrade/checkout?return=/x",
         )
         assert seen["url"] == "https://sandbox-api.paddle.com/transactions"
         assert seen["auth"] == "Bearer pdl_sdbx_apikey_test"
         assert seen["body"] == {
             "items": [{"price_id": "pri_m", "quantity": 1}],
             "custom_data": {"user_id": "u1"},
-            "checkout": {"url": "https://spoo.me/upgrade/checkout?return=/x"},
+            "checkout": {"url": "https://snaplink.app/upgrade/checkout?return=/x"},
             "discount_id": "dsc_f",
         }
         assert checkout.transaction_id == "txn_123"

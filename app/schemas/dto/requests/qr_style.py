@@ -28,10 +28,10 @@ class QrStyleRequest(RequestBase):
         description="Ink color as #RRGGBB. The background is always white.",
     )
     logo: QrLogo = Field(
-        default="spoo",
+        default="snaplink",
         description=(
-            "Center mark: `spoo`, `none`, or `custom` (one of your uploaded "
-            "logos, named by `logo_url`). Anything but `spoo` needs the Pro plan."
+            "Center mark: `snaplink`, `none`, or `custom` (one of your uploaded "
+            "logos, named by `logo_url`). Anything but `snaplink` needs the Pro plan."
         ),
     )
     logo_url: str | None = Field(

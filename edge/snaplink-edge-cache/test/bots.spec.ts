@@ -8,7 +8,7 @@ function req(
   ua: string,
   opts: { method?: string; category?: string } = {},
 ): Request {
-  const r = new Request("https://spoo.me/abc1234", {
+  const r = new Request("https://snaplink.app/abc1234", {
     method: opts.method ?? "GET",
     headers: ua ? { "user-agent": ua } : {},
   });

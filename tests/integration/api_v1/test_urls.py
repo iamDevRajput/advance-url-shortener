@@ -152,7 +152,7 @@ class TestGetUrlByAddress:
         return {
             require_auth: lambda: user,
             get_url_service: lambda: mock_svc,
-            get_settings: lambda: AppSettings(app_url="https://spoo.me"),
+            get_settings: lambda: AppSettings(app_url="https://snaplink.app"),
         }
 
     def test_default_domain_via_system_hostname(self):
@@ -163,14 +163,14 @@ class TestGetUrlByAddress:
 
         application = _build_test_app(self._overrides(user, mock_svc))
         with TestClient(application, raise_server_exceptions=True) as client:
-            resp = client.get("/api/v1/urls/spoo.me/testme")
+            resp = client.get("/api/v1/urls/snaplink.app/testme")
 
         assert resp.status_code == 200
         expected = UrlListItem.from_doc(url_doc).model_dump(mode="json")
         assert resp.json() == expected
         call = mock_svc.get_owned_by_alias.call_args
         assert call.args == ("testme", user.user_id)
-        assert call.kwargs == {"domain": "spoo.me"}
+        assert call.kwargs == {"domain": "snaplink.app"}
 
     def test_system_hostname_is_normalised_case_and_port(self):
         """Uppercase and :port forms of the system hostname resolve to the
@@ -182,10 +182,10 @@ class TestGetUrlByAddress:
 
         application = _build_test_app(self._overrides(user, mock_svc))
         with TestClient(application, raise_server_exceptions=True) as client:
-            resp = client.get("/api/v1/urls/SPOO.ME:443/testme")
+            resp = client.get("/api/v1/urls/SNAPLINK.APP:443/testme")
 
         assert resp.status_code == 200
-        assert mock_svc.get_owned_by_alias.call_args.kwargs == {"domain": "spoo.me"}
+        assert mock_svc.get_owned_by_alias.call_args.kwargs == {"domain": "snaplink.app"}
 
     def test_custom_domain_scopes_lookup(self):
         user = _make_user()
@@ -212,7 +212,7 @@ class TestGetUrlByAddress:
 
         application = _build_test_app(self._overrides(user, mock_svc))
         with TestClient(application, raise_server_exceptions=True) as client:
-            resp = client.get("/api/v1/urls/spoo.me/%F0%9F%90%8D%F0%9F%94%A5")
+            resp = client.get("/api/v1/urls/snaplink.app/%F0%9F%90%8D%F0%9F%94%A5")
 
         assert resp.status_code == 200
         assert resp.json()["alias"] == "\U0001f40d\U0001f525"
@@ -231,7 +231,7 @@ class TestGetUrlByAddress:
         application = _build_test_app(self._overrides(user, mock_svc))
         with TestClient(application, raise_server_exceptions=True) as client:
             # %E2%AD%90%EF%B8%8F == "⭐️" (U+2B50 U+FE0F)
-            resp = client.get("/api/v1/urls/spoo.me/%E2%AD%90%EF%B8%8F")
+            resp = client.get("/api/v1/urls/snaplink.app/%E2%AD%90%EF%B8%8F")
 
         assert resp.status_code == 200
         assert resp.json()["alias"] == "⭐"
@@ -248,7 +248,7 @@ class TestGetUrlByAddress:
 
         application = _build_test_app(self._overrides(user, mock_svc))
         with TestClient(application, raise_server_exceptions=False) as client:
-            resp = client.get("/api/v1/urls/spoo.me/someones-link")
+            resp = client.get("/api/v1/urls/snaplink.app/someones-link")
 
         assert resp.status_code == 404
 
@@ -281,7 +281,7 @@ class TestGetUrlByAddress:
 
         application = _build_test_app(self._overrides(user, mock_svc))
         with TestClient(application, raise_server_exceptions=True) as client:
-            resp = client.get("/api/v1/urls/spoo.me/paused")
+            resp = client.get("/api/v1/urls/snaplink.app/paused")
 
         assert resp.status_code == 200
         assert resp.json()["status"] == "INACTIVE"
@@ -291,7 +291,7 @@ class TestGetUrlByAddress:
             {get_current_user: lambda: None, get_url_service: lambda: AsyncMock()}
         )
         with TestClient(application, raise_server_exceptions=False) as client:
-            resp = client.get("/api/v1/urls/spoo.me/testme")
+            resp = client.get("/api/v1/urls/snaplink.app/testme")
 
         assert resp.status_code == 401
 
@@ -303,6 +303,6 @@ class TestGetUrlByAddress:
             {require_auth: lambda: user, get_url_service: lambda: AsyncMock()}
         )
         with TestClient(application, raise_server_exceptions=False) as client:
-            resp = client.get("/api/v1/urls/spoo.me/testme")
+            resp = client.get("/api/v1/urls/snaplink.app/testme")
 
         assert resp.status_code == 403

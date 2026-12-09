@@ -120,8 +120,8 @@ def _sample_link() -> dict[str, Any]:
     return {
         "link_id": _SAMPLE_LINK_ID,
         "alias": "summer-drop",
-        "domain": "spoo.me",
-        "short_url": "https://spoo.me/summer-drop",
+        "domain": "snaplink.app",
+        "short_url": "https://snaplink.app/summer-drop",
         "long_url": "https://example.com/campaign",
         "status": "ACTIVE",
         "password_protected": False,
@@ -202,8 +202,8 @@ EVENT_REGISTRY: dict[str, EventTypeSpec] = {
             sample=lambda: {
                 "link_id": _SAMPLE_LINK_ID,
                 "alias": "summer-drop",
-                "domain": "spoo.me",
-                "short_url": "https://spoo.me/summer-drop",
+                "domain": "snaplink.app",
+                "short_url": "https://snaplink.app/summer-drop",
                 "long_url": "https://example.com/campaign",
                 "clicked_at": "2026-07-22T14:03:10+00:00",
                 "country": "IN",

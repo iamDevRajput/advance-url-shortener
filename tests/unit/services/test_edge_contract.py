@@ -1,6 +1,6 @@
 """Origin side of the edge-cache contract.
 
-``edge/spoo-edge-cache/contract/fixtures.json`` is the single source of
+``edge/snaplink-edge-cache/contract/fixtures.json`` is the single source of
 truth for the KV key format and entry JSON. This suite proves the Python
 side EMITS exactly those shapes; the Worker's vitest suite proves the JS
 side SERVES them. A change that breaks either suite is a contract change
@@ -23,7 +23,7 @@ from app.services.edge_cache import (
 _FIXTURES = (
     Path(__file__).resolve().parents[3]
     / "edge"
-    / "spoo-edge-cache"
+    / "snaplink-edge-cache"
     / "contract"
     / "fixtures.json"
 )

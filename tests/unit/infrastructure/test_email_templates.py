@@ -21,12 +21,12 @@ ALL_SENDABLE_TEMPLATES = [
     (
         "verification.html",
         {"otp_code": "482910", "user_name": "Alex"},
-        ["482910", "https://spoo.me", "Verify your email address"],
+        ["482910", "https://snaplink.app", "Verify your email address"],
     ),
     (
         "welcome.html",
         {"user_name": "Alex"},
-        ["Alex", "https://spoo.me/dashboard", "Open dashboard"],
+        ["Alex", "https://snaplink.app/dashboard", "Open dashboard"],
     ),
     (
         "password_reset.html",
@@ -37,23 +37,23 @@ ALL_SENDABLE_TEMPLATES = [
         "deletion_requested.html",
         {
             "purge_date": "August 26, 2026 at 14:03 UTC",
-            "restore_url": "https://spoo.me/restore-account?token=tok123",
+            "restore_url": "https://snaplink.app/restore-account?token=tok123",
         },
         [
             "August 26, 2026 at 14:03 UTC",
-            "https://spoo.me/restore-account?token=tok123",
+            "https://snaplink.app/restore-account?token=tok123",
             "Cancel account deletion",
         ],
     ),
     (
         "deletion_requested.html",
         {"purge_date": "August 26, 2026 at 14:03 UTC", "restore_url": None},
-        ["https://spoo.me/login", "Restore my account", "restore option"],
+        ["https://snaplink.app/login", "Restore my account", "restore option"],
     ),
     (
         "deletion_cancelled.html",
         {},
-        ["cancelled", "https://spoo.me/dashboard", "support@snaplink.local"],
+        ["cancelled", "https://snaplink.app/dashboard", "support@snaplink.local"],
     ),
     (
         "deletion_completed.html",
@@ -69,7 +69,7 @@ ALL_SENDABLE_TEMPLATES = [
             "scheduled_cancel": False,
             "domains": ["go.acme.com", "links.acme.com"],
         },
-        ["January 25, 2027", "go.acme.com", "https://spoo.me/upgrade", "Renew Pro"],
+        ["January 25, 2027", "go.acme.com", "https://snaplink.app/upgrade", "Renew Pro"],
     ),
     (
         "plan_reminder.html",
@@ -80,7 +80,7 @@ ALL_SENDABLE_TEMPLATES = [
             "scheduled_cancel": True,
             "domains": [],
         },
-        ["1 day", "https://spoo.me/dashboard/settings", "Manage billing settings"],
+        ["1 day", "https://snaplink.app/dashboard/settings", "Manage billing settings"],
     ),
     (
         "plan_grace_started.html",
@@ -89,21 +89,21 @@ ALL_SENDABLE_TEMPLATES = [
             "grace_days": 14,
             "domains": ["go.acme.com"],
         },
-        ["until February 8, 2027", "14", "go.acme.com", "https://spoo.me/upgrade"],
+        ["until February 8, 2027", "14", "go.acme.com", "https://snaplink.app/upgrade"],
     ),
     (
         "plan_lapsed.html",
         {"lapsed_date": "February 8, 2027", "domains": ["go.acme.com"]},
-        ["ended on February 8, 2027", "go.acme.com", "https://spoo.me/upgrade"],
+        ["ended on February 8, 2027", "go.acme.com", "https://snaplink.app/upgrade"],
     ),
     (
         "welcome_pro.html",
         {"user_name": "Alex"},
         [
             "Welcome to SnapLink Pro",
-            "https://spoo.me/dashboard/domains",
+            "https://snaplink.app/dashboard/domains",
             "Connect a domain",
-            "https://spoo.me/upgrade/welcome",
+            "https://snaplink.app/upgrade/welcome",
             "Custom domains",
             "Branded QR codes",
             "Live click stream",
@@ -114,7 +114,7 @@ ALL_SENDABLE_TEMPLATES = [
         {"user_name": "Alex"},
         [
             "Your renewal payment failed",
-            "https://spoo.me/dashboard/settings",
+            "https://snaplink.app/dashboard/settings",
             "Update payment method",
             "Paddle",
         ],
@@ -125,7 +125,7 @@ ALL_SENDABLE_TEMPLATES = [
         [
             "Pro cancellation scheduled",
             "November 4, 2026",
-            "https://spoo.me/dashboard/settings",
+            "https://snaplink.app/dashboard/settings",
             "nothing is deleted",
         ],
     ),
@@ -133,15 +133,15 @@ ALL_SENDABLE_TEMPLATES = [
 
 
 def _make_provider(
-    app_url: str = "https://spoo.me",
+    app_url: str = "https://snaplink.app",
 ) -> tuple[ZeptoMailProvider, MagicMock]:
     http = MagicMock()
     http.post = AsyncMock(return_value=MagicMock(status_code=200))
     provider = ZeptoMailProvider(
         settings=EmailSettings(
             zepto_api_token="test-token",
-            zepto_from_email="noreply@spoo.me",
-            zepto_from_name="spoo.me",
+            zepto_from_email="noreply@snaplink.app",
+            zepto_from_name="snaplink.app",
         ),
         http_client=http,
         app_url=app_url,
@@ -161,7 +161,7 @@ def test_all_email_template_files_are_covered():
 def test_template_renders_clean_modern_html(template_name, context, expected_snippets):
     provider, _ = _make_provider()
     html = provider._jinja.get_template(template_name).render(
-        app_url="https://spoo.me", **context
+        app_url="https://snaplink.app", **context
     )
 
     assert 'name="color-scheme" content="light dark"' in html
@@ -180,7 +180,7 @@ def test_template_renders_clean_modern_html(template_name, context, expected_sni
     assert "new.email" not in html
     srcs = IMG_SRC_RE.findall(html)
     assert srcs, f"{template_name} should include self-hosted brand/status icons"
-    prefix = "https://spoo.me/static/images/"
+    prefix = "https://snaplink.app/static/images/"
     for src in srcs:
         assert src.startswith(prefix), (
             f"unexpected image host in {template_name}: {src}"
@@ -191,8 +191,8 @@ def test_template_renders_clean_modern_html(template_name, context, expected_sni
     assert "\u2013" not in html
     assert "support@snaplink.local" in html
     assert "https://github.com/iamDevRajput/advance-url-shortener" in html
-    assert "https://spoo.me/contact" in html
-    assert "https://spoo.me/docs" in html
+    assert "https://snaplink.app/contact" in html
+    assert "https://snaplink.app/docs" in html
 
     for snippet in expected_snippets:
         assert snippet in html
@@ -227,7 +227,7 @@ def test_template_renders_clean_modern_html(template_name, context, expected_sni
             "deletion_requested.html",
             {
                 "purge_date": "<script>x</script>",
-                "restore_url": "https://spoo.me/restore-account?token=<b>A</b>",
+                "restore_url": "https://snaplink.app/restore-account?token=<b>A</b>",
             },
         ),
         (
@@ -250,7 +250,7 @@ def test_template_renders_clean_modern_html(template_name, context, expected_sni
 def test_templates_autoescape_untrusted_values(template_name, context):
     provider, _ = _make_provider()
     html = provider._jinja.get_template(template_name).render(
-        app_url="https://spoo.me", **context
+        app_url="https://snaplink.app", **context
     )
     assert "<script>" not in html
     assert "<svg" not in html
@@ -268,7 +268,7 @@ def test_optional_variables_omit_cleanly():
         ("plan_cancelled.html", {"user_name": None, "period_end_date": ""}),
     ]:
         html = provider._jinja.get_template(name).render(
-            app_url="https://spoo.me", **ctx
+            app_url="https://snaplink.app", **ctx
         )
         assert "None" not in html
 
@@ -295,7 +295,7 @@ async def test_provider_methods_contain_no_em_or_en_dashes():
 
 
 async def test_trailing_slash_app_url_never_produces_double_slashes():
-    provider, http = _make_provider(app_url="https://spoo.me///")
+    provider, http = _make_provider(app_url="https://snaplink.app///")
     purge_at = datetime(2026, 8, 26, 14, 3, tzinfo=timezone.utc)
     calls = [
         provider.send_welcome_email("a@example.com", "Alex"),
@@ -312,7 +312,7 @@ async def test_trailing_slash_app_url_never_produces_double_slashes():
         assert await coro is True
         payload = http.post.call_args.kwargs["json"]
         for field in ("htmlbody", "textbody"):
-            assert "https://spoo.me//" not in payload[field]
+            assert "https://snaplink.app//" not in payload[field]
             assert "//static/" not in payload[field]
             assert "//dashboard" not in payload[field]
             assert "//restore-account" not in payload[field]

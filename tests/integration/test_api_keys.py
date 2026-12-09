@@ -95,7 +95,7 @@ def _make_api_key_user(
 def test_create_api_key_returns_token_once():
     """POST /api/v1/keys -> 201 with token in response."""
     key_doc = _make_api_key_doc()
-    raw_token = "spoo_testrawtokenvalue"
+    raw_token = "snap_testrawtokenvalue"
 
     mock_svc = AsyncMock()
     mock_svc.create = AsyncMock(return_value=(key_doc, raw_token))
@@ -177,7 +177,7 @@ def test_create_api_key_with_scopes():
     """POST /api/v1/keys with specific scopes -> key has those scopes."""
     scopes = ["shorten:create", "stats:read"]
     key_doc = _make_api_key_doc(scopes=scopes)
-    raw_token = "spoo_scopedtokenvalue"
+    raw_token = "snap_scopedtokenvalue"
 
     mock_svc = AsyncMock()
     mock_svc.create = AsyncMock(return_value=(key_doc, raw_token))
@@ -251,7 +251,7 @@ def test_use_api_key_for_shorten():
             "status": "ACTIVE",
             "private_stats": True,
             "created_at": datetime(2025, 1, 1, tzinfo=timezone.utc),
-            "domain": "spoo.me",
+            "domain": "snaplink.app",
         }
     )
     mock_url_svc.create = AsyncMock(return_value=(created_doc, None))

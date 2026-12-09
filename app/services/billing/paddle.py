@@ -303,7 +303,7 @@ def charge_from_paddle(data: dict[str, Any]) -> ProviderCharge:
         billed_at=_dt(data.get("billed_at") or data.get("created_at")),
         amount=amount,
         currency=totals.get("currency_code") or data.get("currency_code") or "USD",
-        description=price.get("name") or price.get("description") or "spoo.me Pro",
+        description=price.get("name") or price.get("description") or "SnapLink Pro",
         refunded=amount > 0 and _int(adjusted.get("grand_total")) == 0,
         payment_method=payment_method_from_paddle(data.get("payments") or []),
     )

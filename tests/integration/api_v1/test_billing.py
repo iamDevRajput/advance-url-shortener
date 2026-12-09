@@ -97,7 +97,7 @@ class Paddle:
                         "data": {
                             "id": "txn_new",
                             "checkout": {
-                                "url": "https://spoo.me/upgrade/checkout?_ptxn=txn_new"
+                                "url": "https://snaplink.app/upgrade/checkout?_ptxn=txn_new"
                             },
                         }
                     },
@@ -187,7 +187,7 @@ class World:
             self.billing_events,
             self.redis,
             self.settings,
-            app_url="https://spoo.me",
+            app_url="https://snaplink.app",
             users=users,
         )
         self.user = _make_user(user_id=USER_ID, email_verified=True)
@@ -256,7 +256,7 @@ class TestCheckout:
             "from": "geo_targeting",
         }
         assert body["checkout"]["url"] == (
-            "https://spoo.me/upgrade/checkout?return=/dashboard/links&from=geo_targeting"
+            "https://snaplink.app/upgrade/checkout?return=/dashboard/links&from=geo_targeting"
         )
 
     def test_year_checkout_uses_the_one_time_price(self):

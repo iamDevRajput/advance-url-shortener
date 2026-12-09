@@ -387,7 +387,7 @@ class TestVerify:
         from app.services import dns_preflight as preflight_module
 
         svc, repo, verifiers, _, _ = _build_service(
-            preflight_cname_target="customers.spoo.me"
+            preflight_cname_target="customers.snaplink.local"
         )
         verifier = verifiers[VerificationMethod.CNAME]
         starting = _doc(status=DomainStatus.PENDING)
@@ -414,7 +414,7 @@ class TestVerify:
         from app.services import dns_preflight as preflight_module
 
         svc, repo, verifiers, _, _ = _build_service(
-            preflight_cname_target="customers.spoo.me"
+            preflight_cname_target="customers.snaplink.local"
         )
         verifier = verifiers[VerificationMethod.CNAME]
         starting = _doc(status=DomainStatus.PENDING)
@@ -809,7 +809,7 @@ class TestRegistrarIntegration:
     async def test_create_persists_dns_instructions_for_dashboard(self):
         registrar = AsyncMock()
         instructions = [
-            {"type": "CNAME", "name": "links.acme.com", "value": "customers.spoo.me"},
+            {"type": "CNAME", "name": "links.acme.com", "value": "customers.snaplink.local"},
             {
                 "type": "CNAME",
                 "name": "_acme-challenge.links.acme.com",

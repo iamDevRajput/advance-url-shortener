@@ -1,6 +1,6 @@
 """Tests for GET /api/v1/public/preview/{short_code}.
 
-The wire contract is frozen against the spoo-landing preview page mock —
+The wire contract is frozen against the snaplink-frontend preview page mock —
 status-agnostic resolution, destination-only-while-active withholding,
 geo grouping. All repos are dict-backed mocks; the real
 PublicPreviewService runs against them.
@@ -82,7 +82,7 @@ def _make_service(
             url_repo,
             legacy_repo,
             emoji_repo,
-            system_default_domain="spoo.me",
+            system_default_domain="snaplink.app",
         ),
         entitlements,
         flags,
@@ -115,7 +115,7 @@ def test_v2_active_plain_full_body():
     assert resp.json() == {
         "generation": "v2",
         "alias": "testme",
-        "short_url": "https://spoo.me/testme",
+        "short_url": "https://snaplink.app/testme",
         "whitelabel": False,
         "status": "active",
         "created_at": "2024-01-01T00:00:00+00:00",
@@ -323,7 +323,7 @@ def test_v1_active_full_body():
     assert resp.json() == {
         "generation": "v1",
         "alias": "abc123",
-        "short_url": "https://spoo.me/abc123",
+        "short_url": "https://snaplink.app/abc123",
         "whitelabel": False,
         "status": "active",
         "created_at": "2024-03-10T12:00:00+00:00",
@@ -400,7 +400,7 @@ def test_v1_malformed_destination_url_still_answers_200():
 
 
 def test_emoji_alias_percent_encoded_resolves_as_v1():
-    doc = _make_v1(_id="🚀✨", url="https://docs.spoo.me/emoji-urls")
+    doc = _make_v1(_id="🚀✨", url="https://docs.snaplink.app/emoji-urls")
     resp = _get(
         _make_service(emoji_docs={"🚀✨": doc}),
         "%F0%9F%9A%80%E2%9C%A8",
@@ -410,8 +410,8 @@ def test_emoji_alias_percent_encoded_resolves_as_v1():
     body = resp.json()
     assert body["generation"] == "v1"
     assert body["alias"] == "🚀✨"
-    assert body["short_url"] == "https://spoo.me/🚀✨"
-    assert body["destination"]["domain"] == "docs.spoo.me"
+    assert body["short_url"] == "https://snaplink.app/🚀✨"
+    assert body["destination"]["domain"] == "docs.snaplink.app"
 
 
 # ── Fields that must never influence / ride the wire ───────────────────────────

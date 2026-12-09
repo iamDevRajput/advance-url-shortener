@@ -1,5 +1,5 @@
 [project]
-name = "spoo-me"
+name = "snaplink"
 version = "2.0.0"
 description = "Open-Source URL Shortener Built with FastAPI"
 readme = "README.md"

@@ -125,7 +125,7 @@ class TestLinkExport:
             return_value=ExportResult(
                 content=b'{"data": []}',
                 mimetype="application/json",
-                filename="spoo-me-export-mylink.json",
+                filename="snaplink-export-mylink.json",
             )
         )
 
@@ -135,7 +135,7 @@ class TestLinkExport:
 
         assert resp.status_code == 200
         assert resp.headers["content-type"].startswith("application/json")
-        assert "spoo-me-export-mylink.json" in resp.headers["content-disposition"]
+        assert "snaplink-export-mylink.json" in resp.headers["content-disposition"]
         url_svc.get_owned.assert_awaited_once_with(ObjectId(self._URL_ID), user.user_id)
         export_svc.export_link.assert_awaited_once()
 

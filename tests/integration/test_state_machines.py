@@ -58,7 +58,7 @@ def make_url_v2_doc(
             "private_stats": True,
             "total_clicks": total_clicks,
             "last_click": None,
-            "domain": "spoo.me",
+            "domain": "snaplink.app",
         }
     )
 
@@ -80,8 +80,8 @@ def make_url_service() -> tuple[UrlService, AsyncMock, AsyncMock, AsyncMock]:
         emoji_repo=emoji_repo,
         blocked_url_repo=blocked_url_repo,
         url_cache=url_cache,
-        blocked_self_domains=["spoo.me"],
-        system_default_domain="spoo.me",
+        blocked_self_domains=["snaplink.app"],
+        system_default_domain="snaplink.app",
         url_policy=_make_gate(blocked_url_repo),
     )
     return service, url_repo, legacy_repo, url_cache
@@ -97,7 +97,7 @@ def _make_gate(blocked_url_repo):
                 blocked_url_repo, regex_timeout=0.2, patterns_ttl_seconds=0
             )
         ],
-        blocked_self_domains=["spoo.me"],
+        blocked_self_domains=["snaplink.app"],
     )
 
 

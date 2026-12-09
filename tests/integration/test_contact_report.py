@@ -360,7 +360,7 @@ def test_report_strips_url_prefix_from_short_code():
         resp = c.post(
             "/report",
             data={
-                "short_code": "https://spoo.me/abc123",
+                "short_code": "https://snaplink.app/abc123",
                 "reason": "spam",
                 "h-captcha-response": "tok",
             },

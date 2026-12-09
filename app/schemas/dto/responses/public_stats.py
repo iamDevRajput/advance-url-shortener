@@ -3,7 +3,7 @@ Response DTOs for the public per-link stats endpoint.
 
 PublicStatsResponse — GET|POST /api/v1/public/stats/{short_code} (200)
 
-The wire contract is frozen by the spoo-landing public stats page
+The wire contract is frozen by the snaplink-frontend public stats page
 (consumed via ``lib/api/public-stats.ts``, mirrored byte-for-byte by its
 mock API). ``stats`` carries the same shape as GET /api/v1/stats — the
 dynamic ``{metric}_by_{dimension}`` metric keys make it a flexible dict.
@@ -47,7 +47,7 @@ class PublicStatsResponse(ResponseBase):
     # "v1" — they carry v1-shaped (lifetime-dimension) analytics.
     generation: Literal["v1", "v2"]
     link: PublicLinkFacts
-    # The owner's plan strips the spoo.me chrome from the public page.
+    # The owner's plan strips the snaplink.app chrome from the public page.
     whitelabel: bool = False
     stats: dict[str, Any] = Field(
         description=(

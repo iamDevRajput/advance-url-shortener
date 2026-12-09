@@ -34,7 +34,7 @@ _USER_ID = str(ObjectId())
 
 def _make_token(
     scopes: list[str] | None = None,
-    app_id: str | None = "spoo-cli",
+    app_id: str | None = "snaplink-cli",
     email_verified: bool = True,
 ) -> str:
     """Real access token; scp/app_id only when provided (session otherwise)."""
@@ -56,7 +56,7 @@ def _make_token(
 
 
 def _make_legacy_app_token(
-    app_id: str = "spoo-cli", email_verified: bool = True
+    app_id: str = "snaplink-cli", email_verified: bool = True
 ) -> str:
     """Legacy-grant app token: app_id present, no scp claim (unrestricted).
 
@@ -185,7 +185,7 @@ class TestInteractiveOnlySurfaces:
         with TestClient(app, raise_server_exceptions=False) as client:
             resp = client.post(
                 "/auth/device/revoke",
-                json={"app_id": "spoo-cli"},
+                json={"app_id": "snaplink-cli"},
                 headers={**_auth(token), "X-Requested-With": "fetch"},
             )
         assert resp.status_code == 403
@@ -208,7 +208,7 @@ class TestKeysManageScope:
     def _keys_service(self) -> AsyncMock:
         svc = AsyncMock()
         key_doc = _make_key_doc()
-        svc.create.return_value = (key_doc, "spoo_rawtoken123")
+        svc.create.return_value = (key_doc, "snap_rawtoken123")
         svc.list_by_user.return_value = [key_doc]
         svc.revoke.return_value = True
         return svc

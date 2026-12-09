@@ -40,7 +40,7 @@ class ZeptoMailProvider:
         self,
         settings: EmailSettings,
         http_client: HttpClient,
-        app_url: str = "https://spoo.me",
+        app_url: str = "https://snaplink.app",
         template_dir: str = _DEFAULT_TEMPLATE_DIR,
     ) -> None:
         self._settings = settings

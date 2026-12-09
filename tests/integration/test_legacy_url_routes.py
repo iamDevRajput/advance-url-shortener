@@ -55,7 +55,7 @@ def _make_gate(blocked_repo):
                 blocked_repo, regex_timeout=0.2, patterns_ttl_seconds=0
             )
         ],
-        blocked_self_domains=["spoo.me"],
+        blocked_self_domains=["snaplink.app"],
     )
 
 
@@ -327,7 +327,7 @@ def test_shorten_url_published_policy_message_reaches_the_wire():
                 feed_repo, feed=SHORTENER_FEED, reason_label="a link shortener"
             )
         ],
-        blocked_self_domains=["spoo.me"],
+        blocked_self_domains=["snaplink.app"],
         public_messages={
             f"feed_{SHORTENER_FEED}": "Links to other URL shorteners are not allowed"
         },
@@ -839,7 +839,7 @@ def test_preview_withholds_a_scheduled_link():
         return_value={
             "_id": ObjectId(),
             "alias": "sched01",
-            "domain": "spoo.me",
+            "domain": "snaplink.app",
             "created_at": datetime.now(timezone.utc),
             "long_url": "https://secret.example/launch",
             "geo_rules": {"IN": "https://secret.example/in"},

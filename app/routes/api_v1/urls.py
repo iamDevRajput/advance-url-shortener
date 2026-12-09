@@ -180,11 +180,11 @@ async def get_url_by_address_v1(
             max_length=253,
             description=(
                 "Domain the short link lives on. Always explicit: pass the "
-                "system domain (e.g. `spoo.me`) for default-namespace links "
+                "system domain (e.g. `snaplink.app`) for default-namespace links "
                 "or an owned custom domain fqdn. Case and `:port` are "
                 "ignored."
             ),
-            examples=["spoo.me", "links.acme.com"],
+            examples=["snaplink.app", "links.acme.com"],
         ),
     ],
     alias: Annotated[
@@ -267,7 +267,7 @@ async def bulk_delete_urls_v1(
     **Rate Limits**: 5/min, 50/day.
 
     **Restrictions**: refuses the system-default domain — protects against
-    accidental nuke of the user's entire spoo.me URL inventory. Caller must
+    accidental nuke of the user's entire snaplink.app URL inventory. Caller must
     own the domain.
     """
     try:

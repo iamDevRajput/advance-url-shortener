@@ -23,7 +23,7 @@ class TestApiKeys:
         key_doc = _make_api_key_doc(user_id=user.user_id)
 
         mock_svc = AsyncMock()
-        mock_svc.create = AsyncMock(return_value=(key_doc, "spoo_rawtoken123"))
+        mock_svc.create = AsyncMock(return_value=(key_doc, "snap_rawtoken123"))
 
         application = _build_test_app(
             {
@@ -39,7 +39,7 @@ class TestApiKeys:
 
         assert resp.status_code == 201
         body = resp.json()
-        assert body["token"] == "spoo_rawtoken123"
+        assert body["token"] == "snap_rawtoken123"
         assert body["token_prefix"] == "AbCdEfGh"
         assert "id" in body
 

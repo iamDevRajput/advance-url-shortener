@@ -393,7 +393,7 @@ def _export_json(data: dict) -> Response:
     return Response(
         content=content.encode(),
         media_type="application/json",
-        headers={"Content-Disposition": 'attachment; filename="spoo-me-export.json"'},
+        headers={"Content-Disposition": 'attachment; filename="snaplink-export.json"'},
     )
 
 
@@ -465,7 +465,7 @@ def _export_csv(data: dict) -> Response:
         content=output.read(),
         media_type="application/zip",
         headers={
-            "Content-Disposition": 'attachment; filename="spoo-me-export-csv.zip"'
+            "Content-Disposition": 'attachment; filename="snaplink-export-csv.zip"'
         },
     )
 
@@ -534,7 +534,7 @@ def _export_xlsx(data: dict) -> Response:
     return Response(
         content=output.read(),
         media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        headers={"Content-Disposition": 'attachment; filename="spoo-me-export.xlsx"'},
+        headers={"Content-Disposition": 'attachment; filename="snaplink-export.xlsx"'},
     )
 
 

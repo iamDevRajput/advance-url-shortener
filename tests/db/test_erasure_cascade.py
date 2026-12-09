@@ -161,25 +161,25 @@ async def test_erase_retains_blocked_links_through_domain_cascade(
     fqdn = "links.erased-user.example"
     await insert_custom_domain(db, user_a, fqdn)
 
-    active_default = await insert_link(db, user_a, "aact1", "spoo.me")
+    active_default = await insert_link(db, user_a, "aact1", "snaplink.app")
     blocked_default = await insert_link(
-        db, user_a, "ablk1", "spoo.me", blocked=True, with_meta_tags=True
+        db, user_a, "ablk1", "snaplink.app", blocked=True, with_meta_tags=True
     )
     active_custom = await insert_link(db, user_a, "aact2", fqdn)
     blocked_custom = await insert_link(db, user_a, "ablk2", fqdn, blocked=True)
     all_link_ids = [active_default, blocked_default, active_custom, blocked_custom]
 
     for url_id, alias, domain in (
-        (active_default, "aact1", "spoo.me"),
-        (blocked_default, "ablk1", "spoo.me"),
+        (active_default, "aact1", "snaplink.app"),
+        (blocked_default, "ablk1", "snaplink.app"),
         (active_custom, "aact2", fqdn),
         (blocked_custom, "ablk2", fqdn),
     ):
         await insert_click(db, url_id, user_a, alias, domain)
     # Pre-claim click: anonymous sentinel owner, tied only by url_id.
-    await insert_click(db, blocked_default, ANONYMOUS_OWNER_ID, "ablk1", "spoo.me")
+    await insert_click(db, blocked_default, ANONYMOUS_OWNER_ID, "ablk1", "snaplink.app")
     # Mop-up path: owner-stamped click on a link deleted before erasure.
-    await insert_click(db, ObjectId(), user_a, "gone123", "spoo.me")
+    await insert_click(db, ObjectId(), user_a, "gone123", "snaplink.app")
 
     # One tag so the cascade's tags step is exercised, not just counted.
     await db["tags"].insert_one(
@@ -277,19 +277,19 @@ async def test_erase_leaves_bystander_documents_byte_identical(
     user_a = await insert_user(db, A_EMAIL)
     user_b = await insert_user(db, B_EMAIL)
 
-    a_active = await insert_link(db, user_a, "axact1", "spoo.me")
-    a_blocked = await insert_link(db, user_a, "axblk1", "spoo.me", blocked=True)
-    await insert_click(db, a_active, user_a, "axact1", "spoo.me")
-    await insert_click(db, a_blocked, user_a, "axblk1", "spoo.me")
+    a_active = await insert_link(db, user_a, "axact1", "snaplink.app")
+    a_blocked = await insert_link(db, user_a, "axblk1", "snaplink.app", blocked=True)
+    await insert_click(db, a_active, user_a, "axact1", "snaplink.app")
+    await insert_click(db, a_blocked, user_a, "axblk1", "snaplink.app")
     await insert_page_layout(db, user_a)
     await insert_verification_token(db, user_a, A_EMAIL)
 
-    b_plain = await insert_link(db, user_b, "bplain1", "spoo.me")
-    b_claimed = await insert_link(db, user_b, "bclaim1", "spoo.me", claimed=True)
-    await insert_click(db, b_plain, user_b, "bplain1", "spoo.me")
-    await insert_click(db, b_claimed, user_b, "bclaim1", "spoo.me")
+    b_plain = await insert_link(db, user_b, "bplain1", "snaplink.app")
+    b_claimed = await insert_link(db, user_b, "bclaim1", "snaplink.app", claimed=True)
+    await insert_click(db, b_plain, user_b, "bplain1", "snaplink.app")
+    await insert_click(db, b_claimed, user_b, "bclaim1", "snaplink.app")
     # Pre-claim click on the claimed link, still owner-stamped anonymous.
-    await insert_click(db, b_claimed, ANONYMOUS_OWNER_ID, "bclaim1", "spoo.me")
+    await insert_click(db, b_claimed, ANONYMOUS_OWNER_ID, "bclaim1", "snaplink.app")
     await insert_page_layout(db, user_b)
     await insert_verification_token(db, user_b, B_EMAIL)
 

@@ -29,7 +29,7 @@ class _StubProvider:
 class TestFormatAndSelfLink:
     @pytest.mark.asyncio
     async def test_invalid_url_rejected_with_precise_message(self):
-        gate = UrlPolicyService([], blocked_self_domains=["spoo.me"])
+        gate = UrlPolicyService([], blocked_self_domains=["snaplink.app"])
         rejection = await gate.check("not a url")
         assert rejection is not None
         assert rejection.code == "invalid_url"
@@ -37,12 +37,12 @@ class TestFormatAndSelfLink:
 
     @pytest.mark.asyncio
     async def test_self_link_rejected(self):
-        gate = UrlPolicyService([], blocked_self_domains=["spoo.me"])
-        assert await gate.check("https://spoo.me/abc") is not None
+        gate = UrlPolicyService([], blocked_self_domains=["snaplink.app"])
+        assert await gate.check("https://snaplink.app/abc") is not None
 
     @pytest.mark.asyncio
     async def test_valid_url_with_no_providers_passes(self):
-        gate = UrlPolicyService([], blocked_self_domains=["spoo.me"])
+        gate = UrlPolicyService([], blocked_self_domains=["snaplink.app"])
         assert await gate.check("https://example.com/x") is None
 
 
@@ -53,7 +53,7 @@ class TestProviderChain:
             ProviderVerdict(tier=VerdictTier.TOXIC, reason="listed by fishfish.gg"),
             name="feed_fishfish",
         )
-        gate = UrlPolicyService([provider], blocked_self_domains=["spoo.me"])
+        gate = UrlPolicyService([provider], blocked_self_domains=["snaplink.app"])
 
         rejection = await gate.check("https://a.evil.com/kit")
 
@@ -69,7 +69,7 @@ class TestProviderChain:
     async def test_abstaining_providers_pass(self):
         gate = UrlPolicyService(
             [_StubProvider(None), _StubProvider(None)],
-            blocked_self_domains=["spoo.me"],
+            blocked_self_domains=["snaplink.app"],
         )
         assert await gate.check("https://example.com/x") is None
 
@@ -81,7 +81,7 @@ class TestProviderChain:
         second = _StubProvider(
             ProviderVerdict(tier=VerdictTier.TOXIC, reason="b"), name="second"
         )
-        gate = UrlPolicyService([first, second], blocked_self_domains=["spoo.me"])
+        gate = UrlPolicyService([first, second], blocked_self_domains=["snaplink.app"])
 
         rejection = await gate.check("https://evil.com/x")
 
@@ -109,7 +109,7 @@ class TestGateWithRealProviders:
                     feed_repo, feed="fishfish", reason_label="fishfish.gg"
                 ),
             ],
-            blocked_self_domains=["spoo.me"],
+            blocked_self_domains=["snaplink.app"],
         )
 
         blocked_by_pattern = await gate.check("https://x.contabo.net/COR/corr.php")
@@ -130,7 +130,7 @@ class TestGateWithRealProviders:
                     pattern_repo, regex_timeout=0.2, patterns_ttl_seconds=0
                 )
             ],
-            blocked_self_domains=["spoo.me"],
+            blocked_self_domains=["snaplink.app"],
         )
         # A broken provider must never take down link creation.
         assert await gate.check("https://example.com/x") is None
@@ -145,7 +145,7 @@ class TestPublicMessageOverride:
         )
         gate = UrlPolicyService(
             [provider],
-            blocked_self_domains=["spoo.me"],
+            blocked_self_domains=["snaplink.app"],
             public_messages={
                 "feed_shorteners": "Links to other URL shorteners are not allowed"
             },
@@ -162,7 +162,7 @@ class TestPublicMessageOverride:
         )
         gate = UrlPolicyService(
             [provider],
-            blocked_self_domains=["spoo.me"],
+            blocked_self_domains=["snaplink.app"],
             public_messages={"feed_shorteners": "friendly"},
         )
         rejection = await gate.check("https://evil.com/x")
@@ -178,7 +178,7 @@ class TestRedirectProbe:
         sink = AsyncMock()
         policy = UrlPolicyService(
             [],
-            blocked_self_domains=["spoo.me"],
+            blocked_self_domains=["snaplink.app"],
             redirect_feed_repo=feed_repo,
             redirect_sink=sink,
         )
@@ -202,7 +202,7 @@ class TestRedirectProbe:
     async def test_missing_deps_degrade_to_a_noop(self):
         from app.services.safety.policy import UrlPolicyService
 
-        policy = UrlPolicyService([], blocked_self_domains=["spoo.me"])
+        policy = UrlPolicyService([], blocked_self_domains=["snaplink.app"])
         await policy.record_create("https://t.co/AbCdEf")
 
 
@@ -241,7 +241,7 @@ class TestShortenerGateOnShippedSeeds:
             SafetySettings(shorteners_enabled=True), repo
         )
         return UrlPolicyService(
-            gate, blocked_self_domains=["spoo.me"], public_messages=messages
+            gate, blocked_self_domains=["snaplink.app"], public_messages=messages
         )
 
     @pytest.mark.asyncio
@@ -303,7 +303,7 @@ class TestShortenerGateOnShippedSeeds:
         sink = AsyncMock()
         policy = UrlPolicyService(
             [],
-            blocked_self_domains=["spoo.me"],
+            blocked_self_domains=["snaplink.app"],
             redirect_feed_repo=_SeededFeedRepo(),
             redirect_sink=sink,
         )

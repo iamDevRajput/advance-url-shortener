@@ -30,7 +30,7 @@ def _v2(alias: str, *, status: UrlStatus) -> UrlV2Doc:
         _id=ObjectId(),
         alias=alias,
         owner_id=ObjectId(),
-        domain="spoo.me",
+        domain="snaplink.app",
         created_at=datetime.now(timezone.utc),
         long_url=_DEST,
         geo_rules=_GEO,

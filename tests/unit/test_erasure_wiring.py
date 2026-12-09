@@ -55,7 +55,7 @@ def _full_r2_env(monkeypatch):
     monkeypatch.setenv("R2_ACCESS_KEY_ID", "key")
     monkeypatch.setenv("R2_SECRET_ACCESS_KEY", "secret")
     monkeypatch.setenv("R2_BUCKET", "og-images")
-    monkeypatch.setenv("R2_PUBLIC_BASE_URL", "https://og.spoo.me")
+    monkeypatch.setenv("R2_PUBLIC_BASE_URL", "https://og.snaplink.app")
 
 
 @pytest.fixture

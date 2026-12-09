@@ -1,7 +1,7 @@
 services:
   db:
     image: "mongo:latest"
-    container_name: spoo_mongo
+    container_name: snaplink_mongo
     restart: always
     ports:
       - "27017:27017"
@@ -20,7 +20,7 @@ services:
 
   redis:
     image: "redis:latest" # reccommended by offical docs
-    container_name: spoo_redis
+    container_name: snaplink_redis
     restart: always
     ports:
       - "6379:6379"
@@ -32,7 +32,7 @@ services:
 
   app:
     build: .
-    container_name: spoo_app
+    container_name: snaplink_app
     command: uv run uvicorn app.main:app --host 0.0.0.0 --port 8000 --no-access-log --reload
     volumes:
       # This mount enables hot reloading for your application code
@@ -57,7 +57,7 @@ services:
   #                     CLICK_EVENTS_QUEUE_REDIS_URI=redis://redis-queue:6379/0
   redis-queue:
     image: "redis:8-alpine"
-    container_name: spoo_redis_queue
+    container_name: snaplink_redis_queue
     profiles: ["click-events"]
     restart: always
     # Queue semantics ≠ cache semantics: noeviction rejects writes instead
@@ -81,7 +81,7 @@ services:
 
   click-worker:
     build: .
-    container_name: spoo_click_worker
+    container_name: snaplink_click_worker
     profiles: ["click-events"]
     command: >
       uv run uvicorn --factory app.workers.click_worker:create_app

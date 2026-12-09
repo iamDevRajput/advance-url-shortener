@@ -225,7 +225,7 @@ class MetaTagsRequest(BaseModel):
         max_length=700_000,
         description=(
             "og:image — an https URL, or a `data:image/png|jpeg|webp;base64,` "
-            "URI which is validated and stored on spoo's CDN. 1200x630 "
+            "URI which is validated and stored on SnapLink's CDN. 1200x630 "
             "recommended; keep it under 300KB or WhatsApp silently drops it; "
             "SVG is rejected (no preview crawler renders it)."
         ),
@@ -338,7 +338,7 @@ class CreateUrlRequest(RequestBase):
         description=(
             "Custom domain fqdn to scope the short link under (e.g. "
             "`links.acme.com`). Requires authentication and ownership of an "
-            "ACTIVE custom domain. Omit for the default spoo.me namespace."
+            "ACTIVE custom domain. Omit for the default snaplink.app namespace."
         ),
         examples=["links.acme.com"],
     )

@@ -7,7 +7,7 @@
 # ///
 """One-shot migration: stamp ``domain`` on every urlsV2 doc missing it.
 
-Standalone — no spoo project context required. Run anywhere uv is installed.
+Standalone — no SnapLink project context required. Run anywhere uv is installed.
 
 Reads ``MONGODB_URI``, ``APP_URL``, and (optional) ``DB_NAME`` from the
 environment. Pass ``--env-file`` to ``uv run`` to load a dotenv file.
@@ -38,7 +38,7 @@ def _system_default_domain(app_url: str) -> str:
     if not parsed.scheme or not parsed.hostname:
         sys.exit(
             f"APP_URL is missing or invalid: {app_url!r}. "
-            "Set APP_URL to your shortener's public URL (e.g. https://spoo.me)."
+            "Set APP_URL to your shortener's public URL (e.g. https://snaplink.app)."
         )
     return parsed.hostname.lower().rstrip(".")
 

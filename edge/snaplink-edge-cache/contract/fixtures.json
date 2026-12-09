@@ -3,7 +3,7 @@
   "entries": [
     {
       "name": "plain redirect",
-      "key": "cache:spoo.me:abc1234",
+      "key": "cache:snaplink.app:abc1234",
       "value": {
         "type": "redirect",
         "url": "https://example.com/dest",
@@ -16,7 +16,7 @@
     },
     {
       "name": "emoji short code",
-      "key": "cache:spoo.me:🚀🚀",
+      "key": "cache:snaplink.app:🚀🚀",
       "value": {
         "type": "redirect",
         "url": "https://example.com/rocket",
@@ -29,7 +29,7 @@
     },
     {
       "name": "skin-tone emoji short code (multi-codepoint grapheme)",
-      "key": "cache:spoo.me:👍🏽👍🏽👍🏽",
+      "key": "cache:snaplink.app:👍🏽👍🏽👍🏽",
       "value": {
         "type": "redirect",
         "url": "https://example.com/thumbs",
@@ -42,7 +42,7 @@
     },
     {
       "name": "query-string destination survives verbatim",
-      "key": "cache:spoo.me:qs1",
+      "key": "cache:snaplink.app:qs1",
       "value": {
         "type": "redirect",
         "url": "https://example.com/p?a=1&b=%20x",
@@ -55,7 +55,7 @@
     },
     {
       "name": "tracked redirect (owner records edge clicks)",
-      "key": "cache:spoo.me:tracked1",
+      "key": "cache:snaplink.app:tracked1",
       "value": {
         "type": "redirect",
         "url": "https://example.com/tracked",
@@ -71,7 +71,7 @@
   "geo_entries": [
     {
       "name": "geo redirect with country overrides",
-      "key": "cache:spoo.me:geo1",
+      "key": "cache:snaplink.app:geo1",
       "value": {
         "type": "geo_redirect",
         "url": "https://example.com/default",
@@ -110,7 +110,7 @@
     },
     {
       "name": "geo redirect grouped countries share a destination",
-      "key": "cache:spoo.me:geo2",
+      "key": "cache:snaplink.app:geo2",
       "value": {
         "type": "geo_redirect",
         "url": "https://example.com/global",
@@ -138,7 +138,7 @@
     },
     {
       "name": "tracked geo redirect",
-      "key": "cache:spoo.me:tracked-geo",
+      "key": "cache:snaplink.app:tracked-geo",
       "value": {
         "type": "geo_redirect",
         "url": "https://example.com/default",
@@ -163,7 +163,7 @@
   "og_entries": [
     {
       "name": "og_only serves preview bots, humans passthrough",
-      "key": "cache:spoo.me:og1",
+      "key": "cache:snaplink.app:og1",
       "value": {
         "type": "og_only",
         "status": 302,
@@ -177,7 +177,7 @@
     },
     {
       "name": "hot og-link: redirect entry with embedded og_html",
-      "key": "cache:spoo.me:og2",
+      "key": "cache:snaplink.app:og2",
       "value": {
         "type": "redirect",
         "url": "https://example.com/dest",
@@ -195,7 +195,7 @@
     },
     {
       "name": "hot geo og-link: geo_redirect entry with embedded og_html",
-      "key": "cache:spoo.me:og3",
+      "key": "cache:snaplink.app:og3",
       "value": {
         "type": "geo_redirect",
         "url": "https://example.com/default",
@@ -218,17 +218,17 @@
   "malformed": [
     {
       "name": "unknown type must passthrough, not error",
-      "key": "cache:spoo.me:future1",
+      "key": "cache:snaplink.app:future1",
       "raw": "{\"type\": \"password_form\", \"body\": \"<html></html>\", \"status\": 401}"
     },
     {
       "name": "invalid json must passthrough, not error",
-      "key": "cache:spoo.me:broken1",
+      "key": "cache:snaplink.app:broken1",
       "raw": "{not json"
     },
     {
       "name": "geo_redirect without rules must passthrough, not error",
-      "key": "cache:spoo.me:georaw1",
+      "key": "cache:snaplink.app:georaw1",
       "raw": "{\"type\": \"geo_redirect\", \"url\": \"https://example.com/safe\", \"status\": 302}"
     }
   ]

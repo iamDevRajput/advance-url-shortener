@@ -1,6 +1,6 @@
 # k6 Performance Tests
 
-Performance test suite for spoo.me URL shortener using [k6](https://k6.io/).
+Performance test suite for snaplink.app URL shortener using [k6](https://k6.io/).
 
 ## Prerequisites
 
@@ -27,7 +27,7 @@ k6 run tests/k6/scenarios/redirect-smoke.js
 k6 run tests/k6/scenarios/redirect-load.js
 
 # Against a remote server
-K6_BASE_URL=https://staging.spoo.me k6 run tests/k6/scenarios/redirect-smoke.js
+K6_BASE_URL=https://staging.snaplink.app k6 run tests/k6/scenarios/redirect-smoke.js
 ```
 
 ## Scenarios

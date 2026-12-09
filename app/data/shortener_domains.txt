@@ -78,7 +78,7 @@ grabb.site
 urlto.me
 clyk.fun
 
-# cloak redirectors observed wrapping abuse on spoo.me
+# cloak redirectors observed wrapping abuse on snaplink.app
 l24.im
 mub.me
 n9.cl

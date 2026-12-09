@@ -85,12 +85,12 @@ class TestCloudflareClient:
         await client.create_custom_hostname(
             "links.acme.com",
             dcv_method="txt",
-            custom_origin_server="customers.spoo.me",
+            custom_origin_server="customers.snaplink.local",
         )
 
         request.assert_awaited_once()
         body = request.await_args.kwargs["json"]
-        assert body["custom_origin_server"] == "customers.spoo.me"
+        assert body["custom_origin_server"] == "customers.snaplink.local"
 
     async def test_get_custom_hostname_returns_parsed_result(self):
         http, _ = _http_client_with_response(

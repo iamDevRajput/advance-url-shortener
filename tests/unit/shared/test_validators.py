@@ -19,20 +19,20 @@ from app.shared.validators import (
     [
         ("https://example.com", True),
         ("https://example.com/foo/bar?q=1", True),
-        ("https://spoo.me/abc", False),
-        ("https://SPOO.ME/abc", False),  # case-insensitive block
-        ("https://www.spoo.me/abc", False),  # subdomain of a blocked host
+        ("https://snaplink.app/abc", False),
+        ("https://SNAPLINK.APP/abc", False),  # case-insensitive block
+        ("https://www.snaplink.app/abc", False),  # subdomain of a blocked host
         ("not-a-url", False),
         ("http://192.168.1.1/path", False),  # IPv4 skipped by validator
         ("https://[::1", False),  # urlparse raises on this, must not escape
-        # Mentioning spoo.me in a foreign URL's path, query or fragment is not a loop.
-        ("https://eu.posthog.com/project/1?filter=spoo.me", True),
-        ("https://example.com/spoo.me/guide", True),
-        ("https://example.com/#spoo.me", True),
-        ("https://notspoo.me/abc", True),  # suffix must be a label boundary
+        # Mentioning snaplink.app in a foreign URL's path, query or fragment is not a loop.
+        ("https://eu.posthog.com/project/1?filter=snaplink.app", True),
+        ("https://example.com/snaplink.app/guide", True),
+        ("https://example.com/#snaplink.app", True),
+        ("https://notsnaplink.app/abc", True),  # suffix must be a label boundary
         # userinfo can't smuggle either direction — hostname wins.
-        ("https://spoo.me@example.com/", True),
-        ("https://example.com@spoo.me/", False),
+        ("https://snaplink.app@example.com/", True),
+        ("https://example.com@snaplink.app/", False),
     ],
     ids=[
         "valid",
@@ -59,8 +59,8 @@ def test_validate_url_custom_blocked_domain():
     assert validate_url("https://evil.com", blocked_self_domains=("evil.com",)) is False
 
 
-def test_validate_url_empty_blocked_list_allows_spoo():
-    assert validate_url("https://spoo.me/x", blocked_self_domains=()) is True
+def test_validate_url_empty_blocked_list_allows_snaplink():
+    assert validate_url("https://snaplink.app/x", blocked_self_domains=()) is True
 
 
 def test_validate_url_malformed_bracket_host_is_invalid_not_an_error():
@@ -87,9 +87,9 @@ def test_validate_url_rejects_non_http_schemes(url):
 def test_validate_url_blocks_self_link_across_schemes():
     # Bare hostname catches both http:// and https:// variants — guards
     # against the wiring bug where the full app_url only matched one scheme.
-    assert validate_url("http://spoo.me/abc") is False
-    assert validate_url("https://spoo.me/abc") is False
-    assert validate_url("https://docs.spoo.me/x") is False
+    assert validate_url("http://snaplink.app/abc") is False
+    assert validate_url("https://snaplink.app/abc") is False
+    assert validate_url("https://docs.snaplink.app/x") is False
 
 
 # ---------------------------------------------------------------------------

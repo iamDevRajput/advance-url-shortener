@@ -1,6 +1,6 @@
 """GET /api/v1/qr/{alias} — branded QR image for a short link.
 
-Proxies the internal qr service (qr.spoo.me's renderer on the shared
+Proxies the internal qr service (qr.snaplink.local's renderer on the shared
 compose network) so the public URL lives on the app domain and rides the
 app's rate limits. The encoded content carries ?qr=1, the scan-tracking
 contract the redirect records as trigger=qr. `/{alias}.qr` in the

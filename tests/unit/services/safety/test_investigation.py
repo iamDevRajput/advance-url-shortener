@@ -143,7 +143,7 @@ class TestAuthorityMapper:
 
 def _event(trigger="report", screening=True, **ctx) -> SafetyAnalyzeEvent:
     """Default carries a screening finding so corroboration can be computed."""
-    context = {"reasons": ["phishing"], "reported_codes": ["spoo.me/abc"], **ctx}
+    context = {"reasons": ["phishing"], "reported_codes": ["snaplink.app/abc"], **ctx}
     if screening:
         context["screening"] = "blocked_pattern: destination matches a pattern"
     return SafetyAnalyzeEvent(
@@ -276,10 +276,10 @@ class TestInvestigatorFlow:
         inv, _, enforcer, _ = _investigator(
             _verdict(Classification.COMPROMISED_LEGIT, scope=Scope.LINKS)
         )
-        await inv.investigate(_event(reported_codes=["spoo.me/abc", "custom.com/xyz"]))
+        await inv.investigate(_event(reported_codes=["snaplink.app/abc", "custom.com/xyz"]))
         enforcer.block_host.assert_not_awaited()
         pairs = enforcer.block_aliases.await_args.args[0]
-        assert ("abc", "spoo.me") in pairs and ("xyz", "custom.com") in pairs
+        assert ("abc", "snaplink.app") in pairs and ("xyz", "custom.com") in pairs
 
     @pytest.mark.asyncio
     async def test_model_failure_degrades_to_uncertain_and_review(self):
@@ -571,7 +571,7 @@ class TestLinksScopeEnforcesWithoutAReport:
         await inv.investigate(_event(trigger="report", screening=False))
 
         enforcer.block_aliases.assert_awaited_once()
-        assert enforcer.block_aliases.await_args.args[0] == [("abc", "spoo.me")]
+        assert enforcer.block_aliases.await_args.args[0] == [("abc", "snaplink.app")]
         enforcer.block_matching.assert_not_awaited()
 
 

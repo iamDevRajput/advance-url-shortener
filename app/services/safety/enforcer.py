@@ -61,7 +61,7 @@ class SafetyEnforcer:
         *,
         events: DomainEventSink | None = None,
         edge_kv: CloudflareKVClient | None = None,
-        system_default_domain: str = "spoo.me",
+        system_default_domain: str = "snaplink.app",
     ) -> None:
         self._url_repo = url_repo
         self._legacy_repo = legacy_repo

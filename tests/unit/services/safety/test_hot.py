@@ -23,7 +23,7 @@ def _screen(*, v2_doc=None, legacy_doc=None, verdict=None):
     verdict_repo.find_by_host = AsyncMock(return_value=verdict)
     sink = AsyncMock()
     screen = HotLinkScreen(
-        url_repo, legacy_repo, verdict_repo, sink, system_default_domain="spoo.me"
+        url_repo, legacy_repo, verdict_repo, sink, system_default_domain="snaplink.app"
     )
     return screen, url_repo, sink
 
@@ -37,7 +37,7 @@ class TestHotLinkScreen:
         await screen.on_hot(_hot())
 
         # "default" from the click event maps to the system domain.
-        url_repo.find_by_alias.assert_awaited_once_with("abc1234", "spoo.me")
+        url_repo.find_by_alias.assert_awaited_once_with("abc1234", "snaplink.app")
         event = sink.emit.await_args.args[0]
         assert event.trigger == "hot"
         assert event.host == "fresh-scam.com"

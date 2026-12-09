@@ -75,10 +75,10 @@ class TestApiKeyCreatedResponse:
             created_at=1704067200,
             revoked=False,
             token_prefix="AbCdEfGh",
-            token="spoo_AbCdEfGhIjKlMnOpQrStUvWxYz",
+            token="snap_AbCdEfGhIjKlMnOpQrStUvWxYz",
         )
         d = r.model_dump()
-        assert d["token"] == "spoo_AbCdEfGhIjKlMnOpQrStUvWxYz"
+        assert d["token"] == "snap_AbCdEfGhIjKlMnOpQrStUvWxYz"
         assert d["token_prefix"] == "AbCdEfGh"
 
     def test_expires_at_null(self):
@@ -89,6 +89,6 @@ class TestApiKeyCreatedResponse:
             created_at=1704067200,
             revoked=False,
             token_prefix="AbCdEfGh",
-            token="spoo_abc",
+            token="snap_abc",
         )
         assert r.expires_at is None

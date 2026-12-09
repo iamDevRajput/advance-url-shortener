@@ -177,7 +177,7 @@ class CfSaasBackend(HostnameRegistrar, DomainVerifier, EdgeProvisioner):
                 "type": "CNAME",
                 "name": fqdn,
                 "value": self._cname_target,
-                "purpose": "routes traffic to spoo.me",
+                "purpose": "routes traffic to snaplink.app",
             }
         ]
         if dcv_method == "cf_delegated_dcv" and self._dcv_delegation_target:

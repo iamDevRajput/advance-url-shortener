@@ -75,7 +75,7 @@ def _storage(configured=True) -> MagicMock:
     s = MagicMock()
     s.is_configured = configured
     s.put_object = AsyncMock(
-        return_value="https://og.spoo.me/profile-pictures/x/abc.png"
+        return_value="https://og.snaplink.app/profile-pictures/x/abc.png"
     )
     return s
 
@@ -239,7 +239,7 @@ async def test_upload_picture_stores_r2_url_with_upload_source():
     assert key.startswith("profile-pictures/")
     assert key.endswith(".png")
     pfp = repo.update.call_args[0][1]["$set"]["pfp"]
-    assert pfp["url"] == "https://og.spoo.me/profile-pictures/x/abc.png"
+    assert pfp["url"] == "https://og.snaplink.app/profile-pictures/x/abc.png"
     assert pfp["source"] == "upload"
 
 

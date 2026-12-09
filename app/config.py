@@ -89,8 +89,8 @@ class RedisSettings(BaseSettings):
 class JWTSettings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
-    jwt_issuer: str = "spoo.me"
-    jwt_audience: str = "spoo.me.api"
+    jwt_issuer: str = "snaplink"
+    jwt_audience: str = "snaplink.api"
     access_token_ttl_seconds: int = 900
     refresh_token_ttl_seconds: int = 2592000
     cookie_secure: bool = True
@@ -248,9 +248,8 @@ class CustomDomainSettings(BaseSettings):
     cf_zone_id: str | None = None
     cf_api_token: str | None = None
     # CNAME target customers point their hostnames at. Proxied (orange-cloud)
-    # in the spoo.me zone; CF SaaS dispatches matched traffic to the zone
-    # fallback_origin (proxy-fallback.spoo.me) which lands on Caddy :443.
-    cf_cname_target: str = "customers.spoo.me"
+    # Cloudflare for SaaS CNAME target for custom domains.
+    cf_cname_target: str = "customers.snaplink.local"
     # Per-zone delegation hostname for Delegated DCV (optional path; HTTP DCV
     # is the default). When set, customers using cf_delegated_dcv add
     # `_acme-challenge.<fqdn> CNAME <fqdn>.<this value>` so CF auto-renews
@@ -423,7 +422,7 @@ class R2StorageSettings(BaseSettings):
     access_key_id: str | None = None
     secret_access_key: str | None = None
     bucket: str | None = None
-    # The bucket's public/custom domain, e.g. https://og.spoo.me or the
+    # The bucket's public/custom domain, e.g. https://og.snaplink.app or the
     # r2.dev URL — becomes the stored og:image URL prefix.
     public_base_url: str | None = None
     # Local-dev S3 emulator override (MinIO etc.); unset in deployments.
@@ -814,7 +813,7 @@ class AppSettings(BaseSettings):
         if not parsed.scheme or not parsed.hostname:
             raise ValueError(
                 f"APP_URL is missing or invalid: {self.app_url!r}. "
-                "Set APP_URL to your shortener's public URL (e.g. https://spoo.me)."
+                "Set APP_URL to your shortener's public URL (e.g. https://snaplink.app)."
             )
         return parsed.hostname.lower().rstrip(".")
 

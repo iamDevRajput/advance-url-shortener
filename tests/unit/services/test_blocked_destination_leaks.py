@@ -36,7 +36,7 @@ class TestPublicResolverStatus:
         return ResolvedPublicLink(
             schema=SchemaVersion.V1,
             alias="abc123",
-            short_url="https://spoo.me/abc123",
+            short_url="https://snaplink.app/abc123",
             v2_doc=None,
             raw_v1={"_id": "abc123", "url": "https://evil.example/kit", **raw},
         )
@@ -72,7 +72,7 @@ class TestScheduledWithheld:
             {
                 "_id": ObjectId(),
                 "alias": "sched01",
-                "domain": "spoo.me",
+                "domain": "snaplink.app",
                 "created_at": datetime.now(timezone.utc),
                 "long_url": "https://secret.example/launch",
                 "starts_at": datetime.now(timezone.utc) + timedelta(days=1),
@@ -86,7 +86,7 @@ class TestScheduledWithheld:
         link = ResolvedPublicLink(
             schema=SchemaVersion.V2,
             alias="sched01",
-            short_url="https://spoo.me/sched01",
+            short_url="https://snaplink.app/sched01",
             v2_doc=self._doc(),
         )
         assert link.effective_status() == "scheduled"
@@ -98,7 +98,7 @@ class TestScheduledWithheld:
         link = ResolvedPublicLink(
             schema=SchemaVersion.V2,
             alias="sched01",
-            short_url="https://spoo.me/sched01",
+            short_url="https://snaplink.app/sched01",
             v2_doc=self._doc(),
         )
         body = svc._v2_preview(link)

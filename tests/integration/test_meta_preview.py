@@ -72,7 +72,7 @@ def test_preview_bot_gets_og_page():
     assert 'property="og:title" content="My Title"' in resp.text
     assert 'property="og:description" content="My description"' in resp.text
     assert 'property="og:image" content="https://cdn.example.com/og.png"' in resp.text
-    assert 'property="og:url" content="https://spoo.me/abc1234"' in resp.text
+    assert 'property="og:url" content="https://snaplink.app/abc1234"' in resp.text
     assert 'name="twitter:title" content="My Title"' in resp.text
     assert 'name="twitter:card" content="summary_large_image"' in resp.text
     assert 'name="theme-color" content="#FF5733"' in resp.text

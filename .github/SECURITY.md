@@ -6,7 +6,7 @@ Security fixes are applied to the latest version.
 
 ## Reporting a Vulnerability
 
-If you discover a security vulnerability, please report it to us by emailing [security@spoo.me](mailto:security@spoo.me). We will respond as quickly as possible to address the issue.
+If you discover a security vulnerability, please report it responsibly via our [GitHub repository](https://github.com/iamDevRajput/advance-url-shortener) or contact form (`/contact`). We will respond as quickly as possible to address the issue.
 
 Please include the following details in your report:
 - A description of the vulnerability and its impact.
@@ -15,7 +15,7 @@ Please include the following details in your report:
 
 ## Security Updates
 
-We will notify users about security updates through our [GitHub repository](https://github.com/spoo-me/spoo) and our [Discord server](https://spoo.me/discord). Please ensure you are subscribed to notifications to stay informed about important updates.
+We will notify users about security updates through our [GitHub repository](https://github.com/iamDevRajput/advance-url-shortener). Please ensure you are subscribed to notifications to stay informed about important updates.
 
 ## Security Best Practices
 
@@ -28,4 +28,4 @@ To ensure the security of your deployment, we recommend the following best pract
 
 ## Contact
 
-If you have any questions or need further assistance, please contact us at [security@spoo.me](mailto:security@spoo.me).
+If you have any questions or need further assistance, reach out via `/contact` or open a private security advisory on GitHub.

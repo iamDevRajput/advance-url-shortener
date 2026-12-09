@@ -230,7 +230,7 @@ def _identity_key(request: Request) -> str:
 
     if auth_header.lower().startswith("bearer "):
         token = auth_header.split(" ", 1)[1].strip()
-        if token.startswith("spoo_"):
+        if token.startswith("snap_"):
             token_hash = hashlib.sha256(token.encode()).hexdigest()[:16]
             return f"apikey:{token_hash}"
         token_hash = hashlib.sha256(token.encode()).hexdigest()[:16]

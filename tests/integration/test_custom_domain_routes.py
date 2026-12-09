@@ -57,7 +57,7 @@ def _doc(**overrides) -> CustomDomainDoc:
         "verification_token": "tok",
         "created_at": datetime(2025, 1, 1, tzinfo=timezone.utc),
         "dns_instructions": [
-            {"type": "CNAME", "name": "links.acme.com", "value": "spoo.me"}
+            {"type": "CNAME", "name": "links.acme.com", "value": "snaplink.app"}
         ],
         "setup_notes": [],
     }

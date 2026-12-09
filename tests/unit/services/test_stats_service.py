@@ -694,7 +694,7 @@ def make_url_doc(alias="mylink"):
             "_id": ObjectId("e" * 24),
             "alias": alias,
             "owner_id": ObjectId(OWNER_ID),
-            "domain": "spoo.me",
+            "domain": "snaplink.app",
             "created_at": NOW,
             "long_url": "https://example.com/long",
             "status": "ACTIVE",

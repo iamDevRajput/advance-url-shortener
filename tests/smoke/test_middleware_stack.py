@@ -129,7 +129,7 @@ def _oauth_state_cookie_attrs(*, production: bool) -> set[str]:
 def test_oauth_state_cookie_is_secure_in_production() -> None:
     """The state cookie must carry Secure on an HTTPS-only origin.
 
-    Without it the cookie travels on plain-http requests to spoo.me and is
+    Without it the cookie travels on plain-http requests to snaplink.app and is
     eligible for the eviction rules browsers apply to insecure cookies across
     the redirect out to the provider and back, which loses the flow's state.
     """

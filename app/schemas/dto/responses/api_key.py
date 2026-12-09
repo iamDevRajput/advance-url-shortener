@@ -50,7 +50,7 @@ class ApiKeyResponse(ResponseBase):
     token_prefix: str | None = Field(
         default=None,
         description="First characters of the token for identification",
-        examples=["spoo_abc1"],
+        examples=["snap_abc1"],
     )
     last_used_at: int | None = Field(
         default=None,
@@ -71,7 +71,7 @@ class ApiKeyCreatedResponse(ApiKeyResponse):
 
     token: str = Field(
         description="Full API key token (only returned once at creation time)",
-        examples=["spoo_abc123def456ghi789"],
+        examples=["snap_abc123def456ghi789"],
     )
 
 

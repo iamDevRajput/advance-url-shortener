@@ -1,11 +1,11 @@
-# spoo-edge-cache
+# snaplink-edge-cache
 
 Pure-reader Cloudflare Worker: serves hot short-URL redirects straight
 from KV at the PoP. Origin decides *what* gets cached (promotion via the
 hotness consumer — `app/services/edge_cache/`); this
 Worker only reads. Miss, excluded path, unknown entry type, or any
 internal error → passthrough to origin, byte-identical to having no
-Worker at all. Design doc: `thoughts/cf-edge-cache-v2.md` (spoo-latest).
+Worker at all. Design doc: `thoughts/cf-edge-cache-v2.md`.
 
 **This component is CF-deployment-only.** Self-hosters without
 Cloudflare never deploy it and need nothing from this directory. With
@@ -31,7 +31,7 @@ npm install            # toolchain (contained in this directory)
 npm test               # vitest in real workerd, KV simulated
 npm run check          # wrangler types --check + tsc + vitest
 npm run dev            # local worker on :8787 (local KV simulation)
-npm run deploy:beta    # → beta.spoo.me/*
+npm run deploy:beta    # → beta.snaplink.app/*
 npm run deploy:production
 ```
 
@@ -50,13 +50,13 @@ One-time setup per environment:
 
 ```bash
 # Production
-npx wrangler queues create spoo-edge-clicks-dlq
-npx wrangler queues create spoo-edge-clicks
+npx wrangler queues create snaplink-edge-clicks-dlq
+npx wrangler queues create snaplink-edge-clicks
 npx wrangler secret put EDGE_CLICKS_SECRET --env production
 
 # Beta
-npx wrangler queues create spoo-edge-clicks-beta-dlq
-npx wrangler queues create spoo-edge-clicks-beta
+npx wrangler queues create snaplink-edge-clicks-beta-dlq
+npx wrangler queues create snaplink-edge-clicks-beta
 npx wrangler secret put EDGE_CLICKS_SECRET --env beta
 ```
 
@@ -77,8 +77,8 @@ The real promotion action can write into wrangler dev's local KV via the
 Explorer API (`EDGE_CACHE_API_BASE` override). Hot URLs then promote
 automatically during local load tests — see `deploy/docker-compose.edge-dev.yml`
 at the repo root for the three-step setup. Requires
-`127.0.0.1 spoo.local` in `/etc/hosts` (the local system domain) so the
-Worker computes the same `cache:spoo.local:{code}` keys the promotion
+`127.0.0.1 snaplink.local` in `/etc/hosts` (the local system domain) so the
+Worker computes the same `cache:snaplink.local:{code}` keys the promotion
 action writes.
 
 ## Local dev loop (manual seeding, zero cloud)
@@ -92,10 +92,10 @@ docker compose up -d
 #    and breaks the CI types check)
 npm run dev
 npx wrangler kv key put --binding EDGE_CACHE --local \
-  "cache:spoo.me:abc1234" \
+  "cache:snaplink.app:abc1234" \
   '{"type":"redirect","url":"https://example.com","status":302}'
 
-curl -sI 'http://localhost:8787/abc1234' | grep -iE 'location|x-spoo-edge'
+curl -sI 'http://localhost:8787/abc1234' | grep -iE 'location|x-snaplink-edge'
 ```
 
 While `wrangler dev` runs, local resources are also inspectable over
@@ -130,6 +130,6 @@ EDGE_CACHE_KV_NAMESPACE_ID=...   # from wrangler.jsonc after first deploy
 - Logs: `wrangler tail --env production` (structured JSON; sampled at
   5% in production via `observability.head_sampling_rate`)
 - Manual promote/demote (emergency + abuse takedown):
-  `wrangler kv key delete --env production --binding EDGE_CACHE "cache:spoo.me:<code>"`
+  `wrangler kv key delete --env production --binding EDGE_CACHE "cache:snaplink.app:<code>"`
 - Rollback: `wrangler rollback` (previous version) or `wrangler delete`
   (removes worker + routes; zone reverts to no-Worker behavior)

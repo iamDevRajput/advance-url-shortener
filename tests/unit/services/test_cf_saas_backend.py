@@ -19,7 +19,7 @@ def _backend(
     return CfSaasBackend(
         cf_client=cf_client or MagicMock(),
         custom_domain_repo=repo or MagicMock(),
-        cname_target="customers.spoo.me",
+        cname_target="customers.snaplink.local",
         dcv_delegation_target="abc.dcv.cloudflare.com",
     )
 
@@ -48,7 +48,7 @@ class TestRegister:
         assert len(result.instructions) == 2
         cname, delegation = result.instructions
         assert cname["name"] == "links.acme.com"
-        assert cname["value"] == "customers.spoo.me"
+        assert cname["value"] == "customers.snaplink.local"
         assert delegation["name"] == "_acme-challenge.links.acme.com"
         assert delegation["value"] == "links.acme.com.abc.dcv.cloudflare.com"
         # CF API was called with the delegated DCV method; no custom_origin_server
@@ -73,12 +73,12 @@ class TestRegister:
         backend = CfSaasBackend(
             cf_client=cf_client,
             custom_domain_repo=MagicMock(),
-            cname_target=".customers.spoo.me.",
+            cname_target=".customers.snaplink.local.",
             dcv_delegation_target=".abc.dcv.cloudflare.com.",
         )
         result = await backend.register("links.acme.com", dcv_method="cf_delegated_dcv")
         cname, delegation = result.instructions
-        assert cname["value"] == "customers.spoo.me"
+        assert cname["value"] == "customers.snaplink.local"
         assert delegation["value"] == "links.acme.com.abc.dcv.cloudflare.com"
 
     async def test_register_http_dcv_returns_one_record(self):

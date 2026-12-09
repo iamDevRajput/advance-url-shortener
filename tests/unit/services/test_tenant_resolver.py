@@ -30,27 +30,27 @@ class TestCachedMongoTenantResolver:
     async def test_system_host_short_circuits_no_redis_no_repo(self):
         repo = AsyncMock()
         redis = AsyncMock()
-        r = CachedMongoTenantResolver(repo, redis, system_default_domain="spoo.me")
+        r = CachedMongoTenantResolver(repo, redis, system_default_domain="snaplink.app")
 
-        info = await r.resolve("spoo.me")
+        info = await r.resolve("snaplink.app")
         assert info is not None
         assert info.is_system_default is True
-        assert info.fqdn == "spoo.me"
+        assert info.fqdn == "snaplink.app"
         # Hot path: no Redis, no Mongo.
         redis.get.assert_not_called()
         repo.find_active_by_fqdn.assert_not_called()
 
     @pytest.mark.asyncio
     async def test_www_alias_short_circuits_to_system_default(self):
-        # Caddy serves both spoo.me and www.spoo.me explicitly; both must
+        # Caddy serves both snaplink.app and www.snaplink.app explicitly; both must
         # resolve as the system-default tenant.
         repo = AsyncMock()
         redis = AsyncMock()
-        r = CachedMongoTenantResolver(repo, redis, system_default_domain="spoo.me")
-        info = await r.resolve("www.spoo.me")
+        r = CachedMongoTenantResolver(repo, redis, system_default_domain="snaplink.app")
+        info = await r.resolve("www.snaplink.app")
         assert info is not None
         assert info.is_system_default is True
-        assert info.fqdn == "spoo.me"
+        assert info.fqdn == "snaplink.app"
         redis.get.assert_not_called()
         repo.find_active_by_fqdn.assert_not_called()
 
@@ -58,8 +58,8 @@ class TestCachedMongoTenantResolver:
     async def test_strips_port_from_host_header(self):
         repo = AsyncMock()
         redis = None
-        r = CachedMongoTenantResolver(repo, redis, system_default_domain="spoo.me")
-        info = await r.resolve("spoo.me:8000")
+        r = CachedMongoTenantResolver(repo, redis, system_default_domain="snaplink.app")
+        info = await r.resolve("snaplink.app:8000")
         assert info is not None
         assert info.is_system_default is True
 
@@ -69,7 +69,7 @@ class TestCachedMongoTenantResolver:
         repo.find_active_by_fqdn = AsyncMock(return_value=None)
         redis = AsyncMock()
         redis.get = AsyncMock(return_value=None)
-        r = CachedMongoTenantResolver(repo, redis, system_default_domain="spoo.me")
+        r = CachedMongoTenantResolver(repo, redis, system_default_domain="snaplink.app")
 
         info = await r.resolve("links.example.com")
         assert info is None
@@ -93,7 +93,7 @@ class TestCachedMongoTenantResolver:
         )
         redis = AsyncMock()
         redis.get = AsyncMock(return_value=payload)
-        r = CachedMongoTenantResolver(repo, redis, system_default_domain="spoo.me")
+        r = CachedMongoTenantResolver(repo, redis, system_default_domain="snaplink.app")
 
         info = await r.resolve("links.acme.com")
         assert info is not None
@@ -107,7 +107,7 @@ class TestCachedMongoTenantResolver:
         repo.find_active_by_fqdn = AsyncMock(return_value=d)
         redis = AsyncMock()
         redis.get = AsyncMock(return_value=None)
-        r = CachedMongoTenantResolver(repo, redis, system_default_domain="spoo.me")
+        r = CachedMongoTenantResolver(repo, redis, system_default_domain="snaplink.app")
 
         info = await r.resolve("links.acme.com")
         assert info is not None
@@ -125,7 +125,7 @@ class TestCachedMongoTenantResolver:
         repo = AsyncMock()
         repo.find_active_by_fqdn = AsyncMock(return_value=d)
         r = CachedMongoTenantResolver(
-            repo, redis_client=None, system_default_domain="spoo.me"
+            repo, redis_client=None, system_default_domain="snaplink.app"
         )
 
         info = await r.resolve("links.acme.com")
@@ -139,7 +139,7 @@ class TestCachedMongoTenantResolver:
         repo.find_active_by_fqdn = AsyncMock(return_value=d)
         redis = AsyncMock()
         redis.get = AsyncMock(return_value="not-json")
-        r = CachedMongoTenantResolver(repo, redis, system_default_domain="spoo.me")
+        r = CachedMongoTenantResolver(repo, redis, system_default_domain="snaplink.app")
 
         info = await r.resolve("links.acme.com")
         assert info is not None
@@ -157,7 +157,7 @@ class TestCachedMongoTenantResolver:
         # Cold flow: cache_get → None, tomb check → None (allow write).
         # Hot flow: cache_get → "__none__" (negative-hit, no further reads).
         redis.get = AsyncMock(side_effect=[None, None, "__none__"])
-        r = CachedMongoTenantResolver(repo, redis, system_default_domain="spoo.me")
+        r = CachedMongoTenantResolver(repo, redis, system_default_domain="snaplink.app")
 
         # Cold call: miss → Mongo lookup → negative-cache write
         assert await r.resolve("nonexistent.example.com") is None
@@ -174,7 +174,7 @@ class TestCachedMongoTenantResolver:
         repo = AsyncMock()
         redis = AsyncMock()
         redis.get = AsyncMock(return_value=b"__none__")
-        r = CachedMongoTenantResolver(repo, redis, system_default_domain="spoo.me")
+        r = CachedMongoTenantResolver(repo, redis, system_default_domain="snaplink.app")
 
         assert await r.resolve("nonexistent.example.com") is None
         repo.find_active_by_fqdn.assert_not_called()
@@ -188,7 +188,7 @@ class TestCachedMongoTenantResolver:
         pipe = MagicMock()
         pipe.execute = AsyncMock()
         redis.pipeline = MagicMock(return_value=pipe)
-        r = CachedMongoTenantResolver(repo, redis, system_default_domain="spoo.me")
+        r = CachedMongoTenantResolver(repo, redis, system_default_domain="snaplink.app")
 
         await r.invalidate("links.acme.com")
         pipe.delete.assert_called_once_with("tenant:links.acme.com")
@@ -205,9 +205,9 @@ class TestCachedMongoTenantResolver:
         # waste a Redis round-trip on them.
         repo = AsyncMock()
         redis = AsyncMock()
-        r = CachedMongoTenantResolver(repo, redis, system_default_domain="spoo.me")
+        r = CachedMongoTenantResolver(repo, redis, system_default_domain="snaplink.app")
 
-        await r.invalidate("spoo.me")
+        await r.invalidate("snaplink.app")
         # Assert against pipeline() — that's what invalidate() actually
         # opens. Asserting delete() is vacuously true (delete is only
         # called via the pipeline) and would silently pass a regression
@@ -218,7 +218,7 @@ class TestCachedMongoTenantResolver:
     async def test_invalidate_tolerates_redis_none(self):
         repo = AsyncMock()
         r = CachedMongoTenantResolver(
-            repo, redis_client=None, system_default_domain="spoo.me"
+            repo, redis_client=None, system_default_domain="snaplink.app"
         )
         # Must not raise.
         await r.invalidate("links.acme.com")
@@ -234,7 +234,7 @@ class TestCachedMongoTenantResolver:
         redis = AsyncMock()
         # Cache miss on initial read, then tombstone present at write time.
         redis.get = AsyncMock(side_effect=[None, "1"])
-        r = CachedMongoTenantResolver(repo, redis, system_default_domain="spoo.me")
+        r = CachedMongoTenantResolver(repo, redis, system_default_domain="snaplink.app")
 
         info = await r.resolve("links.acme.com")
         # The current request still gets the answer it computed
@@ -251,7 +251,7 @@ class TestCachedMongoTenantResolver:
         repo.find_active_by_fqdn = AsyncMock(return_value=None)
         redis = AsyncMock()
         redis.get = AsyncMock(side_effect=[None, "1"])
-        r = CachedMongoTenantResolver(repo, redis, system_default_domain="spoo.me")
+        r = CachedMongoTenantResolver(repo, redis, system_default_domain="snaplink.app")
 
         result = await r.resolve("nonexistent.example.com")
         assert result is None
@@ -267,7 +267,7 @@ class TestCachedMongoTenantResolver:
         redis = AsyncMock()
         # Cache miss + no tombstone → write should fire.
         redis.get = AsyncMock(side_effect=[None, None])
-        r = CachedMongoTenantResolver(repo, redis, system_default_domain="spoo.me")
+        r = CachedMongoTenantResolver(repo, redis, system_default_domain="snaplink.app")
 
         await r.resolve("links.acme.com")
         redis.setex.assert_awaited_once()
@@ -277,10 +277,10 @@ class TestNormaliseHost:
     @pytest.mark.parametrize(
         "host, expected",
         [
-            ("spoo.me", "spoo.me"),
-            ("spoo.me:8000", "spoo.me"),
-            ("SPOO.ME", "spoo.me"),
-            ("spoo.me.", "spoo.me"),
+            ("snaplink.app", "snaplink.app"),
+            ("snaplink.app:8000", "snaplink.app"),
+            ("SNAPLINK.APP", "snaplink.app"),
+            ("snaplink.app.", "snaplink.app"),
             ("[::1]", "::1"),
             ("[::1]:8000", "::1"),
             ("[2001:db8::1]:443", "2001:db8::1"),

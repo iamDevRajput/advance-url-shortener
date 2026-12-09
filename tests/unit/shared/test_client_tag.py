@@ -1,4 +1,4 @@
-"""Unit tests for shared/client_tag.py — X-Spoo-Client parsing."""
+"""Unit tests for shared/client_tag.py — X-SnapLink-Client parsing."""
 
 from __future__ import annotations
 

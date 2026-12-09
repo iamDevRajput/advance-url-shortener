@@ -9,7 +9,7 @@
 # ///
 """Migration: stamp parsed `dest` parts on every url doc missing them.
 
-Covers urlsV2 (long_url), urls (url) and emojis (url). Standalone: no spoo
+Covers urlsV2 (long_url), urls (url) and emojis (url). Standalone: no app
 project context required. Parse logic mirrors
 ``shared/url_utils.parse_destination``; keep the two in sync.
 

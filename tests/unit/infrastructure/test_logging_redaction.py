@@ -64,7 +64,7 @@ def test_mixed_event_dict():
             "event": "api_key_created",
             "key_id": "abc",
             "key_prefix": "abcd1234",
-            "api_key": "spoo_raw",
+            "api_key": "snap_raw",
             "has_password": True,
         }
     )

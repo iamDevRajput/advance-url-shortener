@@ -88,7 +88,7 @@ class TestFormatters:
     def test_json_formatter_mimetype_and_filename(self):
         f = JsonFormatter()
         assert f.mimetype == "application/json"
-        assert f.filename == "spoo-me-export.json"
+        assert f.filename == "snaplink-export.json"
 
     def test_json_formatter_produces_valid_json(self):
         content = JsonFormatter().serialize(SAMPLE_STATS)
@@ -98,7 +98,7 @@ class TestFormatters:
     def test_xml_formatter_mimetype_and_filename(self):
         f = XmlFormatter()
         assert f.mimetype == "application/xml"
-        assert f.filename == "spoo-me-export.xml"
+        assert f.filename == "snaplink-export.xml"
 
     def test_xml_formatter_produces_bytes(self):
         content = XmlFormatter().serialize(SAMPLE_STATS)
@@ -107,7 +107,7 @@ class TestFormatters:
     def test_csv_formatter_mimetype_and_filename(self):
         f = CsvFormatter()
         assert f.mimetype == "application/zip"
-        assert f.filename == "spoo-me-export-csv.zip"
+        assert f.filename == "snaplink-export-csv.zip"
 
     def test_csv_formatter_produces_valid_zip(self):
         content = CsvFormatter().serialize(SAMPLE_STATS)
@@ -150,7 +150,7 @@ class TestFormatters:
     def test_xlsx_formatter_mimetype_and_filename(self):
         f = XlsxFormatter()
         assert "spreadsheetml" in f.mimetype
-        assert f.filename == "spoo-me-export.xlsx"
+        assert f.filename == "snaplink-export.xlsx"
 
     def test_xlsx_formatter_produces_valid_workbook(self):
         content = XlsxFormatter().serialize(SAMPLE_STATS)
@@ -214,7 +214,7 @@ class TestReturnType:
             query=_export_query("json"), owner_id=None, window_days=90
         )
         assert result.mimetype == "application/json"
-        assert result.filename == "spoo-me-export.json"
+        assert result.filename == "snaplink-export.json"
 
 
 # ── Tests: ExportService — delegation ────────────────────────────────────────
@@ -283,7 +283,7 @@ def _make_url_doc(alias="mylink"):
             "_id": ObjectId("e" * 24),
             "alias": alias,
             "owner_id": ObjectId("a" * 24),
-            "domain": "spoo.me",
+            "domain": "snaplink.app",
             "created_at": NOW,
             "long_url": "https://example.com/long",
             "status": "ACTIVE",
@@ -334,7 +334,7 @@ class TestExportLink:
         result = await svc.export_link(
             _link_export_query("json"), _make_url_doc(), window_days=90
         )
-        assert result.filename == "spoo-me-export-mylink.json"
+        assert result.filename == "snaplink-export-mylink.json"
 
     @pytest.mark.asyncio
     async def test_csv_filename_keeps_format_suffix(self):
@@ -342,7 +342,7 @@ class TestExportLink:
         result = await svc.export_link(
             _link_export_query("csv"), _make_url_doc(), window_days=90
         )
-        assert result.filename == "spoo-me-export-mylink-csv.zip"
+        assert result.filename == "snaplink-export-mylink-csv.zip"
 
     @pytest.mark.asyncio
     async def test_emoji_alias_falls_back_to_id_in_filename(self):
@@ -351,7 +351,7 @@ class TestExportLink:
         svc, _ = make_link_service()
         url = _make_url_doc(alias="🚀🎉")
         result = await svc.export_link(_link_export_query("json"), url, window_days=90)
-        assert result.filename == f"spoo-me-export-{url.id}.json"
+        assert result.filename == f"snaplink-export-{url.id}.json"
         result.filename.encode("latin-1")
 
     @pytest.mark.asyncio

@@ -22,7 +22,7 @@ from .conftest import _build_test_app, _make_api_key_doc, _make_user
 
 def _make_grant(
     user_id: ObjectId,
-    app_id: str = "spoo-cli",
+    app_id: str = "snaplink-cli",
     granted_at: datetime | None = None,
     last_used_at: datetime | None = None,
     scopes: list[str] | None = None,
@@ -44,9 +44,9 @@ def _make_grant(
 
 def _registry() -> dict[str, AppEntry]:
     return {
-        "spoo-cli": AppEntry(
-            name="Spoo CLI",
-            icon="spoo-cli.svg",
+        "snaplink-cli": AppEntry(
+            name="SnapLink CLI",
+            icon="snaplink-cli.svg",
             description="Shorten links from your terminal",
             status="live",
             scopes=["shorten:create", "stats:read"],
@@ -112,9 +112,9 @@ class TestListAppGrants:
         item = body["items"][0]
         assert item == {
             "id": str(grant.id),
-            "app": "spoo-cli",
-            "app_name": "Spoo CLI",
-            "icon": "spoo-cli.svg",
+            "app": "snaplink-cli",
+            "app_name": "SnapLink CLI",
+            "icon": "snaplink-cli.svg",
             "scopes": ["shorten:create"],
             "permissions": ["Create short links"],
             "granted_at": "2026-06-10T12:00:00+00:00",
@@ -145,7 +145,7 @@ class TestListAppGrants:
 
     def test_grant_without_registry_entry_falls_back(self):
         user = _make_user()
-        grant = _make_grant(user.user_id, app_id="spoo-retired")
+        grant = _make_grant(user.user_id, app_id="snaplink-retired")
         mock_repo = AsyncMock()
         mock_repo.find_active_for_user = AsyncMock(return_value=[grant])
 
@@ -161,25 +161,25 @@ class TestListAppGrants:
 
         assert resp.status_code == 200
         item = resp.json()["items"][0]
-        assert item["app"] == "spoo-retired"
-        assert item["app_name"] == "spoo-retired"
+        assert item["app"] == "snaplink-retired"
+        assert item["app_name"] == "snaplink-retired"
         assert item["icon"] is None
         # Never understate access: the grant is still full-account even
         # when its catalogue entry is gone. Empty scopes = legacy
         # unrestricted on the wire.
         assert item["scopes"] == []
-        assert item["permissions"] == ["Full access to your spoo.me account"]
+        assert item["permissions"] == ["Full access to your SnapLink account"]
 
     def test_grants_sorted_newest_granted_first(self):
         user = _make_user()
         older = _make_grant(
             user.user_id,
-            app_id="spoo-retired",
+            app_id="snaplink-retired",
             granted_at=datetime(2026, 1, 1, tzinfo=timezone.utc),
         )
         newer = _make_grant(
             user.user_id,
-            app_id="spoo-cli",
+            app_id="snaplink-cli",
             granted_at=datetime(2026, 7, 1, tzinfo=timezone.utc),
             last_used_at=datetime(2026, 7, 12, 9, 30, 41, tzinfo=timezone.utc),
         )
@@ -198,5 +198,5 @@ class TestListAppGrants:
 
         assert resp.status_code == 200
         items = resp.json()["items"]
-        assert [i["app"] for i in items] == ["spoo-cli", "spoo-retired"]
+        assert [i["app"] for i in items] == ["snaplink-cli", "snaplink-retired"]
         assert items[0]["last_used_at"] == "2026-07-12T09:30:41+00:00"

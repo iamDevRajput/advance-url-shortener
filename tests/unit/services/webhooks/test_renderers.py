@@ -61,12 +61,12 @@ class TestDiscord:
 
     def test_clicked_message_shape(self):
         doc = _discord("link.clicked", _clicked_payload())
-        assert doc["username"] == "spoo.me"
-        assert doc["avatar_url"].startswith("https://spoo.me/")
+        assert doc["username"] == "SnapLink"
+        assert doc["avatar_url"].startswith("https://advance-url-shortener.onrender.com/")
         container = self._container(doc)
         texts = self._texts(container)
         assert texts[0] == (
-            "### Click  [spoo.me/summer-drop](https://spoo.me/summer-drop)"
+            "### Click  [snaplink.app/summer-drop](https://snaplink.app/summer-drop)"
         )
         body = texts[1]
         assert "🇮🇳 **IN**  Mumbai" in body
@@ -119,7 +119,7 @@ class TestDiscord:
 
     def test_diff_values_cannot_break_out_of_the_block(self):
         payload = {
-            "link": {"alias": "a", "domain": "spoo.me"},
+            "link": {"alias": "a", "domain": "snaplink.app"},
             "changes": {"long_url": {"old": "x", "new": "```@everyone"}},
         }
         texts = self._texts(self._container(_discord("link.updated", payload)))
@@ -149,7 +149,7 @@ class TestDiscord:
                 _discord("link.deleted", EVENT_REGISTRY["link.deleted"].sample())
             )
         )
-        assert texts[0] == "### Link deleted  spoo.me/summer-drop"
+        assert texts[0] == "### Link deleted  snaplink.app/summer-drop"
         assert "**Lifetime clicks**  4,102" in texts[2]
         assert "**Age**" in texts[2]
 
@@ -172,7 +172,7 @@ class TestDiscord:
 
     def test_text_budget_holds_under_pathological_changes(self):
         payload = {
-            "link": {"alias": "a" * 500, "domain": "spoo.me"},
+            "link": {"alias": "a" * 500, "domain": "snaplink.app"},
             "changes": {
                 f"field_{i}": {"old": "x" * 900, "new": "y" * 900} for i in range(10)
             },
@@ -189,17 +189,17 @@ class TestDiscord:
 class TestSlack:
     def test_clicked_is_title_fields_context(self):
         doc = _slack("link.clicked", _clicked_payload())
-        assert doc["text"] == "Click: spoo.me/summer-drop"
+        assert doc["text"] == "Click: snaplink.app/summer-drop"
         first, last = doc["blocks"][0], doc["blocks"][-1]
         assert first["type"] == "section"
         assert first["text"]["text"].startswith(
-            "*<https://spoo.me/summer-drop|Click: spoo.me/summer-drop>*"
+            "*<https://snaplink.app/summer-drop|Click: snaplink.app/summer-drop>*"
         )
         fields = [f["text"] for f in doc["blocks"][1]["fields"]]
         assert "*Country*\n🇮🇳 IN" in fields
         assert "*From*\nx.com" in fields
         assert last["type"] == "context"
-        assert last["elements"][0]["text"] == f"spoo.me · {_TS}"
+        assert last["elements"][0]["text"] == f"SnapLink · {_TS}"
 
     def test_updated_renders_old_to_new_pairs(self):
         doc = _slack("link.updated", EVENT_REGISTRY["link.updated"].sample())
@@ -210,7 +210,7 @@ class TestSlack:
 
     def test_field_sections_chunk_at_ten(self):
         payload = {
-            "link": {"alias": "a", "domain": "spoo.me"},
+            "link": {"alias": "a", "domain": "snaplink.app"},
             "changes": {f"f{i}": {"old": i, "new": i + 1} for i in range(12)},
         }
         doc = _slack("link.updated", payload)
@@ -227,7 +227,7 @@ class TestSlack:
     def test_dropped_notice_rides_the_context_line(self):
         doc = _slack("link.clicked", _clicked_payload(dropped_since_last=1))
         assert doc["blocks"][-1]["elements"][0]["text"] == (
-            f"spoo.me · {_TS} · 1 earlier delivery dropped"
+            f"SnapLink · {_TS} · 1 earlier delivery dropped"
         )
 
     def test_unknown_event_type_falls_back_to_json(self):
@@ -239,7 +239,7 @@ class TestSlack:
 
     def test_output_stays_under_the_engine_payload_cap(self):
         payload = {
-            "link": {"alias": "a" * 500, "domain": "spoo.me"},
+            "link": {"alias": "a" * 500, "domain": "snaplink.app"},
             "changes": {
                 f"field_{i}": {"old": "x" * 900, "new": "y" * 900} for i in range(10)
             },
@@ -292,9 +292,9 @@ class TestDiscordInjection:
         payload = {
             "link": {
                 "alias": "a",
-                "domain": "spoo.me",
+                "domain": "snaplink.app",
                 "long_url": "https://example.com/a(b)[c]",
-                "short_url": "https://spoo.me/a",
+                "short_url": "https://snaplink.app/a",
             }
         }
         doc = _discord("link.created", payload)
@@ -303,7 +303,7 @@ class TestDiscordInjection:
 
     def test_link_target_parens_cannot_close_the_masked_link(self):
         payload = _clicked_payload()
-        payload["short_url"] = "https://spoo.me/a)b"
+        payload["short_url"] = "https://snaplink.app/a)b"
         doc = _discord("link.clicked", payload)
         heading = doc["components"][0]["components"][0]["content"]
-        assert "](https://spoo.me/a%29b)" in heading
+        assert "](https://snaplink.app/a%29b)" in heading

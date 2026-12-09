@@ -104,7 +104,7 @@ _RESERVED_PREFIXES = (
 
 # Alias paths allowed on custom tenants. Match `/<alias>` and
 # `/<alias>/password` only. Stats suffix (`+`) is intentionally NOT matched
-# so `/<alias>+` falls through to 404 — analytics surface stays on spoo.me.
+# so `/<alias>+` falls through to 404 — analytics surface stays on snaplink.app.
 #
 # This is a deliberately COARSE gate: "plausibly a short code", nothing
 # more. The emoji acceptance policy lives in `shared.emoji_policy` and runs

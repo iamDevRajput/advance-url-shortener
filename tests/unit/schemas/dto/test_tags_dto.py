@@ -33,7 +33,7 @@ def _doc(**overrides) -> UrlV2Doc:
         "_id": ObjectId(),
         "alias": "promo",
         "owner_id": OWNER,
-        "domain": "spoo.me",
+        "domain": "snaplink.app",
         "created_at": datetime(2024, 1, 1, tzinfo=timezone.utc),
         "updated_at": datetime(2024, 1, 2, tzinfo=timezone.utc),
         "long_url": "https://example.com",
@@ -180,7 +180,7 @@ class TestResponsesEmbedTags:
     def test_create_and_update_responses(self):
         refs = {T1: _tag(T1, "launch")}
         assert (
-            UrlResponse.from_doc(_doc(tag_ids=[T1]), "https://spoo.me", tag_refs=refs)
+            UrlResponse.from_doc(_doc(tag_ids=[T1]), "https://snaplink.app", tag_refs=refs)
             .tags[0]
             .name
             == "launch"

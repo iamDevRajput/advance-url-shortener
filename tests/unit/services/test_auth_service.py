@@ -29,8 +29,8 @@ def make_jwt_settings():
     from app.config import JWTSettings
 
     return JWTSettings(
-        jwt_issuer="spoo.me",
-        jwt_audience="spoo.me.api",
+        jwt_issuer="snaplink.app",
+        jwt_audience="snaplink.api",
         access_token_ttl_seconds=900,
         refresh_token_ttl_seconds=2592000,
         jwt_secret="test-secret-key-at-least-32-chars!!",
@@ -145,8 +145,8 @@ class TestJWTHelpers:
             issuer=settings.jwt_issuer,
         )
         assert payload["sub"] == str(USER_OID)
-        assert payload["iss"] == "spoo.me"
-        assert payload["aud"] == "spoo.me.api"
+        assert payload["iss"] == "snaplink.app"
+        assert payload["aud"] == "snaplink.api"
         assert payload["amr"] == ["pwd"]
         assert payload["email"] == "test@example.com"
         assert payload["email_verified"] is True
@@ -997,7 +997,7 @@ def _make_device_token_doc(
     )
 
 
-def _make_grant_doc(app_id: str = "spoo-cli", scopes=None):
+def _make_grant_doc(app_id: str = "snaplink-cli", scopes=None):
     from app.schemas.models.app_grant import AppGrantDoc
 
     return AppGrantDoc.from_mongo(
@@ -1046,7 +1046,7 @@ class TestExtensionAuth:
             result.access_token,
             "test-secret-key-at-least-32-chars!!",
             algorithms=["HS256"],
-            audience="spoo.me.api",
+            audience="snaplink.api",
         )
         assert "scp" not in claims
         assert "app_id" not in claims
@@ -1094,7 +1094,7 @@ class TestExtensionAuth:
         svc = make_device_auth_service()
         raw_code = "test-code-123"
         svc._token_repo.consume_by_hash.return_value = _make_device_token_doc(
-            raw_code, app_id="spoo-cli"
+            raw_code, app_id="snaplink-cli"
         )
         svc._user_repo.find_by_id.return_value = make_user_doc(email_verified=True)
         svc._grant_repo.find_active_grant.return_value = _make_grant_doc(
@@ -1106,18 +1106,18 @@ class TestExtensionAuth:
             result.access_token,
             "test-secret-key-at-least-32-chars!!",
             algorithms=["HS256"],
-            audience="spoo.me.api",
+            audience="snaplink.api",
         )
         assert claims["scp"] == ["shorten:create", "urls:read"]
-        assert claims["app_id"] == "spoo-cli"
+        assert claims["app_id"] == "snaplink-cli"
         # Refresh token carries app_id but never scp
         refresh_claims = pyjwt.decode(
             result.refresh_token,
             "test-secret-key-at-least-32-chars!!",
             algorithms=["HS256"],
-            audience="spoo.me.api",
+            audience="snaplink.api",
         )
-        assert refresh_claims["app_id"] == "spoo-cli"
+        assert refresh_claims["app_id"] == "snaplink-cli"
         assert "scp" not in refresh_claims
         svc._grant_repo.touch_last_used.assert_awaited_once()
 
@@ -1126,7 +1126,7 @@ class TestExtensionAuth:
         svc = make_device_auth_service()
         raw_code = "test-code-123"
         svc._token_repo.consume_by_hash.return_value = _make_device_token_doc(
-            raw_code, app_id="spoo-cli"
+            raw_code, app_id="snaplink-cli"
         )
         svc._user_repo.find_by_id.return_value = make_user_doc(email_verified=True)
         svc._grant_repo.find_active_grant.return_value = None
@@ -1139,8 +1139,8 @@ class TestExtensionAuth:
         from app.schemas.models.app import AppEntry, AppStatus, AppType
 
         registry = {
-            "spoo-cli": AppEntry(
-                name="Spoo CLI",
+            "snaplink-cli": AppEntry(
+                name="SnapLink CLI",
                 description="Terminal tool",
                 status=AppStatus.LIVE,
                 type=AppType.DEVICE_AUTH,
@@ -1150,7 +1150,7 @@ class TestExtensionAuth:
         svc = make_device_auth_service(app_registry=registry)
         raw_code = "test-code-123"
         svc._token_repo.consume_by_hash.return_value = _make_device_token_doc(
-            raw_code, app_id="spoo-cli"
+            raw_code, app_id="snaplink-cli"
         )
         svc._user_repo.find_by_id.return_value = make_user_doc(email_verified=True)
         svc._grant_repo.find_active_grant.return_value = _make_grant_doc(scopes=None)
@@ -1160,7 +1160,7 @@ class TestExtensionAuth:
             result.access_token,
             "test-secret-key-at-least-32-chars!!",
             algorithms=["HS256"],
-            audience="spoo.me.api",
+            audience="snaplink.api",
         )
         assert claims["scp"] == ["shorten:create"]
 
@@ -1169,11 +1169,11 @@ class TestExtensionAuth:
         svc = make_device_auth_service()  # empty registry — app vanished
         raw_code = "test-code-123"
         svc._token_repo.consume_by_hash.return_value = _make_device_token_doc(
-            raw_code, app_id="spoo-gone"
+            raw_code, app_id="snaplink-gone"
         )
         svc._user_repo.find_by_id.return_value = make_user_doc(email_verified=True)
         svc._grant_repo.find_active_grant.return_value = _make_grant_doc(
-            app_id="spoo-gone", scopes=None
+            app_id="snaplink-gone", scopes=None
         )
 
         result = await svc.exchange_device_code(raw_code, PKCE_VERIFIER)
@@ -1181,10 +1181,10 @@ class TestExtensionAuth:
             result.access_token,
             "test-secret-key-at-least-32-chars!!",
             algorithms=["HS256"],
-            audience="spoo.me.api",
+            audience="snaplink.api",
         )
         assert "scp" not in claims
-        assert claims["app_id"] == "spoo-gone"
+        assert claims["app_id"] == "snaplink-gone"
 
 
 class TestDeviceRefresh:
@@ -1201,15 +1201,15 @@ class TestDeviceRefresh:
             scopes=["urls:read"]
         )
 
-        result = await svc.refresh_device_tokens(self._refresh_token_for("spoo-cli"))
+        result = await svc.refresh_device_tokens(self._refresh_token_for("snaplink-cli"))
         claims = pyjwt.decode(
             result.access_token,
             "test-secret-key-at-least-32-chars!!",
             algorithms=["HS256"],
-            audience="spoo.me.api",
+            audience="snaplink.api",
         )
         assert claims["scp"] == ["urls:read"]
-        assert claims["app_id"] == "spoo-cli"
+        assert claims["app_id"] == "snaplink-cli"
 
     @pytest.mark.asyncio
     async def test_refresh_revoked_grant_rejected(self):
@@ -1218,7 +1218,7 @@ class TestDeviceRefresh:
         svc._grant_repo.find_active_grant.return_value = None
 
         with pytest.raises(AuthenticationError, match="revoked"):
-            await svc.refresh_device_tokens(self._refresh_token_for("spoo-cli"))
+            await svc.refresh_device_tokens(self._refresh_token_for("snaplink-cli"))
 
     @pytest.mark.asyncio
     async def test_refresh_without_app_id_skips_grant_check(self):

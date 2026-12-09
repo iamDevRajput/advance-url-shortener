@@ -43,7 +43,7 @@ from tests.conftest import build_test_app
 from .conftest import _make_api_key_doc, _make_user
 
 _URL = "/api/v1/reports"
-_DOMAIN = "spoo.me"
+_DOMAIN = "snaplink.app"
 _SUBMISSION_OID = ObjectId("65e000000000000000000001")
 
 
@@ -232,17 +232,17 @@ class TestNormalizeReportTarget:
     def test_forms(self):
         cases = {
             "abc1234": (None, "abc1234"),
-            "spoo.me/abc1234": (None, "abc1234"),
-            "https://spoo.me/abc1234?x=1#frag": (None, "abc1234"),
-            "http://SPOO.ME/CaseKept": (None, "CaseKept"),
-            "spoo.me:443/withport": (None, "withport"),
-            "spoo.me./trailingdot": (None, "trailingdot"),
+            "snaplink.app/abc1234": (None, "abc1234"),
+            "https://snaplink.app/abc1234?x=1#frag": (None, "abc1234"),
+            "http://SNAPLINK.APP/CaseKept": (None, "CaseKept"),
+            "snaplink.app:443/withport": (None, "withport"),
+            "snaplink.app./trailingdot": (None, "trailingdot"),
             # www serves the same site as the apex (Caddy vhost pair)
-            "www.spoo.me/wwwform": (None, "wwwform"),
-            "https://WWW.spoo.me/wwwform": (None, "wwwform"),
+            "www.snaplink.app/wwwform": (None, "wwwform"),
+            "https://WWW.snaplink.app/wwwform": (None, "wwwform"),
             "go.Customer.com/Deal": ("go.customer.com", "Deal"),
             "%F0%9F%98%80": (None, "😀"),
-            "https://spoo.me/%F0%9F%98%80": (None, "😀"),
+            "https://snaplink.app/%F0%9F%98%80": (None, "😀"),
         }
         for raw, expected in cases.items():
             assert normalize_report_target(raw, _DOMAIN) == expected, raw
@@ -251,9 +251,9 @@ class TestNormalizeReportTarget:
         for raw in (
             "",
             "   ",
-            "spoo.me/",
-            "spoo.me/stats/abc",
-            "ftp://spoo.me/abc",
+            "snaplink.app/",
+            "snaplink.app/stats/abc",
+            "ftp://snaplink.app/abc",
             "https:///nohost",
         ):
             assert normalize_report_target(raw, _DOMAIN) is None, raw
@@ -322,8 +322,8 @@ def test_single_item_wire_shape_storage_and_summary_notification():
     assert f"```{_SUBMISSION_OID}```" == embed["fields"][0]["value"]
     assert embed["fields"][1]["value"] == "```web · anonymous```"
     assert embed["fields"][2]["value"] == "```1 / 0```"
-    assert "spoo.me/abc1234 — phishing" in embed["fields"][3]["value"]
-    assert embed["footer"]["text"] == "spoo-me"
+    assert "snaplink.app/abc1234 — phishing" in embed["fields"][3]["value"]
+    assert embed["footer"]["text"] == "snaplink"
     # The embed carries the SAME instant the audit record was stamped with.
     assert embed["timestamp"] == sub["created_at"].isoformat()
 
@@ -366,9 +366,9 @@ def test_bulk_mixed_batch_per_item_breakdown():
     items = [
         {"code_or_url": "abc1234", "reason": "phishing"},
         # Same (domain, code) after normalization → duplicate_in_batch.
-        {"code_or_url": "https://spoo.me/abc1234?utm=x", "reason": "malware"},
+        {"code_or_url": "https://snaplink.app/abc1234?utm=x", "reason": "malware"},
         # Multi-segment path → invalid_input.
-        {"code_or_url": "spoo.me/stats/abc", "reason": "spam"},
+        {"code_or_url": "snaplink.app/stats/abc", "reason": "spam"},
         # Misses every generation → not_found.
         {"code_or_url": "missing99", "reason": "other"},
         # Custom-domain short URL → accepted, domain-scoped.
@@ -384,10 +384,10 @@ def test_bulk_mixed_batch_per_item_breakdown():
         "rejected": [
             {
                 "index": 1,
-                "input": "https://spoo.me/abc1234?utm=x",
+                "input": "https://snaplink.app/abc1234?utm=x",
                 "code": "duplicate_in_batch",
             },
-            {"index": 2, "input": "spoo.me/stats/abc", "code": "invalid_input"},
+            {"index": 2, "input": "snaplink.app/stats/abc", "code": "invalid_input"},
             {"index": 3, "input": "missing99", "code": "not_found"},
         ],
     }
@@ -427,7 +427,7 @@ def test_emoji_code_percent_decoded():
         emoji_docs={"😀": {"_id": "😀", "url": "https://example.com"}}
     )
     with _client(service) as c:
-        resp = c.post(_URL, json={"items": _items("https://spoo.me/%F0%9F%98%80")})
+        resp = c.post(_URL, json={"items": _items("https://snaplink.app/%F0%9F%98%80")})
 
     assert resp.status_code == 200
     assert resp.json()["accepted"] == 1
@@ -476,11 +476,11 @@ def test_summary_embed_clips_long_lines_and_reports_overflow():
     assert len(lines) == 11
     assert lines[10] == "… and 1 more"
     # The oversized line is clipped to the 80-char cap, ellipsis-terminated.
-    full_line = f"spoo.me/{long_code} — phishing"
+    full_line = f"snaplink.app/{long_code} — phishing"
     assert lines[0] == full_line[:79] + "…"
     assert len(lines[0]) == 80
     # The in-budget lines are untouched.
-    assert lines[1] == "spoo.me/bulk0 — phishing"
+    assert lines[1] == "snaplink.app/bulk0 — phishing"
 
 
 # ── Caps ──────────────────────────────────────────────────────────────────────

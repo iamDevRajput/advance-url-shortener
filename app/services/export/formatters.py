@@ -31,7 +31,7 @@ def _excel_safe(val: Any) -> Any:
 
 class JsonFormatter:
     mimetype = "application/json"
-    filename = "spoo-me-export.json"
+    filename = "snaplink-export.json"
 
     def serialize(self, data: dict[str, Any]) -> bytes:
         return json.dumps(data, indent=4, default=str).encode("utf-8")
@@ -39,7 +39,7 @@ class JsonFormatter:
 
 class XmlFormatter:
     mimetype = "application/xml"
-    filename = "spoo-me-export.xml"
+    filename = "snaplink-export.xml"
 
     def serialize(self, data: dict[str, Any]) -> bytes:
         return dicttoxml(data)
@@ -49,7 +49,7 @@ class CsvFormatter:
     """Produces a ZIP archive containing one CSV per metrics dimension."""
 
     mimetype = "application/zip"
-    filename = "spoo-me-export-csv.zip"
+    filename = "snaplink-export-csv.zip"
 
     def serialize(self, data: dict[str, Any]) -> bytes:
         output = io.BytesIO()
@@ -97,7 +97,7 @@ class XlsxFormatter:
     """Produces an XLSX workbook with a Summary sheet and one sheet per metrics key."""
 
     mimetype = "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
-    filename = "spoo-me-export.xlsx"
+    filename = "snaplink-export.xlsx"
 
     def serialize(self, data: dict[str, Any]) -> bytes:
         wb = Workbook()

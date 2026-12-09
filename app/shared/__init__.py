@@ -1,1 +1,1 @@
-# shared — framework-agnostic utilities for spoo.me
+# shared — framework-agnostic utilities for snaplink.app

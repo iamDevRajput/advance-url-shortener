@@ -10,7 +10,7 @@ from app.infrastructure.cache.url_cache import UrlCache, UrlCacheData
 
 from .conftest import _fake_redis, _url_data
 
-DOMAIN = "spoo.me"
+DOMAIN = "snaplink.app"
 
 
 class TestUrlCache:
@@ -109,11 +109,11 @@ class TestUrlCache:
         # Same alias, different domains → different cache slots.
         r = _fake_redis(get_returns=None)
         cache = UrlCache(r)
-        await cache.get("sale", "spoo.me")
+        await cache.get("sale", "snaplink.app")
         await cache.get("sale", "links.acme.com")
         keys_used = [c.args[0] for c in r.get.call_args_list]
         assert keys_used == [
-            "url_cache:spoo.me:sale",
+            "url_cache:snaplink.app:sale",
             "url_cache:links.acme.com:sale",
         ]
 
@@ -128,7 +128,7 @@ class TestUrlCacheDataMetaFields:
             '{"_id":"507f1f77bcf86cd799439011","alias":"a","long_url":"https://x",'
             '"block_bots":false,"password_hash":null,"expiration_time":null,'
             '"max_clicks":null,"url_status":"ACTIVE","schema_version":"v2",'
-            '"owner_id":null,"total_clicks":0,"domain":"spoo.me"}'
+            '"owner_id":null,"total_clicks":0,"domain":"snaplink.app"}'
         )
         data = UrlCacheData.model_validate_json(legacy)
         assert data.meta_title is None
@@ -376,7 +376,7 @@ class TestFromV2DocExpirationNormalization:
             {
                 "_id": ObjectId(),
                 "alias": "abc1234",
-                "domain": "spoo.me",
+                "domain": "snaplink.app",
                 "created_at": naive,
                 "long_url": "https://example.com",
                 "expire_after": naive,
@@ -441,7 +441,7 @@ class TestUrlCacheDataIsNotYetLive:
             {
                 "_id": ObjectId(),
                 "alias": "abc1234",
-                "domain": "spoo.me",
+                "domain": "snaplink.app",
                 "created_at": starts,
                 "long_url": "https://example.com",
                 "starts_at": starts,
@@ -464,7 +464,7 @@ class TestFromV2DocFractionalStart:
             {
                 "_id": ObjectId(),
                 "alias": "abc1234",
-                "domain": "spoo.me",
+                "domain": "snaplink.app",
                 "created_at": starts,
                 "long_url": "https://example.com",
                 "starts_at": starts,

@@ -134,7 +134,7 @@ class TestDeviceConsentCSRF:
             resp = client.post(
                 "/auth/device/consent",
                 data={
-                    "app_id": "spoo-snap",
+                    "app_id": "snaplink-snap",
                     "state": "abc",
                     "csrf_token": "some-token",
                     "redirect_uri": "",
@@ -149,7 +149,7 @@ class TestDeviceConsentCSRF:
             resp = client.post(
                 "/auth/device/consent",
                 data={
-                    "app_id": "spoo-snap",
+                    "app_id": "snaplink-snap",
                     "state": "abc",
                     "csrf_token": "different-value",
                     "redirect_uri": "",

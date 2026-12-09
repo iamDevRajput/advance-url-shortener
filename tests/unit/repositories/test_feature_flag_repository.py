@@ -21,7 +21,7 @@ def _flag_doc(name: str = "custom_domains") -> dict:
         "enabled": True,
         "rollout_type": "allowlist",
         "allowlist_user_ids": [],
-        "allowlist_emails": ["zingzy@spoo.me"],
+        "allowlist_emails": ["zingzy@snaplink.app"],
         "percentage": 0,
         "enabled_digits": [],
         "tier": None,

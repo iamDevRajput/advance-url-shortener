@@ -1,6 +1,6 @@
 """GET /api/v1/expand — follow a short link's redirect chain.
 
-Backs the URL expander at spoo.me/tools/url-expander. Every hop is
+Backs the URL expander at snaplink.app/tools/url-expander. Every hop is
 SSRF-guarded exactly like the metadata fetch; unlike it, plain-http hops
 are allowed (only headers ever ride the wire) and reported so the UI can
 flag them. The only safety claim made is the one we can compute: whether
@@ -55,7 +55,7 @@ async def expand_url(
         Query(
             max_length=2048,
             description="Short or redirecting URL to follow, http or https.",
-            examples=["https://spoo.me/example"],
+            examples=["https://snaplink.app/example"],
         ),
     ],
     expand_service: UrlExpandSvc,

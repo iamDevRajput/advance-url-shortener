@@ -61,7 +61,7 @@ class TestApiKeyServiceCreate:
         )
 
         assert isinstance(doc, ApiKeyDoc)
-        assert raw_token.startswith("spoo_")
+        assert raw_token.startswith("snap_")
         assert doc.name == "Test Key"
         assert doc.scopes == ["urls:read"]
         repo.insert.assert_awaited_once()

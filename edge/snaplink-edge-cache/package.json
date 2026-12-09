@@ -1,5 +1,5 @@
 {
-  "name": "spoo-edge-cache",
+  "name": "snaplink-edge-cache",
   "version": "1.0.0",
   "private": true,
   "description": "Pure-reader CF Worker serving promoted hot short URLs from KV",

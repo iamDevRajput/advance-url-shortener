@@ -102,8 +102,8 @@ class TestJWTSettings:
         ):
             monkeypatch.delenv(var, raising=False)
         s = JWTSettings()
-        assert s.jwt_issuer == "spoo.me"
-        assert s.jwt_audience == "spoo.me.api"
+        assert s.jwt_issuer == "snaplink"
+        assert s.jwt_audience == "snaplink.api"
         assert s.access_token_ttl_seconds == 900
         assert s.refresh_token_ttl_seconds == 2592000
 
@@ -249,12 +249,12 @@ class TestSystemDefaultDomain:
     """AppSettings.system_default_domain — fail-hard derivation from app_url."""
 
     def test_extracts_fqdn_from_app_url(self, with_mongo):
-        with_mongo.setenv("APP_URL", "https://spoo.me")
-        assert AppSettings().system_default_domain == "spoo.me"
+        with_mongo.setenv("APP_URL", "https://snaplink.app")
+        assert AppSettings().system_default_domain == "snaplink.app"
 
     def test_lowercases(self, with_mongo):
-        with_mongo.setenv("APP_URL", "https://SPOO.ME")
-        assert AppSettings().system_default_domain == "spoo.me"
+        with_mongo.setenv("APP_URL", "https://SNAPLINK.APP")
+        assert AppSettings().system_default_domain == "snaplink.app"
 
     def test_strips_port(self, with_mongo):
         with_mongo.setenv("APP_URL", "http://localhost:8000")
@@ -267,12 +267,12 @@ class TestSystemDefaultDomain:
     def test_strips_trailing_dot(self, with_mongo):
         # Fully qualified DNS notation includes a trailing dot for the root.
         # Strip it so the canonical form matches everywhere.
-        with_mongo.setenv("APP_URL", "https://spoo.me./")
-        assert AppSettings().system_default_domain == "spoo.me"
+        with_mongo.setenv("APP_URL", "https://snaplink.app./")
+        assert AppSettings().system_default_domain == "snaplink.app"
 
     def test_raises_on_missing_scheme(self, with_mongo):
         # Bare domain, no scheme → urlparse can't extract hostname.
-        with_mongo.setenv("APP_URL", "spoo.me")
+        with_mongo.setenv("APP_URL", "snaplink.app")
         with pytest.raises(ValueError, match="APP_URL is missing or invalid"):
             _ = AppSettings().system_default_domain
 
@@ -287,8 +287,8 @@ class TestSystemDefaultDomain:
             _ = AppSettings().system_default_domain
 
     def test_blocked_self_domains_derives_from_default(self, with_mongo):
-        with_mongo.setenv("APP_URL", "https://spoo.me")
-        assert AppSettings().blocked_self_domains == ("spoo.me",)
+        with_mongo.setenv("APP_URL", "https://snaplink.app")
+        assert AppSettings().blocked_self_domains == ("snaplink.app",)
 
 
 class TestCustomDomainSettings:

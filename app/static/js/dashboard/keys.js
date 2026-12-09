@@ -81,7 +81,7 @@ function createKeyRow(key) {
 
     // Key prefix
     const prefixEl = node.querySelector('.key-prefix');
-    prefixEl.textContent = `spoo_${key.token_prefix || ''}…`;
+    prefixEl.textContent = `snap_${key.token_prefix || ''}…`;
 
     // Scopes
     const scopesEl = node.querySelector('.scopes-list');

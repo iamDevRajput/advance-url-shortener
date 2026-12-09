@@ -102,14 +102,14 @@ class TestUserRepositoryFindByImageAsset:
 
         u_pfp_url = _user_doc(
             email="pfp@example.com",
-            pfp_url=f"https://cdn.spoo.me/profile-pictures/u1/{digest}.webp",
+            pfp_url=f"https://cdn.snaplink.app/profile-pictures/u1/{digest}.webp",
         )
         u_logo_id = _user_doc(
             email="logoid@example.com",
             qr_logos=[
                 {
                     "id": digest,
-                    "url": "https://cdn.spoo.me/qr-logos/legacy/custom-name.png",
+                    "url": "https://cdn.snaplink.app/qr-logos/legacy/custom-name.png",
                 }
             ],
         )
@@ -118,14 +118,14 @@ class TestUserRepositoryFindByImageAsset:
             qr_logos=[
                 {
                     "id": "other-id",
-                    "url": f"https://cdn.spoo.me/qr-logos/u3/{digest.upper()}.png",
+                    "url": f"https://cdn.snaplink.app/qr-logos/u3/{digest.upper()}.png",
                 }
             ],
         )
         u_other = _user_doc(
             email="other@example.com",
-            pfp_url="https://cdn.spoo.me/profile-pictures/u4/clean.webp",
-            qr_logos=[{"id": "0" * 64, "url": "https://cdn.spoo.me/qr-logos/u4/0.png"}],
+            pfp_url="https://cdn.snaplink.app/profile-pictures/u4/clean.webp",
+            qr_logos=[{"id": "0" * 64, "url": "https://cdn.snaplink.app/qr-logos/u4/0.png"}],
         )
         for doc in (u_pfp_url, u_logo_id, u_logo_url, u_other):
             await col.insert_one(doc)
@@ -143,6 +143,6 @@ class TestUserRepositoryFindByImageAsset:
         assert [u.id for u in by_pfp_url] == [u_pfp_url["_id"]]
 
         by_logo_url = await repo.find_by_image_asset(
-            image_url="https://cdn.spoo.me/qr-logos/legacy/custom-name.png"
+            image_url="https://cdn.snaplink.app/qr-logos/legacy/custom-name.png"
         )
         assert [u.id for u in by_logo_url] == [u_logo_id["_id"]]

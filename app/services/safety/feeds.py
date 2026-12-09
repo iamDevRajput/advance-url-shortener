@@ -44,7 +44,7 @@ _FISHFISH_SYNC_CRON = "0 * * * *"
 MANUAL_FEED = "manual"
 
 # Shortener chains exist almost exclusively to defeat destination checks —
-# is.gd documents the same refusal, and cloak shorteners were spoo.me's
+# is.gd documents the same refusal, and cloak shorteners were snaplink.app's
 # dominant observed evasion. The seed DATA lives in
 # data/shortener_domains.txt (package data/, same home as
 # bot_user_agents.txt); it seeds the feed once, then the DB owns the set.

@@ -23,7 +23,7 @@ def make_url_cache(**overrides) -> UrlCacheData:
         schema_version="v2",
         owner_id=None,
         total_clicks=0,
-        domain="spoo.me",
+        domain="snaplink.app",
     )
     base.update(overrides)
     return UrlCacheData(**base)

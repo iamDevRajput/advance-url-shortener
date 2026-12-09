@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "SnapLink",
-    "description": "REST API for SnapLink \u2014 modern open-source URL shortening, link management, and real-time analytics platform.\n\nAuthenticate using either:\n- **API Key**: `Authorization: Bearer spoo_<your_key>`\n- **JWT Token**: `Authorization: Bearer <jwt>` (obtained via /auth/login)\n- **Session Cookie**: `access_token` cookie (set automatically on login)",
+    "description": "REST API for SnapLink \u2014 modern open-source URL shortening, link management, and real-time analytics platform.\n\nAuthenticate using either:\n- **API Key**: `Authorization: Bearer snap_<your_key>`\n- **JWT Token**: `Authorization: Bearer <jwt>` (obtained via /auth/login)\n- **Session Cookie**: `access_token` cookie (set automatically on login)",
     "contact": {
       "name": "SnapLink",
       "url": "https://advance-url-shortener.onrender.com/contact"
@@ -991,7 +991,7 @@
           "Authentication"
         ],
         "summary": "Exchange Device Auth Code",
-        "description": "Exchange a one-time device auth code for JWT tokens.\n\nThe code is obtained from the callback page after the user authenticates\non spoo.me. The PKCE ``code_verifier`` must match the ``code_challenge``\nthe app sent when initiating the flow. Returns access and refresh tokens\nscoped to the app's grant.\n\n**Authentication**: Not required (public endpoint)\n\n**Rate Limits**: 10/min",
+        "description": "Exchange a one-time device auth code for JWT tokens.\n\nThe code is obtained from the callback page after the user authenticates\non snaplink.app. The PKCE ``code_verifier`` must match the ``code_challenge``\nthe app sent when initiating the flow. Returns access and refresh tokens\nscoped to the app's grant.\n\n**Authentication**: Not required (public endpoint)\n\n**Rate Limits**: 10/min",
         "operationId": "exchangeDeviceCode",
         "requestBody": {
           "content": {
@@ -2418,7 +2418,7 @@
           "Link Management"
         ],
         "summary": "Bulk Delete URLs on a Custom Domain",
-        "description": "Bulk-delete all URLs the caller owns on the given custom domain.\n\n**Authentication**: Required.\n\n**API Key Scope**: `urls:manage` or `admin:all`\n\n**Rate Limits**: 5/min, 50/day.\n\n**Restrictions**: refuses the system-default domain \u2014 protects against\naccidental nuke of the user's entire spoo.me URL inventory. Caller must\nown the domain.",
+        "description": "Bulk-delete all URLs the caller owns on the given custom domain.\n\n**Authentication**: Required.\n\n**API Key Scope**: `urls:manage` or `admin:all`\n\n**Rate Limits**: 5/min, 50/day.\n\n**Restrictions**: refuses the system-default domain \u2014 protects against\naccidental nuke of the user's entire snaplink.app URL inventory. Caller must\nown the domain.",
         "operationId": "bulkDeleteUrls",
         "parameters": [
           {
@@ -2845,14 +2845,14 @@
             "schema": {
               "type": "string",
               "maxLength": 253,
-              "description": "Domain the short link lives on. Always explicit: pass the system domain (e.g. `spoo.me`) for default-namespace links or an owned custom domain fqdn. Case and `:port` are ignored.",
+              "description": "Domain the short link lives on. Always explicit: pass the system domain (e.g. `snaplink.app`) for default-namespace links or an owned custom domain fqdn. Case and `:port` are ignored.",
               "examples": [
-                "spoo.me",
+                "snaplink.app",
                 "links.acme.com"
               ],
               "title": "Domain"
             },
-            "description": "Domain the short link lives on. Always explicit: pass the system domain (e.g. `spoo.me`) for default-namespace links or an owned custom domain fqdn. Case and `:port` are ignored."
+            "description": "Domain the short link lives on. Always explicit: pass the system domain (e.g. `snaplink.app`) for default-namespace links or an owned custom domain fqdn. Case and `:port` are ignored."
           },
           {
             "name": "alias",
@@ -8221,7 +8221,7 @@
           "API Keys"
         ],
         "summary": "Create API Key",
-        "description": "Create a new API key for programmatic access.\n\nGenerate a new API key with the specified name and scopes. The full token\n(prefixed with `spoo_`) is returned **only in this response** and cannot be\nretrieved again.\n\n**Authentication**: Required \u2014 interactive session only. Connected apps\nand API keys cannot create keys; minting a credential is a first-party\naction. Email must be verified.\n\n**Rate Limits**: 5/hour\n\n**Available Scopes**: `shorten:create`, `urls:manage`, `urls:read`,\n`stats:read`, `domains:manage`, `domains:read`, `reports:create`,\n`admin:all`\n\n**Notes**:\n\n- Store the returned `token` securely \u2014 it will not be shown again\n- Set `expires_at` to limit the key's lifetime (ISO 8601 or Unix epoch)\n- Omit `expires_at` for a non-expiring key",
+        "description": "Create a new API key for programmatic access.\n\nGenerate a new API key with the specified name and scopes. The full token\n(prefixed with `snap_`) is returned **only in this response** and cannot be\nretrieved again.\n\n**Authentication**: Required \u2014 interactive session only. Connected apps\nand API keys cannot create keys; minting a credential is a first-party\naction. Email must be verified.\n\n**Rate Limits**: 5/hour\n\n**Available Scopes**: `shorten:create`, `urls:manage`, `urls:read`,\n`stats:read`, `domains:manage`, `domains:read`, `reports:create`,\n`admin:all`\n\n**Notes**:\n\n- Store the returned `token` securely \u2014 it will not be shown again\n- Set `expires_at` to limit the key's lifetime (ISO 8601 or Unix epoch)\n- Omit `expires_at` for a non-expiring key",
         "operationId": "createApiKey",
         "requestBody": {
           "content": {
@@ -9365,7 +9365,7 @@
               "maxLength": 2048,
               "description": "Short or redirecting URL to follow, http or https.",
               "examples": [
-                "https://spoo.me/example"
+                "https://snaplink.app/example"
               ],
               "title": "Url"
             },
@@ -13226,7 +13226,7 @@
             "title": "Token Prefix",
             "description": "First characters of the token for identification",
             "examples": [
-              "spoo_abc1"
+              "snap_abc1"
             ]
           },
           "last_used_at": {
@@ -13249,7 +13249,7 @@
             "title": "Token",
             "description": "Full API key token (only returned once at creation time)",
             "examples": [
-              "spoo_abc123def456ghi789"
+              "snap_abc123def456ghi789"
             ]
           }
         },
@@ -13358,7 +13358,7 @@
             "title": "Token Prefix",
             "description": "First characters of the token for identification",
             "examples": [
-              "spoo_abc1"
+              "snap_abc1"
             ]
           },
           "last_used_at": {
@@ -13420,7 +13420,7 @@
             "title": "App",
             "description": "App registry key (config/apps.yaml). Shares a namespace with the frontend catalogue slugs and is the `app_id` handle for POST /auth/device/revoke.",
             "examples": [
-              "spoo-cli"
+              "snaplink-cli"
             ]
           },
           "app_name": {
@@ -13428,7 +13428,7 @@
             "title": "App Name",
             "description": "Display name from the registry (falls back to `app`)",
             "examples": [
-              "Spoo CLI"
+              "SnapLink CLI"
             ]
           },
           "icon": {
@@ -13443,7 +13443,7 @@
             "title": "Icon",
             "description": "Registry icon filename, or null when the entry is gone",
             "examples": [
-              "spoo-cli.svg"
+              "snaplink-cli.svg"
             ]
           },
           "scopes": {
@@ -14946,7 +14946,7 @@
               }
             ],
             "title": "Domain",
-            "description": "Custom domain fqdn to scope the short link under (e.g. `links.acme.com`). Requires authentication and ownership of an ACTIVE custom domain. Omit for the default spoo.me namespace.",
+            "description": "Custom domain fqdn to scope the short link under (e.g. `links.acme.com`). Requires authentication and ownership of an ACTIVE custom domain. Omit for the default snaplink.app namespace.",
             "examples": [
               "links.acme.com"
             ]
@@ -15069,7 +15069,7 @@
             "title": "Url",
             "description": "HTTPS URL that receives event deliveries.",
             "examples": [
-              "https://example.com/hooks/spoo"
+              "https://example.com/hooks/snaplink"
             ]
           },
           "events": {
@@ -16101,7 +16101,7 @@
           "fetched_at"
         ],
         "title": "ExpandResponse",
-        "description": "A URL's redirect chain, every hop listed in order.\n\n``blocklist_match`` is the only safety claim: whether any hop matches\nthe abuse blocklist spoo.me enforces at link creation."
+        "description": "A URL's redirect chain, every hop listed in order.\n\n``blocklist_match`` is the only safety claim: whether any hop matches\nthe abuse blocklist snaplink.app enforces at link creation."
       },
       "FeatureState": {
         "type": "string",
@@ -16667,7 +16667,7 @@
               }
             ],
             "title": "Image",
-            "description": "og:image \u2014 an https URL, or a `data:image/png|jpeg|webp;base64,` URI which is validated and stored on spoo's CDN. 1200x630 recommended; keep it under 300KB or WhatsApp silently drops it; SVG is rejected (no preview crawler renders it).",
+            "description": "og:image \u2014 an https URL, or a `data:image/png|jpeg|webp;base64,` URI which is validated and stored on SnapLink's CDN. 1200x630 recommended; keep it under 300KB or WhatsApp silently drops it; SVG is rejected (no preview crawler renders it).",
             "examples": [
               "https://example.com/og.png"
             ]
@@ -17866,13 +17866,13 @@
           "logo": {
             "type": "string",
             "enum": [
-              "spoo",
+              "snaplink",
               "none",
               "custom"
             ],
             "title": "Logo",
-            "description": "Center mark: `spoo`, `none`, or `custom` (one of your uploaded logos, named by `logo_url`). Anything but `spoo` needs the Pro plan.",
-            "default": "spoo"
+            "description": "Center mark: `snaplink`, `none`, or `custom` (one of your uploaded logos, named by `logo_url`). Anything but `snaplink` needs the Pro plan.",
+            "default": "snaplink"
           },
           "logo_url": {
             "anyOf": [
@@ -17925,7 +17925,7 @@
           "logo": {
             "type": "string",
             "enum": [
-              "spoo",
+              "snaplink",
               "none",
               "custom"
             ],
@@ -18107,10 +18107,10 @@
             "maxLength": 2048,
             "minLength": 1,
             "title": "Code Or Url",
-            "description": "Bare short code or full short URL \u2014 custom-domain URLs included (e.g. `abc123`, `spoo.me/abc123`, `https://go.customer.com/deal`)",
+            "description": "Bare short code or full short URL \u2014 custom-domain URLs included (e.g. `abc123`, `snaplink.app/abc123`, `https://go.customer.com/deal`)",
             "examples": [
               "abc123",
-              "https://spoo.me/abc123"
+              "https://snaplink.app/abc123"
             ]
           },
           "reason": {
@@ -20009,8 +20009,8 @@
             "title": "Short Url",
             "description": "Full shortened URL ready for sharing. Emoji aliases appear unencoded (clients/browsers percent-encode on use).",
             "examples": [
-              "https://spoo.me/mylink",
-              "https://spoo.me/\ud83d\ude80\ud83d\udd25"
+              "https://snaplink.app/mylink",
+              "https://snaplink.app/\ud83d\ude80\ud83d\udd25"
             ]
           },
           "long_url": {
@@ -20913,8 +20913,8 @@
       "ApiKeyAuth": {
         "type": "http",
         "scheme": "bearer",
-        "bearerFormat": "spoo_<key>",
-        "description": "API key authentication. Pass your key as: `Bearer spoo_<your_key>`"
+        "bearerFormat": "snap_<key>",
+        "description": "API key authentication. Pass your key as: `Bearer snap_<your_key>`"
       },
       "JWTAuth": {
         "type": "http",

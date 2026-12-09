@@ -19,7 +19,7 @@ Targets users with a profile picture (``pfp`` set) and no pinned prefix.
 The derivation mirrors ``services/image_ingest.owner_key_prefix`` exactly:
 HMAC-SHA256(SECRET_KEY, str(user_id)), first 16 hex chars.
 
-Standalone — no spoo project context required. Run anywhere uv is installed.
+Standalone — no SnapLink project context required. Run anywhere uv is installed.
 
 Reads ``MONGODB_URI``, ``SECRET_KEY``, and (optional) ``DB_NAME`` from the
 environment. Pass ``--env-file`` to ``uv run`` to load a dotenv file.

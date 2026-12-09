@@ -190,7 +190,7 @@ def split_destination(url: str) -> dict:
     """Split a destination URL into display parts for preview surfaces.
 
     Single source of truth for the legacy Jinja preview page AND the
-    public preview API (the spoo-landing mock mirrors this logic):
+    public preview API (the snaplink-frontend mock mirrors this logic):
     ``{url, domain, path, is_https}`` where ``path`` keeps query and
     fragment and collapses a bare ``"/"`` to ``""``.
 

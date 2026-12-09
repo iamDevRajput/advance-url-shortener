@@ -2,7 +2,7 @@
 Scope descriptions — the one backend source for consent-screen copy.
 
 Every ApiKeyScope maps to one plain-English sentence. The frontend keeps
-a mirrored copy (spoo-landing components/dashboard/scopes.ts) so scope
+a mirrored copy (snaplink-frontend components/dashboard/scopes.ts) so scope
 chips and the consent screen say the same thing.
 """
 
@@ -26,7 +26,7 @@ SCOPE_DESCRIPTIONS: dict[ApiKeyScope, str] = {
 
 # Shown for legacy grants that predate scoped consent — the grant is
 # full-account and must never read as "no access".
-LEGACY_FULL_ACCESS_DESCRIPTION = "Full access to your spoo.me account"
+LEGACY_FULL_ACCESS_DESCRIPTION = "Full access to your SnapLink account"
 
 
 def describe_scopes(scopes: list[ApiKeyScope] | list[str]) -> list[str]:

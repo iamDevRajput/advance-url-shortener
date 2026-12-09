@@ -26,9 +26,9 @@ class DomainStatus(str, Enum):
 class VerificationMethod(str, Enum):
     """How ownership of the fqdn is proven before activation."""
 
-    CNAME = "cname"  # CNAME <fqdn> -> custom.spoo.me
+    CNAME = "cname"  # CNAME <fqdn> -> custom.snaplink.local
     A_RECORD = "a_record"  # A <fqdn> -> origin IPv4 (apex domains)
-    TXT_CHALLENGE = "txt_challenge"  # TXT _spoo-challenge.<fqdn> = token
+    TXT_CHALLENGE = "txt_challenge"  # TXT _snaplink-challenge.<fqdn> = token
     SYSTEM = "system"  # reserved for the system-default row
     # CF SaaS paths — verifier polls Cloudflare instead of running DNS itself.
     # CF auto-renews certs forever once Delegated DCV CNAME is in place.

@@ -137,8 +137,8 @@ def test_contact_happy_path_sends_exact_legacy_embed():
         {"name": "Message", "value": "```hello there```"},
     ]
     assert embed["footer"] == {
-        "text": "spoo-me",
-        "icon_url": "https://spoo.me/static/images/favicon.png",
+        "text": "snaplink",
+        "icon_url": "https://snaplink.app/static/images/favicon.png",
     }
     assert "timestamp" in embed
 

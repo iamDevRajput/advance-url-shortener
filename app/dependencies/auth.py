@@ -44,7 +44,7 @@ class CurrentUser:
     """Resolved identity after auth check.
 
     ``api_key_doc`` is set when the request was authenticated via API key
-    (``Authorization: Bearer spoo_<raw>``).  It is ``None`` for JWT auth.
+    (``Authorization: Bearer snap_<raw>``).  It is ``None`` for JWT auth.
     Scope checks inspect ``api_key_doc.scopes`` when present, otherwise
     ``scopes`` (the JWT ``scp`` claim) when not None.
     """
@@ -78,7 +78,7 @@ async def get_current_user(
     """Resolve the current user from the Authorization header or access_token cookie.
 
     Auth resolution order (mirrors the existing Flask implementation):
-      1. Authorization: Bearer spoo_<raw>  →  API key path
+      1. Authorization: Bearer snap_<raw>  →  API key path
       2. Authorization: Bearer <jwt>        →  JWT path
       3. access_token cookie               →  JWT path
       4. None                              →  anonymous
@@ -99,8 +99,8 @@ async def get_current_user(
         token = auth_header.split(" ", 1)[1].strip()
 
         # ── API key path ──────────────────────────────────────────────────────
-        if token.startswith("spoo_"):
-            raw = token[len("spoo_") :]
+        if token.startswith("snap_"):
+            raw = token[len("snap_") :]
             token_hash = hash_token(raw)
             key_repo = ApiKeyRepository(db["api-keys"])
             try:

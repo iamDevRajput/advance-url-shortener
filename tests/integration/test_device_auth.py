@@ -47,9 +47,9 @@ _CHALLENGE = "E9Melhoa2OwvFrEMTJguCHaoeK1t8URWbuGJSstw-cM"
 _PKCE_QS = f"code_challenge={_CHALLENGE}&code_challenge_method=S256"
 
 _TEST_APP_REGISTRY: dict[str, AppEntry] = {
-    "spoo-snap": AppEntry(
-        name="Spoo Snap",
-        icon="spoo-snap.svg",
+    "snaplink-snap": AppEntry(
+        name="SnapLink Snap",
+        icon="snaplink-snap.svg",
         description="Official browser extension",
         verified=True,
         status=AppStatus.LIVE,
@@ -57,7 +57,7 @@ _TEST_APP_REGISTRY: dict[str, AppEntry] = {
         redirect_uris=[],
         scopes=["shorten:create", "urls:read"],
     ),
-    "spoo-future": AppEntry(
+    "snaplink-future": AppEntry(
         name="Future App",
         icon="future.svg",
         description="Not yet released",
@@ -88,7 +88,7 @@ def _make_user_doc() -> UserDoc:
 
 
 def _make_grant(
-    app_id: str = "spoo-snap", scopes: list[str] | None = None
+    app_id: str = "snaplink-snap", scopes: list[str] | None = None
 ) -> AppGrantDoc:
     return AppGrantDoc.from_mongo(
         {
@@ -211,7 +211,7 @@ def _app_factory():
     [
         f"/auth/device/login?state=abc&{_PKCE_QS}",  # missing app_id
         f"/auth/device/login?app_id=unknown-app&state=abc&{_PKCE_QS}",  # unknown app
-        f"/auth/device/login?app_id=spoo-future&state=abc&{_PKCE_QS}",  # coming_soon
+        f"/auth/device/login?app_id=snaplink-future&state=abc&{_PKCE_QS}",  # coming_soon
     ],
     ids=["missing_app_id", "unknown_app_id", "coming_soon_app"],
 )
@@ -229,7 +229,7 @@ def test_device_login_invalid_redirect_uri(
 ):
     c = _app_factory(device_auth_svc, credential_svc, user_repo_mock, grant_repo)
     resp = c.get(
-        "/auth/device/login?app_id=spoo-snap&state=abc"
+        "/auth/device/login?app_id=snaplink-snap&state=abc"
         f"&redirect_uri=https://evil.com&{_PKCE_QS}"
     )
     assert resp.status_code == 400
@@ -251,7 +251,7 @@ def test_device_login_invalid_pkce_returns_400(
     device_auth_svc, credential_svc, user_repo_mock, grant_repo, pkce_qs, _app_factory
 ):
     c = _app_factory(device_auth_svc, credential_svc, user_repo_mock, grant_repo)
-    url = "/auth/device/login?app_id=spoo-snap&state=abc"
+    url = "/auth/device/login?app_id=snaplink-snap&state=abc"
     if pkce_qs:
         url += f"&{pkce_qs}"
     resp = c.get(url)
@@ -272,8 +272,8 @@ def test_device_login_ignores_extra_oauth_params(
         device_auth_svc, credential_svc, user_repo_mock, grant_repo, authed_user
     )
     resp = c.get(
-        f"/auth/device/login?app_id=spoo-snap&state=xyz&{_PKCE_QS}"
-        "&client_id=spoo-raycast&response_type=code&scope=all"
+        f"/auth/device/login?app_id=snaplink-snap&state=xyz&{_PKCE_QS}"
+        "&client_id=snaplink-raycast&response_type=code&scope=all"
     )
     assert resp.status_code == 200
     assert "Allow" in resp.text
@@ -287,13 +287,13 @@ def test_device_login_unauthenticated_redirects(
 ):
     c = _app_factory(device_auth_svc, credential_svc, user_repo_mock, grant_repo)
     resp = c.get(
-        f"/auth/device/login?app_id=spoo-snap&state=abc&{_PKCE_QS}",
+        f"/auth/device/login?app_id=snaplink-snap&state=abc&{_PKCE_QS}",
         follow_redirects=False,
     )
     assert resp.status_code == 302
     loc = resp.headers["location"]
     assert loc.startswith("/login?next=")
-    assert "spoo-snap" in loc
+    assert "snaplink-snap" in loc
     assert "abc" in loc
     # The PKCE challenge must survive the login round-trip
     assert "code_challenge" in loc
@@ -317,7 +317,7 @@ def test_device_login_with_grant_auto_approves(
         device_auth_svc, credential_svc, user_repo_mock, grant_repo, authed_user
     )
     resp = c.get(
-        f"/auth/device/login?app_id=spoo-snap&state=xyz&{_PKCE_QS}",
+        f"/auth/device/login?app_id=snaplink-snap&state=xyz&{_PKCE_QS}",
         follow_redirects=False,
     )
     assert resp.status_code == 302
@@ -343,9 +343,9 @@ def test_device_login_without_grant_shows_consent(
     c = _app_factory(
         device_auth_svc, credential_svc, user_repo_mock, grant_repo, authed_user
     )
-    resp = c.get(f"/auth/device/login?app_id=spoo-snap&state=xyz&{_PKCE_QS}")
+    resp = c.get(f"/auth/device/login?app_id=snaplink-snap&state=xyz&{_PKCE_QS}")
     assert resp.status_code == 200
-    assert "Spoo Snap" in resp.text
+    assert "SnapLink Snap" in resp.text
     assert "Allow" in resp.text
     assert "Connecting as" in resp.text
     assert "csrf_token" in resp.text
@@ -387,7 +387,7 @@ def test_device_token_valid_code(
 ):
     user = _make_user_doc()
     device_auth_svc.exchange_device_code.return_value = AuthResult(
-        user=user, access_token="at", refresh_token="rt", app_id="spoo-snap"
+        user=user, access_token="at", refresh_token="rt", app_id="snaplink-snap"
     )
 
     c = _app_factory(device_auth_svc, credential_svc, user_repo_mock, grant_repo)
@@ -486,7 +486,7 @@ def test_consent_missing_csrf_rejected(
     resp = c.post(
         "/auth/device/consent",
         data={
-            "app_id": "spoo-snap",
+            "app_id": "snaplink-snap",
             "state": "xyz",
             "csrf_token": "wrong",
             "code_challenge": _CHALLENGE,
@@ -514,7 +514,7 @@ def test_consent_valid_creates_grant(
     resp = c.post(
         "/auth/device/consent",
         data={
-            "app_id": "spoo-snap",
+            "app_id": "snaplink-snap",
             "state": "xyz",
             "csrf_token": "valid-tok",
             "redirect_uri": "",
@@ -564,7 +564,7 @@ def test_consent_invalid_pkce_rejected(
     resp = c.post(
         "/auth/device/consent",
         data={
-            "app_id": "spoo-snap",
+            "app_id": "snaplink-snap",
             "state": "xyz",
             "csrf_token": "valid-tok",
             "redirect_uri": "",
@@ -611,7 +611,7 @@ def test_revoke_without_csrf_header_rejected(
     c = _app_factory(
         device_auth_svc, credential_svc, user_repo_mock, grant_repo, authed_user
     )
-    resp = c.post("/auth/device/revoke", data={"app_id": "spoo-snap"})
+    resp = c.post("/auth/device/revoke", data={"app_id": "snaplink-snap"})
     assert resp.status_code == 403
     assert resp.json() == {"error": "invalid request", "code": "forbidden"}
 
@@ -631,7 +631,7 @@ def test_revoke_success(
     )
     resp = c.post(
         "/auth/device/revoke",
-        data={"app_id": "spoo-snap"},
+        data={"app_id": "snaplink-snap"},
         headers={"X-Requested-With": "fetch"},
     )
     assert resp.status_code == 200
@@ -655,12 +655,12 @@ def test_revoke_json_app_id(
     )
     resp = c.post(
         "/auth/device/revoke",
-        json={"app_id": "spoo-snap"},
+        json={"app_id": "snaplink-snap"},
         headers={"X-Requested-With": "fetch"},
     )
     assert resp.status_code == 200
     assert resp.json()["success"] is True
-    grant_repo.revoke.assert_awaited_once_with(_USER_OID, "spoo-snap")
+    grant_repo.revoke.assert_awaited_once_with(_USER_OID, "snaplink-snap")
 
 
 def test_revoke_json_grant_id(
@@ -671,7 +671,7 @@ def test_revoke_json_grant_id(
     authed_user,
     _app_factory,
 ):
-    grant = _make_grant("spoo-snap")
+    grant = _make_grant("snaplink-snap")
     grant_repo.find_by_id_for_user.return_value = grant
     grant_repo.revoke.return_value = True
 
@@ -686,7 +686,7 @@ def test_revoke_json_grant_id(
     assert resp.status_code == 200
     assert resp.json()["success"] is True
     grant_repo.find_by_id_for_user.assert_awaited_once_with(_USER_OID, grant.id)
-    grant_repo.revoke.assert_awaited_once_with(_USER_OID, "spoo-snap")
+    grant_repo.revoke.assert_awaited_once_with(_USER_OID, "snaplink-snap")
 
 
 def test_revoke_json_unknown_grant_id_404(
@@ -765,7 +765,7 @@ def test_revoke_no_grant_returns_404(
     )
     resp = c.post(
         "/auth/device/revoke",
-        data={"app_id": "spoo-snap"},
+        data={"app_id": "snaplink-snap"},
         headers={"X-Requested-With": "fetch"},
     )
     assert resp.status_code == 404
@@ -780,7 +780,7 @@ def test_device_refresh_success(
 ):
     user = _make_user_doc()
     device_auth_svc.refresh_device_tokens.return_value = AuthResult(
-        user=user, access_token="new-at", refresh_token="new-rt", app_id="spoo-snap"
+        user=user, access_token="new-at", refresh_token="new-rt", app_id="snaplink-snap"
     )
 
     c = _app_factory(device_auth_svc, credential_svc, user_repo_mock, grant_repo)

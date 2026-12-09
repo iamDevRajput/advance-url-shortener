@@ -33,9 +33,9 @@ async def ingest_edge_clicks(
     body = await request.body()
     verify_signature(
         secrets,
-        key_id=request.headers.get("X-Spoo-Edge-Key-Id"),
-        timestamp=request.headers.get("X-Spoo-Edge-Timestamp"),
-        signature=request.headers.get("X-Spoo-Edge-Signature"),
+        key_id=request.headers.get("X-SnapLink-Edge-Key-Id"),
+        timestamp=request.headers.get("X-SnapLink-Edge-Timestamp"),
+        signature=request.headers.get("X-SnapLink-Edge-Signature"),
         body=body,
     )
 

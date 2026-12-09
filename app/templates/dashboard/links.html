@@ -667,7 +667,7 @@
     // Pass host URL to the dashboard script. systemDefaultDomain is the
     // canonical fqdn the backend writes to `urls.domain` for default-host
     // links — diverges from hostUrl's hostname in dev (localhost:8000 vs
-    // spoo.local) so the picker can't derive it from hostUrl alone.
+    // snaplink.local) so the picker can't derive it from hostUrl alone.
     window.dashboardConfig = {
         hostUrl: "{{ host_url }}",
         systemDefaultDomain: "{{ system_default_domain or '' }}"

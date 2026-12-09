@@ -10,10 +10,10 @@ the SHA-256 in ``blocked_image_hashes``.
 Usage::
 
     # Preview what will be affected without mutating anything
-    uv run python scripts/csam_takedown.py https://media.spoo.me/og/<prefix>/<sha256>.png --dry-run
+    uv run python scripts/csam_takedown.py https://media.snaplink.app/og/<prefix>/<sha256>.png --dry-run
 
     # Execute takedown and suspend the uploader
-    uv run python scripts/csam_takedown.py https://media.spoo.me/og/<prefix>/<sha256>.png --suspend-user --report-ref CF-12345
+    uv run python scripts/csam_takedown.py https://media.snaplink.app/og/<prefix>/<sha256>.png --suspend-user --report-ref CF-12345
 """
 
 from __future__ import annotations

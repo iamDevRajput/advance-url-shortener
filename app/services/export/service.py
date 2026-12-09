@@ -133,4 +133,4 @@ class ExportService:
 def _link_filename(base: str, url: UrlV2Doc) -> str:
     """Derive the per-link filename from the formatter's account one."""
     tag = url.alias if _FILENAME_SAFE_ALIAS.fullmatch(url.alias or "") else str(url.id)
-    return base.replace("spoo-me-export", f"spoo-me-export-{tag}", 1)
+    return base.replace("snaplink-export", f"snaplink-export-{tag}", 1)

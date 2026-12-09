@@ -15,7 +15,7 @@ from pymongo.errors import (
 
 from .conftest import URL_OID, USER_OID, _url_v2_doc, make_collection
 
-DOMAIN = "spoo.me"
+DOMAIN = "snaplink.app"
 
 
 class TestUrlRepository:
@@ -533,12 +533,12 @@ class TestBlockActiveByAliases:
         col.update_many = AsyncMock(return_value=MagicMock(modified_count=2))
         repo = self._repo(col)
         n = await repo.block_active_by_aliases(
-            [("abc", "spoo.me"), ("xyz", "go.acme.com")], reason="compromised"
+            [("abc", "snaplink.app"), ("xyz", "go.acme.com")], reason="compromised"
         )
         assert n == 2
         flt, ops = col.update_many.await_args.args
         assert flt["$or"] == [
-            {"alias": "abc", "domain": "spoo.me"},
+            {"alias": "abc", "domain": "snaplink.app"},
             {"alias": "xyz", "domain": "go.acme.com"},
         ]
         assert flt["status"] == "ACTIVE"
@@ -853,7 +853,7 @@ class TestBlockCausesPerHost:
     @pytest.mark.asyncio
     async def test_per_link_block_carries_no_host_cause(self):
         repo, col = self._repo()
-        await repo.block_active_by_aliases([("abc", "spoo.me")], reason="r")
+        await repo.block_active_by_aliases([("abc", "snaplink.app")], reason="r")
         assert col.update_many.await_args.args[1]["$set"]["blocked_hosts"] is None
 
     @pytest.mark.asyncio

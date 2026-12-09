@@ -179,7 +179,7 @@ class _World:
             self.billing_events,
             self.redis,
             settings,
-            app_url="https://spoo.me",
+            app_url="https://snaplink.app",
             users=self.users,
             entitlement_events=self.ent_events,
             mailer=self.mailer,
@@ -210,7 +210,7 @@ class _World:
             CustomDomainRepository(FakeCollection("custom_domains")),
             FeatureFlagRepository(FakeCollection("feature_flags")),
             self.mailer,
-            app_url="https://spoo.me",
+            app_url="https://snaplink.app",
             clock=lambda: now,
         )
 
@@ -226,8 +226,8 @@ class TestWelcomeProEmail:
         assert subject == "Welcome to SnapLink Pro"
         assert template == "welcome_pro.html"
         assert ctx["user_name"] == "Alex"
-        assert "https://spoo.me/dashboard/domains" in text
-        assert "https://spoo.me/upgrade/welcome" in text
+        assert "https://snaplink.app/dashboard/domains" in text
+        assert "https://snaplink.app/upgrade/welcome" in text
 
         # Subsequent renewal and replayed activation must not resend.
         assert await w.deliver("subscription_updated_renewal") == "applied"
@@ -389,7 +389,7 @@ class TestPaymentFailedEmail:
         assert "payment failed" in subject.lower()
         assert template == "payment_failed.html"
         assert ctx["user_name"] == "Alex"
-        assert "https://spoo.me/dashboard/settings" in text
+        assert "https://snaplink.app/dashboard/settings" in text
 
         # Recover and fail again in the SAME billing period: still deduped.
         recover = _load("subscription_activated")
@@ -438,7 +438,7 @@ class TestPlanCancelledEmail:
         assert template == "plan_cancelled.html"
         assert ctx["period_end_date"] == "October 4, 2026"
         assert "October 4, 2026" in text
-        assert "https://spoo.me/dashboard/settings" in text
+        assert "https://snaplink.app/dashboard/settings" in text
 
     @pytest.mark.asyncio
     async def test_api_cancel_and_subsequent_webhook_only_send_once(self):
@@ -705,11 +705,11 @@ class TestEndToEndZeptoMailRendering:
         provider = ZeptoMailProvider(
             settings=EmailSettings(
                 zepto_api_token="test-token",
-                zepto_from_email="noreply@spoo.me",
-                zepto_from_name="spoo.me",
+                zepto_from_email="noreply@snaplink.app",
+                zepto_from_name="snaplink.app",
             ),
             http_client=http,
-            app_url="https://spoo.me/",
+            app_url="https://snaplink.app/",
         )
         w = _World(mailer=provider)  # type: ignore[arg-type]
 
@@ -725,8 +725,8 @@ class TestEndToEndZeptoMailRendering:
         for payload in payloads:
             assert payload["to"][0]["email_address"]["address"] == "alex@example.com"
             assert payload["to"][0]["email_address"]["name"] == "Alex"
-            assert "https://spoo.me//static" not in payload["htmlbody"]
-            assert "https://spoo.me//dashboard" not in payload["htmlbody"]
+            assert "https://snaplink.app//static" not in payload["htmlbody"]
+            assert "https://snaplink.app//dashboard" not in payload["htmlbody"]
             assert "\u2014" not in payload["htmlbody"]
             assert "\u2014" not in payload["textbody"]
         assert "Welcome to SnapLink Pro" in payloads[0]["htmlbody"]

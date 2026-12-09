@@ -27,7 +27,7 @@ class TestUrlV2Doc:
             "_id": oid(),
             "alias": "abc1234",
             "owner_id": oid(),
-            "domain": "spoo.me",
+            "domain": "snaplink.app",
             "created_at": now(),
             "long_url": "https://example.com",
         }
@@ -65,7 +65,7 @@ class TestUrlV2Doc:
         base = {
             "_id": oid(),
             "alias": "abc1234",
-            "domain": "spoo.me",
+            "domain": "snaplink.app",
             "created_at": now(),
             "long_url": "https://example.com",
         }
@@ -127,12 +127,12 @@ class TestUrlV2Doc:
             {
                 "_id": oid(),
                 "alias": "abc1234",
-                "domain": "  Spoo.Me  ",
+                "domain": "  SnapLink.App  ",
                 "created_at": now(),
                 "long_url": "https://example.com",
             }
         )
-        assert doc.domain == "spoo.me"
+        assert doc.domain == "snaplink.app"
 
     def test_from_mongo_none_returns_none(self):
         assert UrlV2Doc.from_mongo(None) is None
@@ -209,7 +209,7 @@ class TestUrlV2DocGeoRules:
             "_id": oid(),
             "alias": "abc1234",
             "owner_id": oid(),
-            "domain": "spoo.me",
+            "domain": "snaplink.app",
             "created_at": now(),
             "long_url": "https://example.com",
         }
@@ -235,7 +235,7 @@ class TestUrlV2DocAbVariants:
             "_id": oid(),
             "alias": "abc1234",
             "owner_id": oid(),
-            "domain": "spoo.me",
+            "domain": "snaplink.app",
             "created_at": now(),
             "long_url": "https://example.com",
         }
@@ -315,7 +315,7 @@ class TestLinkMetaTags:
             {
                 "_id": oid(),
                 "alias": "abc1234",
-                "domain": "spoo.me",
+                "domain": "snaplink.app",
                 "created_at": now(),
                 "long_url": "https://example.com",
                 "meta_tags": {"title": "T", "description": "D"},
@@ -331,7 +331,7 @@ class TestLinkMetaTags:
             {
                 "_id": oid(),
                 "alias": "abc1234",
-                "domain": "spoo.me",
+                "domain": "snaplink.app",
                 "created_at": now(),
                 "long_url": "https://example.com",
             }
@@ -352,7 +352,7 @@ class TestUrlV2DocEffectiveStatus:
             "_id": oid(),
             "alias": "abc1234",
             "owner_id": oid(),
-            "domain": "spoo.me",
+            "domain": "snaplink.app",
             "created_at": now(),
             "long_url": "https://example.com",
         }
@@ -432,7 +432,7 @@ class TestUrlDestination:
         # deserialize without it.
         doc = UrlV2Doc(
             alias="abc",
-            domain="spoo.me",
+            domain="snaplink.app",
             created_at=now(),
             long_url="https://example.com",
         )
@@ -441,7 +441,7 @@ class TestUrlDestination:
     def test_v2_doc_accepts_dest_subdoc(self):
         doc = UrlV2Doc(
             alias="abc",
-            domain="spoo.me",
+            domain="snaplink.app",
             created_at=now(),
             long_url="https://a.evil.com/kit",
             dest=UrlDestination.from_url("https://a.evil.com/kit"),
@@ -458,7 +458,7 @@ class TestEffectiveStatusScheduled:
             "_id": oid(),
             "alias": "abc1234",
             "owner_id": oid(),
-            "domain": "spoo.me",
+            "domain": "snaplink.app",
             "created_at": now(),
             "long_url": "https://example.com",
         }

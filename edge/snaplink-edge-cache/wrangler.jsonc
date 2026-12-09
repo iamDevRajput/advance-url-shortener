@@ -1,6 +1,6 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
-	"name": "spoo-edge-cache",
+	"name": "snaplink-edge-cache",
 	"main": "src/index.ts",
 	"compatibility_date": "2026-07-01",
 	// Structured Workers Logs; head_sampling_rate is the volume dial and
@@ -56,12 +56,12 @@
 		"production": {
 			"routes": [
 				{
-					"pattern": "spoo.me/*",
-					"zone_name": "spoo.me"
+					"pattern": "snaplink.app/*",
+					"zone_name": "snaplink.app"
 				},
 				{
-					"pattern": "www.spoo.me/*",
-					"zone_name": "spoo.me"
+					"pattern": "www.snaplink.app/*",
+					"zone_name": "snaplink.app"
 				}
 			],
 			"kv_namespaces": [
@@ -75,20 +75,20 @@
 				}
 			],
 			"vars": {
-				"ORIGIN": "https://spoo.me",
+				"ORIGIN": "https://snaplink.app",
 				"EDGE_CLICKS_KEY_ID": "k1"
 			},
 			"secrets": { "required": ["EDGE_CLICKS_SECRET"] },
 			"queues": {
-				"producers": [{ "binding": "CLICKS", "queue": "spoo-edge-clicks" }],
+				"producers": [{ "binding": "CLICKS", "queue": "snaplink-edge-clicks" }],
 				"consumers": [
 					{
-						"queue": "spoo-edge-clicks",
+						"queue": "snaplink-edge-clicks",
 						"max_batch_size": 100,
 						"max_batch_timeout": 5,
 						"max_retries": 5,
 						"retry_delay": 30,
-						"dead_letter_queue": "spoo-edge-clicks-dlq"
+						"dead_letter_queue": "snaplink-edge-clicks-dlq"
 					}
 				]
 			},
@@ -101,8 +101,8 @@
 		"beta": {
 			"routes": [
 				{
-					"pattern": "beta.spoo.me/*",
-					"zone_name": "spoo.me"
+					"pattern": "beta.snaplink.app/*",
+					"zone_name": "snaplink.app"
 				}
 			],
 			"kv_namespaces": [
@@ -116,20 +116,20 @@
 				}
 			],
 			"vars": {
-				"ORIGIN": "https://beta.spoo.me",
+				"ORIGIN": "https://beta.snaplink.app",
 				"EDGE_CLICKS_KEY_ID": "k1"
 			},
 			"secrets": { "required": ["EDGE_CLICKS_SECRET"] },
 			"queues": {
-				"producers": [{ "binding": "CLICKS", "queue": "spoo-edge-clicks-beta" }],
+				"producers": [{ "binding": "CLICKS", "queue": "snaplink-edge-clicks-beta" }],
 				"consumers": [
 					{
-						"queue": "spoo-edge-clicks-beta",
+						"queue": "snaplink-edge-clicks-beta",
 						"max_batch_size": 100,
 						"max_batch_timeout": 5,
 						"max_retries": 5,
 						"retry_delay": 30,
-						"dead_letter_queue": "spoo-edge-clicks-beta-dlq"
+						"dead_letter_queue": "snaplink-edge-clicks-beta-dlq"
 					}
 				]
 			},

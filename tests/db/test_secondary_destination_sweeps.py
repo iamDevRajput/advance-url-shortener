@@ -27,7 +27,7 @@ async def _insert(
         {
             "_id": ObjectId(),
             "alias": alias,
-            "domain": "spoo.me",
+            "domain": "snaplink.app",
             "owner_id": ANONYMOUS_OWNER_ID,
             "created_at": datetime.now(timezone.utc),
             "long_url": long_url,

@@ -36,7 +36,7 @@ def _payload(image_url="https://ext.example.com/og.png") -> dict:
     return MetaImageValidateEvent(
         url_id=str(URL_ID),
         alias="abc1234",
-        domain="spoo.me",
+        domain="snaplink.app",
         image_url=image_url,
     ).model_dump(mode="json")
 
@@ -63,7 +63,7 @@ class TestConsume:
         assert args[0] == URL_ID
         assert args[1] == "https://ext.example.com/og.png"
         assert args[2]["width"] == 1200 and args[2]["height"] == 630
-        cache.invalidate.assert_awaited_once_with("abc1234", "spoo.me")
+        cache.invalidate.assert_awaited_once_with("abc1234", "snaplink.app")
 
     @pytest.mark.asyncio
     async def test_hard_failure_clears_image(self):

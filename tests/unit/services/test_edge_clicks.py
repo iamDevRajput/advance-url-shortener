@@ -114,7 +114,7 @@ class FakePipeline:
 
 def _click(**overrides):
     base = {
-        "host": "spoo.me",
+        "host": "snaplink.app",
         "code": "abc1234",
         "ts": int(time.time() * 1000),
         "ray": "ray-1",
@@ -241,7 +241,7 @@ class TestIngest:
         old = int((time.time() - 8 * 86_400) * 1000)
 
         result = await ing.ingest(
-            [{"host": "spoo.me"}, _click(ip=""), _click(ts=old, ray="old")]
+            [{"host": "snaplink.app"}, _click(ip=""), _click(ts=old, ray="old")]
         )
 
         assert result.to_dict() == {"accepted": 0, "duplicate": 0, "skipped": 3}

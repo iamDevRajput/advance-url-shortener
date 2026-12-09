@@ -321,7 +321,7 @@ def build_copy(event_type: str, timestamp: str, payload: dict[str, Any]) -> Copy
     title = _title(event_type, link)
     url = link.get("short_url") if _present(link.get("short_url")) else None
     notice = _notice(payload)
-    context = f"spoo.me · {timestamp}" + (f" · {notice}" if notice else "")
+    context = f"SnapLink · {timestamp}" + (f" · {notice}" if notice else "")
     label = EVENT_LABELS.get(event_type, event_type)
     display = (
         f"{link.get('domain')}/{link.get('alias')}"

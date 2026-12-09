@@ -14,7 +14,7 @@ from app.shared.url_utils import (
 
 class TestExtractHostname:
     def test_returns_hostname_from_full_url(self):
-        assert extract_hostname("https://spoo.me/path") == "spoo.me"
+        assert extract_hostname("https://snaplink.app/path") == "snaplink.app"
 
     def test_returns_hostname_with_port(self):
         # urlparse strips the port from .hostname
@@ -32,14 +32,14 @@ class TestExtractHostname:
 
 class TestExtractFqdn:
     def test_lowercases(self):
-        assert extract_fqdn("HTTPS://SPOO.ME/abc") == "spoo.me"
+        assert extract_fqdn("HTTPS://SNAPLINK.APP/abc") == "snaplink.app"
 
     def test_strips_trailing_dot(self):
         # Fully qualified DNS notation includes a trailing dot for the root.
-        assert extract_fqdn("https://spoo.me./abc") == "spoo.me"
+        assert extract_fqdn("https://snaplink.app./abc") == "snaplink.app"
 
     def test_strips_port(self):
-        assert extract_fqdn("https://spoo.me:8443/x") == "spoo.me"
+        assert extract_fqdn("https://snaplink.app:8443/x") == "snaplink.app"
 
     def test_handles_subdomain(self):
         assert extract_fqdn("https://links.acme.com/x") == "links.acme.com"
@@ -57,7 +57,7 @@ class TestExtractFqdn:
         # Two calls with equivalent inputs return identical strings — needed
         # so the cache key, the seeded custom_domains row, and the request
         # middleware all agree on the canonical form.
-        assert extract_fqdn("HTTPS://Spoo.Me./") == extract_fqdn("https://spoo.me")
+        assert extract_fqdn("HTTPS://SnapLink.App./") == extract_fqdn("https://snaplink.app")
 
 
 class TestNormaliseFqdn:
@@ -119,11 +119,11 @@ class TestParseDestination:
         assert parts["registrable_domain"] == "example.co.uk"
 
     def test_userinfo_spoof_uses_real_host(self):
-        # https://www.instagram.com@spoo.me/x — the instagram part is
-        # userinfo, the real host is spoo.me. Observed in a live campaign.
-        parts = parse_destination("https://www.instagram.com@spoo.me/MrNpzIk")
-        assert parts["host"] == "spoo.me"
-        assert parts["registrable_domain"] == "spoo.me"
+        # https://www.instagram.com@snaplink.app/x — the instagram part is
+        # userinfo, the real host is snaplink.app. Observed in a live campaign.
+        parts = parse_destination("https://www.instagram.com@snaplink.app/MrNpzIk")
+        assert parts["host"] == "snaplink.app"
+        assert parts["registrable_domain"] == "snaplink.app"
 
     def test_ip_literal_is_its_own_key(self):
         parts = parse_destination("http://93.184.216.34:8080/x")

@@ -1,7 +1,7 @@
 """Edge cache wire contract — KV key format and entry shape.
 
-Consumed by the TS Worker in ``edge/spoo-edge-cache/``; pinned from both
-sides by ``edge/spoo-edge-cache/contract/`` (schema + fixtures). Changes
+Consumed by the TS Worker in ``edge/snaplink-edge-cache/``; pinned from both
+sides by ``edge/snaplink-edge-cache/contract/`` (schema + fixtures). Changes
 here are cross-language: update the fixtures and the Worker in the same
 commit. Promotion policy lives in :mod:`services.edge_cache.promotion`
 and can change freely; this module should stay stable.
@@ -22,7 +22,7 @@ def cache_key(domain: str, short_code: str) -> str:
 
 class EdgeCacheEntry(BaseModel):
     """The KV value the Worker serves from. Schema pinned by
-    ``edge/spoo-edge-cache/contract/entry.schema.json``.
+    ``edge/snaplink-edge-cache/contract/entry.schema.json``.
 
     ``redirect``: serve Location to everyone (+ ``og_html`` to preview
     bots when present). ``og_only``: serve ``og_html`` to preview bots,

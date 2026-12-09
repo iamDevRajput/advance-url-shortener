@@ -9,7 +9,7 @@ from pydantic import BaseModel, Field
 DotStyle = Literal["square", "rounded", "extra-rounded"]
 MarkerBorder = Literal["square", "rounded-square", "circle"]
 MarkerCenter = Literal["square", "circle"]
-QrLogo = Literal["spoo", "none", "custom"]
+QrLogo = Literal["snaplink", "none", "custom"]
 
 
 class QrStyle(BaseModel):
@@ -17,13 +17,13 @@ class QrStyle(BaseModel):
     marker_border: MarkerBorder = "rounded-square"
     marker_center: MarkerCenter = "circle"
     color: str = Field(default="#1B1B1F", pattern=r"^#[0-9A-Fa-f]{6}$")
-    logo: QrLogo = "spoo"
+    logo: QrLogo = "snaplink"
     # One of the owner's uploaded logos; set only when logo is "custom".
     logo_url: str | None = None
 
     @property
     def needs_pro(self) -> bool:
-        return self.logo != "spoo"
+        return self.logo != "snaplink"
 
 
 class QrLogoDoc(BaseModel):

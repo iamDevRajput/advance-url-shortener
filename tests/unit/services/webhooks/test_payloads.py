@@ -24,7 +24,7 @@ def _doc(owner_id: ObjectId = _OWNER) -> UrlV2Doc:
     doc = UrlV2Doc(
         alias="drop",
         owner_id=owner_id,
-        domain="spoo.me",
+        domain="snaplink.app",
         created_at=datetime(2026, 7, 1, tzinfo=timezone.utc),
         long_url="https://example.com/x",
         password="argon2-hash-material",
@@ -51,7 +51,7 @@ def _click_event(user_agent: str = "Mozilla/5.0 (X11; Linux x86_64)") -> ClickEv
             url_status="ACTIVE",
             schema_version="v2",
             owner_id=str(_OWNER),
-            domain="spoo.me",
+            domain="snaplink.app",
         ),
         client_ip="203.0.113.9",
         user_agent=user_agent,
@@ -93,7 +93,7 @@ class TestLinkExpired:
 
 class TestLinkClicked:
     async def test_builds_valid_payload_with_no_ip(self):
-        event = await build_link_clicked(_click_event(), "spoo.me")
+        event = await build_link_clicked(_click_event(), "snaplink.app")
         assert event is not None
         validate_payload("link.clicked", event.data)
         assert "203.0.113.9" not in str(event.data)
@@ -102,7 +102,7 @@ class TestLinkClicked:
 
     async def test_user_agent_bounded_and_stripped(self):
         crafted = "Mozilla/5.0 \x00\x1b[31m" + "A" * 2000
-        event = await build_link_clicked(_click_event(user_agent=crafted), "spoo.me")
+        event = await build_link_clicked(_click_event(user_agent=crafted), "snaplink.app")
         assert event is not None
         ua = event.data["user_agent"]
         assert len(ua) <= 512
@@ -115,12 +115,12 @@ class TestLinkClicked:
 
         geoip = AsyncMock()
         geoip.get_country_code = AsyncMock(return_value="DE")
-        event = await build_link_clicked(_click_event(), "spoo.me", geoip=geoip)
+        event = await build_link_clicked(_click_event(), "snaplink.app", geoip=geoip)
         assert event.data["country"] == "DE"
         validate_payload("link.clicked", event.data)
 
     async def test_bot_click_flagged_not_suppressed(self):
-        event = await build_link_clicked(_click_event(user_agent="curl/8.0"), "spoo.me")
+        event = await build_link_clicked(_click_event(user_agent="curl/8.0"), "snaplink.app")
         assert event is not None
         assert event.data["is_bot"] is True
 

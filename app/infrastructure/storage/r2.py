@@ -40,7 +40,7 @@ _NOSNIFF = "nosniff"
 # Local MinIO-style dev endpoints may skip TLS; everything else must not.
 _LOOPBACK_HOSTS = ("localhost", "127.0.0.1", "::1")
 _WARM_TIMEOUT_SECONDS = 5.0
-_WARM_USER_AGENT = "spoo-cache-warm/1.0"
+_WARM_USER_AGENT = "snaplink-cache-warm/1.0"
 
 
 def is_r2_dev_url(url: str | None) -> bool:

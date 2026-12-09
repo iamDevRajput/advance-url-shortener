@@ -140,6 +140,6 @@ class TestWantsPreview:
         root = Path(__file__).resolve().parents[3]
         a = (root / "app" / "data" / "preview_bots.json").read_bytes()
         b = (
-            root / "edge" / "spoo-edge-cache" / "contract" / "preview_bots.json"
+            root / "edge" / "snaplink-edge-cache" / "contract" / "preview_bots.json"
         ).read_bytes()
         assert a == b

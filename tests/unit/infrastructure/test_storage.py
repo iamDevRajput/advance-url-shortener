@@ -85,7 +85,7 @@ def _client(status=200, **overrides) -> tuple[R2StorageClient, AsyncMock]:
         access_key_id="key",
         secret_access_key="secret",
         bucket="og-images",
-        public_base_url="https://og.spoo.me/",
+        public_base_url="https://og.snaplink.app/",
     )
     kwargs.update(overrides)
     return R2StorageClient(**kwargs), http
@@ -100,13 +100,13 @@ class TestR2StorageClient:
 
     def test_public_url_strips_trailing_slash(self):
         client, _ = _client()
-        assert client.public_url("og/u/abc.png") == "https://og.spoo.me/og/u/abc.png"
+        assert client.public_url("og/u/abc.png") == "https://og.snaplink.app/og/u/abc.png"
 
     @pytest.mark.asyncio
     async def test_put_object_success(self):
         client, http = _client()
         url = await client.put_object("og/u/abc.png", b"data", content_type="image/png")
-        assert url == "https://og.spoo.me/og/u/abc.png"
+        assert url == "https://og.snaplink.app/og/u/abc.png"
         method, target = http.request.call_args.args
         assert method == "PUT"
         assert target == "https://acc.r2.cloudflarestorage.com/og-images/og/u/abc.png"

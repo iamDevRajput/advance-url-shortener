@@ -2,7 +2,7 @@
 
 Cloudflare's CSAM Scanning Tool hashes images passing through the proxied
 R2 custom domain, blocks matches at the edge (HTTP 451), reports to NCMEC,
-and emails the matched URL/path. This service handles spoo's side in one
+and emails the matched URL/path. This service handles SnapLink's side in one
 idempotent call:
 
 1. Parse the flagged URL, R2 key, or bare SHA-256 to extract asset kind,
@@ -164,7 +164,7 @@ class CsamTakedownService:
         edge_kv: CloudflareKVClient | None = None,
         r2_storage: R2StorageClient | None = None,
         public_base_url: str | None = None,
-        system_default_domain: str = "spoo.me",
+        system_default_domain: str = "snaplink.app",
     ) -> None:
         self._user_repo = user_repo
         self._url_repo = url_repo

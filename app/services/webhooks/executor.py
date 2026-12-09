@@ -47,7 +47,7 @@ from app.shared.datetime_utils import as_aware_utc
 log = get_logger(__name__)
 
 SECRET_ENC_DOMAIN = "webhook-signing-secret-v1"
-USER_AGENT = "spoo.me-webhooks/1.0 (+https://spoo.me)"
+USER_AGENT = "snaplink-webhooks/1.0 (+https://advance-url-shortener.onrender.com)"
 
 # Standard Webhooks retry convention: immediate, 5s, 5m, 30m, 2h, 5h, 10h.
 RETRY_SCHEDULE_SECONDS = (0, 5, 300, 1800, 7200, 18000, 36000)

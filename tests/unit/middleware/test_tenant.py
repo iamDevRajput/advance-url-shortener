@@ -60,7 +60,7 @@ def _custom_tenant(
     )
 
 
-def _system_tenant(fqdn: str = "spoo.me") -> TenantInfo:
+def _system_tenant(fqdn: str = "snaplink.app") -> TenantInfo:
     return TenantInfo(
         domain_id=None,
         fqdn=fqdn,
@@ -101,9 +101,9 @@ class TestTenantMiddleware:
         resolver = MagicMock()
         resolver.resolve = AsyncMock(return_value=_system_tenant())
         with _client(resolver) as client:
-            r = client.get("/", headers={"host": "spoo.me"})
+            r = client.get("/", headers={"host": "snaplink.app"})
         assert r.status_code == 200
-        assert r.text == "spoo.me"
+        assert r.text == "snaplink.app"
         # System default: no noindex stamp on responses (existing redirect
         # route handles its own header).
         assert "X-Robots-Tag" not in r.headers
@@ -112,9 +112,9 @@ class TestTenantMiddleware:
         resolver = MagicMock()
         resolver.resolve = AsyncMock(return_value=_system_tenant())
         with _client(resolver) as client:
-            r = client.get("/abc", headers={"host": "spoo.me"})
+            r = client.get("/abc", headers={"host": "snaplink.app"})
         assert r.status_code == 200
-        assert r.text == "spoo.me"
+        assert r.text == "snaplink.app"
 
     def test_loopback_host_bypasses_resolver(self):
         resolver = MagicMock()
@@ -226,7 +226,7 @@ class TestCustomTenantRouting:
         assert r.text == "favicon-bytes"
 
     def test_custom_stats_suffix_blocked(self):
-        # `/<alias>+` is the stats page on spoo.me. Blocked on custom tenants.
+        # `/<alias>+` is the stats page on snaplink.app. Blocked on custom tenants.
         resolver = MagicMock()
         resolver.resolve = AsyncMock(return_value=_custom_tenant())
         with _client(resolver) as client:

@@ -29,14 +29,14 @@ class TestEnsureSystemDefaultDomain:
         col = AsyncMock()
         col.update_one = AsyncMock(return_value=MagicMock(upserted_id=DOMAIN_OID))
 
-        result = await ensure_system_default_domain(_db_with_collection(col), "spoo.me")
+        result = await ensure_system_default_domain(_db_with_collection(col), "snaplink.app")
 
         assert result == DOMAIN_OID
         # Inspect the upsert call shape
         call = col.update_one.call_args
         filter_doc, update_doc = call.args[0], call.args[1]
-        assert filter_doc == {"fqdn": "spoo.me"}
-        assert update_doc["$setOnInsert"]["fqdn"] == "spoo.me"
+        assert filter_doc == {"fqdn": "snaplink.app"}
+        assert update_doc["$setOnInsert"]["fqdn"] == "snaplink.app"
         assert update_doc["$setOnInsert"]["status"] == "active"
         assert update_doc["$setOnInsert"]["verification_method"] == "system"
         assert update_doc["$setOnInsert"]["is_system_default"] is True
@@ -52,10 +52,10 @@ class TestEnsureSystemDefaultDomain:
         col.update_one = AsyncMock(return_value=MagicMock(upserted_id=None))
         col.find_one = AsyncMock(return_value={"_id": DOMAIN_OID})
 
-        result = await ensure_system_default_domain(_db_with_collection(col), "spoo.me")
+        result = await ensure_system_default_domain(_db_with_collection(col), "snaplink.app")
 
         assert result == DOMAIN_OID
-        col.find_one.assert_awaited_once_with({"fqdn": "spoo.me"}, {"_id": 1})
+        col.find_one.assert_awaited_once_with({"fqdn": "snaplink.app"}, {"_id": 1})
 
     @pytest.mark.asyncio
     async def test_idempotent_across_calls(self):
@@ -69,15 +69,15 @@ class TestEnsureSystemDefaultDomain:
         )
         col.find_one = AsyncMock(return_value={"_id": DOMAIN_OID})
 
-        first = await ensure_system_default_domain(_db_with_collection(col), "spoo.me")
-        second = await ensure_system_default_domain(_db_with_collection(col), "spoo.me")
+        first = await ensure_system_default_domain(_db_with_collection(col), "snaplink.app")
+        second = await ensure_system_default_domain(_db_with_collection(col), "snaplink.app")
 
         assert first == second == DOMAIN_OID
 
     @pytest.mark.asyncio
     async def test_self_hoster_uses_their_domain(self):
         # Self-hoster sets APP_URL=https://my.shortener.dev → fqdn passed in
-        # ends up as the seeded row's fqdn. No spoo.me hardcoding.
+        # ends up as the seeded row's fqdn. No snaplink.app hardcoding.
         col = AsyncMock()
         col.update_one = AsyncMock(return_value=MagicMock(upserted_id=DOMAIN_OID))
 
@@ -95,4 +95,4 @@ class TestEnsureSystemDefaultDomain:
         col.find_one = AsyncMock(return_value=None)
 
         with pytest.raises(RuntimeError, match="vanished"):
-            await ensure_system_default_domain(_db_with_collection(col), "spoo.me")
+            await ensure_system_default_domain(_db_with_collection(col), "snaplink.app")

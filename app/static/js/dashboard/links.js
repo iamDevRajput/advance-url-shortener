@@ -52,7 +52,7 @@ window.confettiAnimationId = null;
 window.confettiActive = false;
 
 // Create Link Modal Functions
-// System-default fqdn (e.g. "spoo.me"). Prefer the explicit setting passed
+// System-default fqdn (e.g. "snaplink.app"). Prefer the explicit setting passed
 // from the server because it's the canonical value the backend writes to
 // `urls.domain`. Fall back to deriving from hostUrl if the setting wasn't
 // exposed — keeps prod-only paths working until everywhere is upgraded.
@@ -683,7 +683,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
     if (window.AliasChecker) {
         // Scope the live availability check to the picker's current domain
-        // so the indicator doesn't say "available" against spoo.me when the
+        // so the indicator doesn't say "available" against snaplink.app when the
         // user has selected a custom tenant.
         const createDomainInput = document.getElementById('create-domain');
         window.createAliasCheck = window.AliasChecker.attach({

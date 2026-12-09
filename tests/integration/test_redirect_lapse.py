@@ -52,7 +52,7 @@ def _doc(**overrides) -> UrlV2Doc:
         "long_url": "https://example.com/default",
         "status": "ACTIVE",
         "total_clicks": 0,
-        "domain": "spoo.me",
+        "domain": "snaplink.app",
         "geo_rules": GEO_RULES,
     }
     base.update(overrides)
@@ -77,7 +77,7 @@ def _url_service(cache: UrlCache, doc: UrlV2Doc | None, entitlements) -> UrlServ
         blocked,
         cache,
         [],
-        system_default_domain="spoo.me",
+        system_default_domain="snaplink.app",
         url_policy=UrlPolicyService([], blocked_self_domains=[]),
         entitlements=entitlements,
     )
@@ -214,7 +214,7 @@ class TestVersionedCache:
         # First hit: miss, shaped under version 1 with the geo rules kept.
         assert _get(client).headers["location"] == "https://example.in/"
         entry = UrlCacheData.model_validate_json(
-            redis.store["url_cache:spoo.me:abc1234"]
+            redis.store["url_cache:snaplink.app:abc1234"]
         )
         assert entry.owner_ent_version == 1
         assert entry.geo_rules == GEO_RULES
@@ -225,7 +225,7 @@ class TestVersionedCache:
         ent.resolve_for = AsyncMock(return_value=LAPSED)
         assert _get(client).headers["location"] == "https://example.com/default"
         entry = UrlCacheData.model_validate_json(
-            redis.store["url_cache:spoo.me:abc1234"]
+            redis.store["url_cache:snaplink.app:abc1234"]
         )
         assert entry.owner_ent_version == 2
         assert entry.geo_rules is None

@@ -34,8 +34,8 @@ _CHANNELS = frozenset(("report", "contact"))
 # Discord's per-field cap; the fences count.
 _FIELD_MAX = 1024
 _FOOTER = {
-    "text": "spoo-me",
-    "icon_url": "https://spoo.me/static/images/favicon.png",
+    "text": "snaplink",
+    "icon_url": "https://snaplink.app/static/images/favicon.png",
 }
 _CONTACT_COLOR = 9103397
 _REPORT_COLOR = 14177041

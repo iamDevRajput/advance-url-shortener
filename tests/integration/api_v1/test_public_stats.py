@@ -26,7 +26,7 @@ from app.services.stats_service import StatsService
 
 from .conftest import _build_test_app, _make_user
 
-_DOMAIN = "spoo.me"
+_DOMAIN = "snaplink.app"
 _NOT_FOUND_BODY = {"error": "short_code not found", "code": "not_found"}
 
 
@@ -809,7 +809,7 @@ def test_v1_created_at_null_when_creation_fields_missing_or_unparseable():
 
 
 def test_emoji_alias_resolves_as_v1():
-    doc = _v1_data("🚀", url="https://docs.spoo.me/emoji-urls")
+    doc = _v1_data("🚀", url="https://docs.snaplink.app/emoji-urls")
     service, _ = _build_service(emoji_docs={"🚀": doc})
     with _client(service) as client:
         resp = client.get(_url("🚀"))
@@ -820,7 +820,7 @@ def test_emoji_alias_resolves_as_v1():
     link = body["link"]
     assert link["alias"] == "🚀"
     assert link["short_url"] == f"https://{_DOMAIN}/🚀"
-    assert link["long_url"] == "https://docs.spoo.me/emoji-urls"
+    assert link["long_url"] == "https://docs.snaplink.app/emoji-urls"
     # The emoji path also reads the raw doc, so creation fields surface.
     assert link["created_at"].startswith("2024-04-18T09:30:00")
 

@@ -29,7 +29,7 @@ _COLORS = {
 }
 _DEFAULT_COLOR = 0x99AAB5
 
-AVATAR_URL = "https://spoo.me/static/images/favicon.png"
+AVATAR_URL = "https://advance-url-shortener.onrender.com/static/images/favicon.png"
 
 # Footer verb per event; ``f`` renders an absolute local time, ``R`` a
 # live relative one — moments for high-frequency events, dates for rare.
@@ -160,7 +160,7 @@ class DiscordRenderer:
 
         return json.dumps(
             {
-                "username": "spoo.me",
+                "username": "SnapLink",
                 "avatar_url": AVATAR_URL,
                 "flags": 32768,
                 "allowed_mentions": {"parse": []},

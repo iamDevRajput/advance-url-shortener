@@ -34,7 +34,7 @@ def _request(headers: dict[str, str] | None = None) -> Request:
     ],
 )
 def test_client_tag_valid(value: str, expected: tuple):
-    assert _client_tag(_request({"X-Spoo-Client": value})) == expected
+    assert _client_tag(_request({"X-SnapLink-Client": value})) == expected
 
 
 @pytest.mark.parametrize(
@@ -50,7 +50,7 @@ def test_client_tag_valid(value: str, expected: tuple):
     ],
 )
 def test_client_tag_invalid_treated_as_absent(value: str):
-    assert _client_tag(_request({"X-Spoo-Client": value})) == (None, None)
+    assert _client_tag(_request({"X-SnapLink-Client": value})) == (None, None)
 
 
 def test_client_tag_missing_header():
@@ -58,7 +58,7 @@ def test_client_tag_missing_header():
 
 
 def test_client_tag_strips_whitespace():
-    assert _client_tag(_request({"X-Spoo-Client": " raycast "})) == (
+    assert _client_tag(_request({"X-SnapLink-Client": " raycast "})) == (
         "raycast",
         None,
     )
@@ -68,7 +68,7 @@ def test_client_tag_strips_whitespace():
 
 
 def test_auth_kind_api_key():
-    req = _request({"Authorization": "Bearer spoo_abc123"})
+    req = _request({"Authorization": "Bearer snap_abc123"})
     assert _auth_kind(req) == "api_key"
 
 
@@ -99,7 +99,7 @@ def test_auth_kind_access_token_beats_session_cookie():
 
 def test_auth_kind_bearer_beats_cookie():
     req = _request(
-        {"Authorization": "Bearer spoo_abc", "Cookie": "access_token=aaa.bbb.ccc"}
+        {"Authorization": "Bearer snap_abc", "Cookie": "access_token=aaa.bbb.ccc"}
     )
     assert _auth_kind(req) == "api_key"
 
@@ -113,7 +113,7 @@ def test_auth_kind_lowercase_bearer_scheme():
     # case-insensitively; a lowercase bearer API key with a session
     # cookie present must not be classified as jwt_cookie.
     req = _request(
-        {"Authorization": "bearer spoo_abc123", "Cookie": "access_token=a.b.c"}
+        {"Authorization": "bearer snap_abc123", "Cookie": "access_token=a.b.c"}
     )
     assert _auth_kind(req) == "api_key"
 

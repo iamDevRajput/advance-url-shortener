@@ -102,7 +102,7 @@ class UrlResponse(ResponseBase):
             "Full shortened URL ready for sharing. Emoji aliases appear "
             "unencoded (clients/browsers percent-encode on use)."
         ),
-        examples=["https://spoo.me/mylink", "https://spoo.me/🚀🔥"],
+        examples=["https://snaplink.app/mylink", "https://snaplink.app/🚀🔥"],
     )
     long_url: str = Field(
         description="Original destination URL.",

@@ -187,7 +187,7 @@ def test_rate_limit_hint_absent_for_authenticated_api_route():
     _reset_limiter()
     router = _make_api_limited_router("1/minute")
     app = _build_test_app(extra_routers=[router])
-    headers = {"Authorization": "Bearer spoo_testkey123"}
+    headers = {"Authorization": "Bearer snap_testkey123"}
     with TestClient(app, raise_server_exceptions=False) as c:
         c.get("/api/v1/test-limited", headers=headers)
         resp = c.get("/api/v1/test-limited", headers=headers)
@@ -212,7 +212,7 @@ def test_rate_limit_hint_on_legacy_shorten():
         resp = c.post("/emoji", headers=headers)
     assert resp.status_code == 429
     assert "/api/v1/shorten" in resp.json()["hint"]
-    assert "/api/v1/shorten" in resp.headers["X-Spoo-Hint"]
+    assert "/api/v1/shorten" in resp.headers["X-SnapLink-Hint"]
 
 
 def test_rate_limit_hint_header_on_legacy_form_post():
@@ -232,7 +232,7 @@ def test_rate_limit_hint_header_on_legacy_form_post():
         resp = c.post("/emoji", data={"url": "https://example.com"})
     assert resp.status_code == 429
     assert "text/html" in resp.headers["content-type"]
-    assert "/api/v1/shorten" in resp.headers["X-Spoo-Hint"]
+    assert "/api/v1/shorten" in resp.headers["X-SnapLink-Hint"]
 
 
 def test_hint_prose_matches_authed_tier():
@@ -266,10 +266,10 @@ def test_rate_limit_key_uses_jwt_hash_for_bearer_token():
     assert key.startswith("jwt:")
 
 
-def test_rate_limit_key_uses_apikey_hash_for_spoo_token():
-    """Bearer spoo_<raw> should produce an apikey:-prefixed key."""
+def test_rate_limit_key_uses_apikey_hash_for_snap_token():
+    """Bearer snap_<raw> should produce an apikey:-prefixed key."""
     mock_request = MagicMock()
-    mock_request.headers = {"Authorization": "Bearer spoo_abc123secret"}
+    mock_request.headers = {"Authorization": "Bearer snap_abc123secret"}
     mock_request.cookies = {}
 
     key = rate_limit_key(mock_request)
